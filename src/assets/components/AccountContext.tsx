@@ -2,13 +2,11 @@ import { createContext, useContext, useState, useEffect } from "react";
 import { type ReactNode } from "react";
 import type { UserData } from "../types/Types";
 import { DefaultUserRef } from "../types/Types";
-import { auth } from "../../Config/FirebaseConfig";
+import { auth, db } from "@/Config/FirebaseConfig";
 import { onAuthStateChanged } from "firebase/auth";
-import { FaShieldDog } from "react-icons/fa6";
-import { FaShieldCat } from "react-icons/fa6";
+import { FaShieldDog, FaShieldCat } from "react-icons/fa6";
 import { Timestamp } from "firebase/firestore/lite";
 import { doc, onSnapshot, setDoc } from "firebase/firestore";
-import { db } from "../../Config/FirebaseConfig";
 
 const Pet = Math.random() < 0.5 ? "Dowg" : "Cat";
 export const Profile = Pet === "Dowg" ? FaShieldDog : FaShieldCat;

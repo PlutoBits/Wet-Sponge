@@ -118,7 +118,7 @@ function Home() {
         </div>
         <div className="ShowRow">
           <div className="ShowTitleRow">
-            <div className="ShowTitle">Manga</div>
+            <div className="ShowTitle">Music</div>
           </div>
           <div className="ShowColumn">
             {isMusicLoading ? (

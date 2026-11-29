@@ -2,6 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useUser } from "./AccountContext";
 import AccountSettingsBox from "./AccountSettingsBox";
 import ProfileCard from "./AccountSettingProfileCard";
+import {
+  DisplayNameSchema,
+  PasswordSchema,
+  UsernameSchema,
+  EmailSchema,
+} from "@/Schema.tsx";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -12,19 +18,22 @@ import { GoShieldCheck } from "react-icons/go";
 import { IoIosArrowBack } from "react-icons/io";
 import OptionContainer from "./OptionContainer";
 import {
-  UpdateUsername,
+  getPlainError,
+  isUsernameTaken,
   UpdateDisplayName,
   UpdateEmail,
-  isUsernameTaken,
-  getPlainError,
+  UpdateUsername,
 } from "../../Config/Functions";
 import {
   EmailAuthProvider,
-  reauthenticateWithCredential,
   onAuthStateChanged,
+  reauthenticateWithCredential,
+  updatePassword,
 } from "firebase/auth";
-import { auth } from "../../Config/FirebaseConfig";
+import { auth } from "@/Config/FirebaseConfig";
 import { toast } from "react-toastify";
+import { IoEyeOutline } from "react-icons/io5";
+import { FaEyeSlash } from "react-icons/fa";
 
 function AccountSettings({
   open,
@@ -63,13 +72,22 @@ function AccountSettings({
       action: () => setSiderType("email"),
       type: UserData.email,
     },
+    {
+      name: "Password",
+      action: () => setSiderType("Password"),
+      type: UserData.email,
+    },
   ];
+  const [CurrentPasswordIcon, setCurrentPasswordIcon] = useState(true);
+  const [NewPasswordIcon, setNewPasswordIcon] = useState(true);
+  const [RetryPasswordIcon, setRetryPasswordIcon] = useState(true);
+  const [PasswordIcon, setPasswordIcon] = useState(true);
 
+  /* MenuCloser */
   const CloseMenu = () => {
     onClose?.();
     menuRef.current?.hidePopover();
   };
-
   /* popover effect */
   useEffect(() => {
     if (!menuRef.current) return;
@@ -87,46 +105,9 @@ function AccountSettings({
       setIndicatorTop(btn.offsetTop);
     }
   }, [activeIndex, open]);
-
-  const UsernameSchema = z.object({
-    Username: z
-      .string()
-      .min(3, "Username must be at least 3 characters.")
-      .max(20, "Username must be at most 20 characters.")
-      .regex(
-        /^[a-zA-Z0-9_]+$/,
-        "Username can only contain Small letters, numbers, and underscores.",
-      ),
-  });
-  const UsernameForm = useForm<z.infer<typeof UsernameSchema>>({
-    resolver: zodResolver(UsernameSchema),
-    defaultValues: { Username: "" },
-  });
-  const DisplayNameSchema = z.object({
-    DisplayName: z
-      .string()
-      .min(3, "Username must be at least 3 characters.")
-      .max(20, "Username must be at most 20 characters.")
-      .regex(
-        /^[a-zA-Z0-9_]+$/,
-        "Username can only contain letters, numbers, and underscores.",
-      ),
-  });
-  const DisplayNameForm = useForm<z.infer<typeof DisplayNameSchema>>({
-    resolver: zodResolver(DisplayNameSchema),
-    defaultValues: { DisplayName: "" },
-  });
-  const EmailSchema = z.object({
-    Email: z.email(),
-    Password: z.string().min(1, "Enter your current password."),
-  });
-  const EmailForm = useForm<z.infer<typeof EmailSchema>>({
-    resolver: zodResolver(EmailSchema),
-    defaultValues: { Email: "", Password: "" },
-  });
-
+  /* sign out listener */
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (user) => {
+    return onAuthStateChanged(auth, (user) => {
       if (user) {
         wasSignedIn.current = true;
       } else if (wasSignedIn.current) {
@@ -134,8 +115,40 @@ function AccountSettings({
         toast.info("You've been signed out. Sign in again.");
       }
     });
-    return unsub;
   }, []);
+
+  const PasswordForm = useForm<z.infer<typeof PasswordSchema>>({
+    resolver: zodResolver(PasswordSchema),
+    defaultValues: {
+      currentPassword: "",
+      NewPassword: "",
+      NewPasswordRetry: "",
+    },
+  });
+  const UsernameForm = useForm<z.infer<typeof UsernameSchema>>({
+    resolver: zodResolver(UsernameSchema),
+    defaultValues: { Username: "" },
+  });
+  const EmailForm = useForm<z.infer<typeof EmailSchema>>({
+    resolver: zodResolver(EmailSchema),
+    defaultValues: { Email: "", Password: "" },
+  });
+  const DisplayNameForm = useForm<z.infer<typeof DisplayNameSchema>>({
+    resolver: zodResolver(DisplayNameSchema),
+    defaultValues: { DisplayName: "" },
+  });
+
+  const PasswordErrorCentral =
+    PasswordForm.formState.errors.currentPassword?.message ||
+    PasswordForm.formState.errors.NewPassword?.message ||
+    PasswordForm.formState.errors.NewPasswordRetry?.message;
+  const EmailErrorCentral =
+    EmailForm.formState.errors.Email?.message ||
+    EmailForm.formState.errors.Password?.message;
+  const DisplayErrorCentral =
+    DisplayNameForm.formState.errors.DisplayName?.message;
+  const UsernameErrorCentral = UsernameForm.formState.errors.Username?.message;
+  const fix = "Wrong email or password or User doesn't exist.";
 
   const handleSaveEmail = async (data: { Email: string; Password: string }) => {
     const user = auth.currentUser;
@@ -173,6 +186,37 @@ function AccountSettings({
     await UpdateDisplayName(data.DisplayName, user.uid);
     SetUserData((prev) => ({ ...prev, displayName: data.DisplayName }));
     setSiderType("none");
+  };
+  const handleSavePassword = async (data: {
+    currentPassword: string;
+    NewPassword: string;
+    NewPasswordRetry: string;
+  }) => {
+    if (data.NewPassword !== data.NewPasswordRetry) {
+      PasswordForm.setError("NewPasswordRetry", {
+        message: "The password is doesn't match",
+      });
+      return;
+    }
+    const user = auth.currentUser;
+    if (!user || !user.email) return;
+    try {
+      const credential = EmailAuthProvider.credential(
+        user.email,
+        data.currentPassword,
+      );
+      await reauthenticateWithCredential(user, credential);
+      await updatePassword(user, data.NewPassword);
+      setSiderType("none");
+    } catch (error) {
+      const message = getPlainError(error);
+      if (message === "Wrong email or password or User doesn't exist.") {
+        PasswordForm.setError("currentPassword", { message: "Wrong password" });
+      } else {
+        PasswordForm.setError("NewPassword", { message });
+      }
+      return;
+    }
   };
 
   return (
@@ -253,7 +297,9 @@ function AccountSettings({
                             ? "Change DisplayName"
                             : SiderType === "email"
                               ? "Change Email"
-                              : "UnknowProperties"}
+                              : SiderType === "Password"
+                                ? "Password"
+                                : "UnknowProperties"}
                       </h1>
                       <p>
                         {SiderType === "username"
@@ -262,7 +308,9 @@ function AccountSettings({
                             ? "Change Your New DisplayName"
                             : SiderType === "email"
                               ? "You will be logged out from every device after Updating email"
-                              : "UnknowProperties"}
+                              : SiderType === "Password"
+                                ? "Change Your Password"
+                                : "UnknowProperties"}
                       </p>
                       {SiderType === "username" && (
                         <form
@@ -280,11 +328,7 @@ function AccountSettings({
                               />
                             )}
                           />
-                          {UsernameForm.formState.errors.Username && (
-                            <p>
-                              {UsernameForm.formState.errors.Username.message}
-                            </p>
-                          )}
+                          <p>{UsernameErrorCentral}</p>
                           <button type="submit">Save</button>
                         </form>
                       )}
@@ -304,14 +348,95 @@ function AccountSettings({
                               />
                             )}
                           />
-                          {DisplayNameForm.formState.errors.DisplayName && (
-                            <p>
-                              {
-                                DisplayNameForm.formState.errors.DisplayName
-                                  .message
-                              }
-                            </p>
+                          {DisplayErrorCentral}
+                          <button type="submit">Save</button>
+                        </form>
+                      )}
+                      {SiderType === "Password" && (
+                        <form
+                          onSubmit={PasswordForm.handleSubmit(
+                            handleSavePassword,
                           )}
+                        >
+                          <Controller
+                            name="currentPassword"
+                            control={PasswordForm.control}
+                            render={({ field }) => (
+                              <span className={"PasswordInputWithIcon"}>
+                                <input
+                                  {...field}
+                                  placeholder={"Current Password"}
+                                />
+                                <button
+                                  onClick={() =>
+                                    setCurrentPasswordIcon(!CurrentPasswordIcon)
+                                  }
+                                  type="button"
+                                >
+                                  {CurrentPasswordIcon ? (
+                                    <IoEyeOutline />
+                                  ) : (
+                                    <FaEyeSlash />
+                                  )}
+                                </button>
+                              </span>
+                            )}
+                          />
+                          <Controller
+                            name="NewPassword"
+                            control={PasswordForm.control}
+                            render={({ field }) => (
+                              <span className={"PasswordInputWithIcon"}>
+                                <input
+                                  {...field}
+                                  placeholder={"New Password"}
+                                  type={"password"}
+                                />
+                                <button
+                                  onClick={() =>
+                                    setNewPasswordIcon(!NewPasswordIcon)
+                                  }
+                                  type="button"
+                                >
+                                  {NewPasswordIcon ? (
+                                    <IoEyeOutline />
+                                  ) : (
+                                    <FaEyeSlash />
+                                  )}
+                                </button>
+                              </span>
+                            )}
+                          />
+                          <Controller
+                            name="NewPasswordRetry"
+                            control={PasswordForm.control}
+                            render={({ field }) => (
+                              <span className={"PasswordInputWithIcon"}>
+                                <input
+                                  {...field}
+                                  placeholder={"Retype Password"}
+                                  type={"password"}
+                                />
+                                <button
+                                  onClick={() =>
+                                    setRetryPasswordIcon(!RetryPasswordIcon)
+                                  }
+                                  type="button"
+                                >
+                                  {RetryPasswordIcon ? (
+                                    <IoEyeOutline />
+                                  ) : (
+                                    <FaEyeSlash />
+                                  )}
+                                </button>
+                              </span>
+                            )}
+                          />
+                          <p>
+                            {PasswordErrorCentral === fix
+                              ? "Wrong password"
+                              : PasswordErrorCentral}
+                          </p>
                           <button type="submit">Save</button>
                         </form>
                       )}
@@ -338,19 +463,34 @@ function AccountSettings({
                             render={({ field }) => (
                               <>
                                 <p>Current Password</p>
-                                <input
-                                  {...field}
-                                  placeholder={"password"}
-                                  autoComplete="new-password"
-                                  type="password"
-                                />
+                                <span className={"PasswordInputWithIcon"}>
+                                  <input
+                                    {...field}
+                                    placeholder={"password"}
+                                    autoComplete="new-password"
+                                    type="password"
+                                  />
+                                  <button
+                                    onClick={() =>
+                                      setPasswordIcon(!PasswordIcon)
+                                    }
+                                    type="button"
+                                  >
+                                    {PasswordIcon ? (
+                                      <IoEyeOutline />
+                                    ) : (
+                                      <FaEyeSlash />
+                                    )}
+                                  </button>
+                                </span>
                               </>
                             )}
                           />
-
-                          {EmailForm.formState.errors.Email && (
-                            <p>{EmailForm.formState.errors.Email.message}</p>
-                          )}
+                          <p>
+                            {EmailErrorCentral === fix
+                              ? "Wrong password"
+                              : EmailErrorCentral}
+                          </p>
                           <button type="submit">Save</button>
                         </form>
                       )}
