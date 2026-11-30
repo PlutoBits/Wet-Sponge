@@ -18,7 +18,7 @@ function ProfileCard() {
         </div>
         <div className="ProfileCardRightBottom">
           <p className="Following">Following {UserData.Followings}</p>
-          <p className="Follows">Follows {UserData.Followers}</p>
+          <p className="Follows">Followers {UserData.Followers}</p>
         </div>
       </div>
     </div>

@@ -7,7 +7,7 @@ import AccountSettings from "../../assets/components/AccountSettings";
 import ProfileCard from "../components/ProfileCard";
 import { useUser } from "../components/AccountContext";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../Config/FirebaseConfig";
+import { auth } from "@/Config/FirebaseConfig.ts";
 import { IoSettingsOutline } from "react-icons/io5";
 import { LogOut } from "../../Config/Functions";
 

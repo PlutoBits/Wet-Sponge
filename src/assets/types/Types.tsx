@@ -21,7 +21,7 @@ export type UserData = {
   Followings: number;
   Profile: IconType;
 };
-import { FaShieldDog } from "react-icons/fa6";
+import { FaRegUser, FaShieldDog } from "react-icons/fa6";
 export const DefaultUserRef: UserData = {
   createdAt: Timestamp.now(),
   displayName: "",
@@ -169,9 +169,11 @@ export const ButtonData = [
   },
 ];
 
-import { GoVideo } from "react-icons/go";
+import { GoShieldCheck, GoVideo } from "react-icons/go";
 import { LuMusic4 } from "react-icons/lu";
 import { MdBookmarkBorder } from "react-icons/md";
+import { TbListDetails } from "react-icons/tb";
+import { VscDebugConnected } from "react-icons/vsc";
 export const options = [
   {
     name: "Read Manga",
@@ -188,4 +190,10 @@ export const options = [
     path: "/Music",
     icon: <LuMusic4 />,
   },
+];
+export const tabs = [
+  { name: "Profile", icon: <FaRegUser /> },
+  { name: "Detail", icon: <TbListDetails /> },
+  { name: "Connections", icon: <VscDebugConnected /> },
+  { name: "Security", icon: <GoShieldCheck /> },
 ];
