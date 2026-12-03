@@ -173,7 +173,6 @@ import { GoShieldCheck, GoVideo } from "react-icons/go";
 import { LuMusic4 } from "react-icons/lu";
 import { MdBookmarkBorder } from "react-icons/md";
 import { TbListDetails } from "react-icons/tb";
-import { VscDebugConnected } from "react-icons/vsc";
 export const options = [
   {
     name: "Read Manga",
