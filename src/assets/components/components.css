@@ -31,6 +31,7 @@
   --text-secondary: #a5a5a5;
   --text-muted: #969696;
   --white: #ffffff;
+  --smooth-white: #e8f0fe;
   --black: #000000;
   --search-pill: #121212;
   --selection-color: color-mix(in oklab, #676767 40%, transparent);
@@ -301,7 +302,9 @@
   transform: translateX(0);
   opacity: 1;
 }
-#SideBar::backdrop,#LoginPopOver::backdrop, #AccountSettings::backdrop {
+#SideBar::backdrop,
+#LoginPopOver::backdrop,
+#AccountSettings::backdrop {
   backdrop-filter: blur(0px);
   background-color: rgba(0, 0, 0, 0);
   transition:
@@ -310,7 +313,9 @@
     display 0.3s allow-discrete,
     overlay 0.3s allow-discrete;
 }
-#SideBar:popover-open::backdrop, #LoginPopOver:popover-open::backdrop, #AccountSettings:popover-open::backdrop {
+#SideBar:popover-open::backdrop,
+#LoginPopOver:popover-open::backdrop,
+#AccountSettings:popover-open::backdrop {
   backdrop-filter: blur(12px);
   background-color: rgba(0, 0, 0, 0.4);
 }
@@ -327,7 +332,9 @@
     transform: translateX(-100%);
     opacity: 0;
   }
-  #SideBar:popover-open::backdrop, #LoginPopOver:popover-open::backdrop, #AccountSettings:popover-open::backdrop {
+  #SideBar:popover-open::backdrop,
+  #LoginPopOver:popover-open::backdrop,
+  #AccountSettings:popover-open::backdrop {
     backdrop-filter: blur(0);
     background-color: rgba(0, 0, 0, 0);
   }
@@ -522,7 +529,7 @@
   transition: all 120ms;
 }
 .TypeLink:hover {
-  color: var(--Dark-Link)
+  color: var(--Dark-Link);
 }
 
 /* ProfileCard */
@@ -687,7 +694,7 @@
   align-items: center;
   justify-content: start;
   display: flex;
-  gap: 10px
+  gap: 10px;
 }
 .AnimationMenu ul > button:hover {
   background-color: hsl(from var(--surface-2) h s 10%);
@@ -699,7 +706,8 @@
   transition: all 250ms ease;
   border-radius: 50%;
 }
-.AnimationMenuButton:active, .AnimationMenuButton:hover {
+.AnimationMenuButton:active,
+.AnimationMenuButton:hover {
   background-color: hsl(from var(--surface) h s 10%);
 }
 
@@ -754,7 +762,9 @@
   color: #fff;
   font-family: "Alexandria";
   opacity: 0;
-  transition: opacity 200ms ease, display 200ms ease allow-discrete,
+  transition:
+    opacity 200ms ease,
+    display 200ms ease allow-discrete,
     overlay 200ms ease allow-discrete;
 }
 .LoginPopOverContainer {
@@ -950,13 +960,15 @@
   gap: 2px;
   font-weight: 400;
 }
-.Agree a, .LoginPopOverfooter a {
-    transition: all 120ms;
-    text-decoration: underline;
+.Agree a,
+.LoginPopOverfooter a {
+  transition: all 120ms;
+  text-decoration: underline;
 }
-.Agree a:hover, .LoginPopOverfooter a:hover {
-    color: var(--link);
-    text-decoration: none;
+.Agree a:hover,
+.LoginPopOverfooter a:hover {
+  color: var(--link);
+  text-decoration: none;
 }
 .orBorder:after {
   position: absolute;
@@ -1011,7 +1023,9 @@
   gap: 5px;
   position: relative;
 }
-.verifyContainerInner span > span, .verifyContainerInner span, .verifyContainerInner p{
+.verifyContainerInner span > span,
+.verifyContainerInner span,
+.verifyContainerInner p {
   color: var(--text-muted);
   font-size: 0.8rem;
   display: flex;
@@ -1036,7 +1050,7 @@
 }
 .verifyContainerInner span > form > p {
   text-align: center;
-  max-width: 100%
+  max-width: 100%;
 }
 .verifyContainerInner span {
   padding-top: 0 !important;
@@ -1052,7 +1066,8 @@
   flex-direction: column;
 }
 @media (max-width: 480px) {
-  .verifyContainerInner p, .verifyContainerInner span > form > span > p {
+  .verifyContainerInner p,
+  .verifyContainerInner span > form > span > p {
     max-width: 250px;
     display: block;
     line-height: 1.4;
@@ -1102,7 +1117,7 @@
   margin-top: 5px;
 }
 
-@media screen and (max-width: 800px), (max-Height: 507px) {
+@media screen and (max-width: 800px), (max-height: 507px) {
   .left {
     display: none;
   }
@@ -1166,7 +1181,8 @@
   position: relative;
   margin-top: 5px;
 }
-.ProfileContainerRight, .ProfileContainerLeft {
+.ProfileContainerRight,
+.ProfileContainerLeft {
   height: 100%;
   width: 100%;
   padding: 20px;
@@ -1188,7 +1204,7 @@
   height: 100%;
   width: 100%;
   overflow: hidden;
-} 
+}
 .ProfileContainerRight {
   right: 100%;
 }
@@ -1215,7 +1231,8 @@
   top: 20px;
   left: 20px;
 }
-.ChangerContainer, .ChangerContainer > form {
+.ChangerContainer,
+.ChangerContainer > form {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1233,7 +1250,7 @@
   font-size: 0.8rem;
   margin: 0 5px 10px;
   text-align: center;
-  color: var(--text-muted)
+  color: var(--text-muted);
 }
 .ChangerContainer input {
   height: 32px;
@@ -1299,10 +1316,9 @@
   text-overflow: ellipsis;
 }
 .Line {
-  width: calc(100% - 10px);
+  width: 100%;
   height: 1px;
   background-color: var(--LoginPopOverLine);
-  margin: 0 10px;
 }
 .AccountSettingsBox {
   width: calc(100% - 5px);
@@ -1343,7 +1359,7 @@
   flex-wrap: wrap;
 }
 .SettingsRightInfo button {
-  background: var(--white);
+  background: var(--surface);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1360,15 +1376,15 @@
 .SettingsRightInfo button > svg {
   width: 1.2rem;
   height: 1.2rem;
+  color: var(--white);
 }
-.SettingsRightInfo h1{
-  font-size: larger
+.SettingsRightInfo h1 {
+  font-size: larger;
 }
 .SettingsRightInfo span {
   flex: 1;
-  padding-left: 5px;
 }
-.SettingsRightInfo p{
+.SettingsRightInfo p {
   font-size: small;
   color: var(--text-muted);
 }
@@ -1384,7 +1400,7 @@
   padding: 0;
 }
 .g {
-  flex: 1
+  flex: 1;
 }
 .bigg > .AccountSettingsProfileCard {
   margin: 5px 5px 5px 0;
@@ -1478,6 +1494,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--smooth-white);
 }
 .PasswordInputWithIcon button > svg {
   scale: 2.5;
@@ -1487,8 +1505,53 @@
   position: absolute;
   left: -220px;
   background-color: var(--LoginPopOver);
-  z-index: 1000000;
+  z-index: 1000002;
   transition: all 220ms ease;
+}
+.Settingbarrier {
+  z-index: 1000001;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  background-color: transparent;
+}
+/* <div className="DataContainer">
+      {optionMap.map((option, key) => (
+        <div className="dataCase" key={key}>
+          <p>{option.name}</p>
+          <p>{option.value}</p>
+        </div>
+      ))}
+    </div> */
+
+.DataContainer {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--active-border);
+  border-radius: 6px;
+  margin-top: 5px;
+  background-color: var(--surface);
+}
+.dataCase {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px;
+  border-bottom: 1px solid var(--active-border);
+}
+.dataCase .n {
+  font-size: 1rem;
+  font-weight: 300;
+}
+.dataCase .v {
+  font-size: 1rem;
+  font-weight: 200;
+  padding: 0 2px;
+  border: 1px solid var(--active-border);
+  border-radius: 6px;
+}
+.dataCase[data-state="dataCaseNoBottom"] {
+  border: 0;
 }
 @media screen and (max-width: 850px) {
   .ChangerContainer {
@@ -1497,7 +1560,7 @@
 }
 @media screen and (min-width: 850px) {
   .SettingsRightInfo button {
-    display: none
+    display: none;
   }
   .SettingNavBar {
     display: none;

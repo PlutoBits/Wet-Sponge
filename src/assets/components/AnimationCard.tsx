@@ -53,13 +53,14 @@ function AnimationCard({
     <>
       <Wrapper
         className={"AnimationCard"}
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{
-          duration: 0.2,
-          delay: index * 0.1,
-        }}
+        {...(Motion
+          ? {
+              initial: { opacity: 0, y: 10 },
+              whileInView: { opacity: 1, y: 0 },
+              viewport: { once: true, amount: 0.2 },
+              transition: { duration: 0.2, delay: index * 0.1 },
+            }
+          : {})}
       >
         <div className="AnimationCardTop">
           <div

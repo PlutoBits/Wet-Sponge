@@ -10,9 +10,9 @@ function ProfileCard({
   pen,
   AccountData,
 }: {
-  className?: string;
-  pen?: boolean;
   AccountData: { username: string; display: string; Bio: string };
+  pen?: boolean;
+  className?: string;
 }) {
   const { UserData, SetUserData } = useUser();
   const [inEdit, SetEdit] = useState(false);

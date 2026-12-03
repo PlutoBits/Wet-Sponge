@@ -191,9 +191,11 @@ export const options = [
     icon: <LuMusic4 />,
   },
 ];
+import { MdOutlinePrivacyTip } from "react-icons/md";
 export const tabs = [
   { name: "Profile", icon: <FaRegUser /> },
   { name: "Detail", icon: <TbListDetails /> },
-  { name: "Connections", icon: <VscDebugConnected /> },
+  // { name: "Connections", icon: <VscDebugConnected /> },
+  { name: "Privacy", icon: <MdOutlinePrivacyTip /> },
   { name: "Security", icon: <GoShieldCheck /> },
 ];
