@@ -2,7 +2,6 @@ import react from "react";
 import { IoIosMenu } from "react-icons/io";
 
 function SettingSecurityTab({
-  setSiderType,
   SiderType,
   setNavBarOpen,
   NavBarOpen,
