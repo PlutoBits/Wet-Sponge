@@ -1,4 +1,4 @@
-import ProfileCard from "@/assets/components/AccountSettingProfileCard.tsx";
+import ProfileCard from "@/assets/components/SettingComponents/AccountSettingProfileCard";
 import AccountSettingsBox from "@/assets/components/AccountSettingsBox.tsx";
 import { useUser } from "@/assets/components/AccountContext.tsx";
 import { tabs } from "@/assets/types/Types.tsx";

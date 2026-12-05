@@ -1,10 +1,10 @@
 import { Controller, useForm } from "react-hook-form";
 import { IoIosArrowBack } from "react-icons/io";
-import OptionContainer from "./OptionContainer";
+import OptionContainer from "../OptionContainer.tsx";
 import { IoIosMenu } from "react-icons/io";
 import react from "react";
 import * as React from "react";
-import { useUser } from "./AccountContext.tsx";
+import { useUser } from "../AccountContext.tsx";
 import AccountSettingProfileCard from "./AccountSettingProfileCard.tsx";
 import { DisplayNameSchema, UsernameSchema } from "@/Schema.tsx";
 import { zodResolver } from "@hookform/resolvers/zod";

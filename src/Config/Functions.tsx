@@ -35,14 +35,6 @@ export type MusicItems = {
   title?: string;
   image?: string;
 };
-export type AnimationItems = {
-  image?: string;
-  title?: string;
-  views?: number;
-  likes?: number;
-  comments?: number;
-  timeStamp?: string;
-};
 
 async function fetchManga() {
   const snap = await getDocs(collection(db, "Manga"));
@@ -74,23 +66,6 @@ export function useMusic() {
   return useQuery({
     queryKey: ["Music"],
     queryFn: fetchMusic,
-  });
-}
-
-async function fetchAnimation() {
-  const snap = await getDocs(collection(db, "Animations"));
-  return snap.docs.map(
-    (doc) =>
-      ({
-        id: doc.id,
-        ...doc.data(),
-      }) as AnimationItems,
-  );
-}
-export function useAnimation() {
-  return useQuery({
-    queryKey: ["Animations"],
-    queryFn: fetchAnimation,
   });
 }
 export async function fetchUserData(
@@ -318,3 +293,22 @@ export function getPlainError(error: unknown): string {
       return "Error unknown.";
   }
 }
+export const togglePrivacy = async (value: boolean) => {
+  const user = auth.currentUser;
+  if (!user) return;
+  const ref = doc(db, "watchList", user.uid);
+  const snap = await getDoc(ref);
+
+  if (!snap.exists()) {
+    await setDoc(ref, { privacy: value });
+  } else {
+    await setDoc(ref, { privacy: value }, { merge: true });
+  }
+};
+export const ValuePrivacy = async () => {
+  const user = auth.currentUser;
+  if (!user) return false;
+  const ref = doc(db, "watchList", user.uid);
+  const snap = await getDoc(ref);
+  return snap.data()?.privacy ?? false;
+};

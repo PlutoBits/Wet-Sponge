@@ -83,6 +83,10 @@ body {
   padding-bottom: 20px;
   font-size: 1.3rem;
   color: var(--text-muted);
+  width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .button {
   backdrop-filter: blur(12px);
@@ -339,44 +343,46 @@ body {
 
 /* Cafe.tsx */
 .TextAreaPostbtn {
-    padding: 10px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    transition: all 120ms;
+  padding: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  transition: all 120ms;
 }
 .TextAreaPostbtn:hover {
-    border: 1px solid var(--border-hover)
+  border: 1px solid var(--border-hover);
 }
 .TextArea {
-    background-color: var(--surface);
-    padding: 15px;
-    font-size: 1rem;
-    height: 100px;
-    border: 1px solid var(--border);
-    transition: all 120ms;
+  background-color: var(--surface);
+  padding: 15px;
+  font-size: 1rem;
+  height: 100px;
+  border: 1px solid var(--border);
+  transition: all 120ms;
 }
 .TextArea:hover {
-    border: 1px solid var(--border-hover);
+  border: 1px solid var(--border-hover);
 }
 .TextArea:active {
-    border: 1px solid var(--active-broder);
+  border: 1px solid var(--active-broder);
 }
-.postArea, .postArea form {
-    display: flex;
-    width: 100%;
-    flex-direction: row;
-    align-items: flex-end;
-    gap: 20px;
-    transition: all 120ms;
+.postArea,
+.postArea form {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 20px;
+  transition: all 120ms;
 }
 
 @media screen and (max-width: 640px) {
-    .postArea, .postArea form {
-        flex-direction: column;
-    }
-    .TextAreaPostbtn {
-        width: 100%;
-    }
+  .postArea,
+  .postArea form {
+    flex-direction: column;
+  }
+  .TextAreaPostbtn {
+    width: 100%;
+  }
 }
 /* Animation.tsx */
 .AnimationContainer {

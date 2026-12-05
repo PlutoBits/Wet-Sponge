@@ -13,7 +13,7 @@ function NavBar() {
     window.location.reload();
   };
 
-  const tabs = ["Home", "Manga", "Animation", "Music", "Cafe", "About"];
+  const tabs = ["Home", "Manga", "Music", "Cafe", "About"];
   const menuRef = useRef<HTMLDivElement>(null);
   function closeMenu() {
     menuRef.current?.hidePopover();

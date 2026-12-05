@@ -1,7 +1,7 @@
 import { IoIosMenu } from "react-icons/io";
 import react from "react";
-import DataContainer from "./DataContainer";
-import { useUser } from "./AccountContext";
+import DataContainer from "../DataContainer";
+import { useUser } from "../AccountContext";
 import { Timestamp } from "firebase/firestore";
 
 function formatDate(timestamp: Timestamp | number | Date) {

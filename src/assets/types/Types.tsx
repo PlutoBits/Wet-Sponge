@@ -1,13 +1,4 @@
-import {
-  Home,
-  Manga,
-  Animation,
-  Music,
-  Cafe,
-  About,
-  Account,
-  Terms,
-} from "../pages/path";
+import { Home, Manga, Music, Cafe, About, Account, Terms } from "../pages/path";
 import { Timestamp } from "firebase/firestore/lite";
 
 import type { IconType } from "react-icons";
@@ -40,10 +31,6 @@ export const PagesContent = [
   {
     name: "/Manga",
     element: <Manga />,
-  },
-  {
-    name: "/Animation",
-    element: <Animation />,
   },
   {
     name: "/Music",
@@ -180,11 +167,6 @@ export const options = [
     icon: <MdBookmarkBorder />,
   },
   {
-    name: "Watch Animation",
-    path: "/Animation",
-    icon: <GoVideo />,
-  },
-  {
     name: "Listen Music",
     path: "/Music",
     icon: <LuMusic4 />,
@@ -194,7 +176,6 @@ import { MdOutlinePrivacyTip } from "react-icons/md";
 export const tabs = [
   { name: "Profile", icon: <FaRegUser /> },
   { name: "Detail", icon: <TbListDetails /> },
-  // { name: "Connections", icon: <VscDebugConnected /> },
   { name: "Privacy", icon: <MdOutlinePrivacyTip /> },
   { name: "Security", icon: <GoShieldCheck /> },
 ];

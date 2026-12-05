@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useUser } from "./AccountContext";
 import AccountSettingsBox from "./AccountSettingsBox";
-import ProfileCard from "./AccountSettingProfileCard";
+import ProfileCard from "./SettingComponents/AccountSettingProfileCard.tsx";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/Config/FirebaseConfig";
 import { toast } from "react-toastify";
 import { tabs } from "../types/Types.tsx";
-import SettingNavBar from "@/assets/components/settingNavBar.tsx";
-import SettingProfileTab from "./settingProfileTab.tsx";
-import SettingSecurityTab from "./SettingSecurityTab.tsx";
-import SettingDetail from "./settingDetail.tsx";
+import SettingNavBar from "@/assets/components/SettingComponents/settingNavBar.tsx";
+import SettingProfileTab from "./SettingComponents/settingProfileTab.tsx";
+import SettingSecurityTab from "./SettingComponents/SettingSecurityTab.tsx";
+import SettingDetail from "./SettingComponents/settingDetail.tsx";
+import SettingPrivacy from "./SettingComponents/SettingPrivacy.tsx";
 
 function AccountSettings({
   open,
@@ -134,6 +135,11 @@ function AccountSettings({
                 />
               ) : Change == "Detail" ? (
                 <SettingDetail
+                  NavBarOpen={NavBarOpen}
+                  setNavBarOpen={setNavBarOpen}
+                />
+              ) : Change == "Privacy" ? (
+                <SettingPrivacy
                   NavBarOpen={NavBarOpen}
                   setNavBarOpen={setNavBarOpen}
                 />

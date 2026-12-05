@@ -1,17 +1,11 @@
 import { Link } from "react-router-dom";
 import { options } from "../types/Types";
-import { useAnimation, useManga, useMusic } from "../../Config/Functions";
+import { useManga, useMusic } from "../../Config/Functions";
 import Face from "../components/Face";
-import AnimationCard from "../components/AnimationCard";
 import MangaCard from "../components/MangaCard";
 import MusicCard from "../components/MusicCard";
 
 function Home() {
-  const {
-    data: Animation = [],
-    isLoading: isAnimationLoading,
-    error: AnimationError,
-  } = useAnimation();
   const {
     data: Manga = [],
     isLoading: isMangaLoading,
@@ -41,43 +35,6 @@ function Home() {
         </div>
       </div>
       <div className="Shows">
-        <div className="ShowRow">
-          <div className="ShowTitleRow">
-            <div className="ShowTitle">Animations</div>
-          </div>
-          <div className="ShowColumn">
-            {isAnimationLoading ? (
-              <Face
-                type="happy"
-                text="Loading"
-                width={260}
-                heigth={227}
-                padding={80}
-              />
-            ) : AnimationError ? (
-              <Face
-                type="sad"
-                text="can't find data"
-                width={260}
-                heigth={227}
-              />
-            ) : Animation ? (
-              Animation.map((Data, key) => (
-                <AnimationCard
-                  key={key}
-                  Image={Data.image}
-                  title={Data.title}
-                  Views={Data.views}
-                  likes={Data.likes}
-                  timeStamp={Data.timeStamp}
-                  index={key}
-                />
-              ))
-            ) : (
-              <Face type="sad" text="ahhhh" width={260} heigth={480} />
-            )}
-          </div>
-        </div>
         <div className="ShowRow">
           <div className="ShowTitleRow">
             <div className="ShowTitle">Manga</div>
