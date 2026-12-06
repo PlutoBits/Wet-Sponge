@@ -156,7 +156,7 @@ export const ButtonData = [
   },
 ];
 
-import { GoShieldCheck, GoVideo } from "react-icons/go";
+import { GoShieldCheck } from "react-icons/go";
 import { LuMusic4 } from "react-icons/lu";
 import { MdBookmarkBorder } from "react-icons/md";
 import { TbListDetails } from "react-icons/tb";
