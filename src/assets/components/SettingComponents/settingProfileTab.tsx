@@ -138,7 +138,7 @@ function SettingProfileTab({
                       <input {...field} placeholder={UserData.username} />
                     )}
                   />
-                  <p>{UsernameErrorCentral}</p>
+                  <p className={"error"}>{UsernameErrorCentral}</p>
                   <button type="submit">Save</button>
                 </form>
               )}
@@ -153,7 +153,7 @@ function SettingProfileTab({
                       <input {...field} placeholder={UserData.displayName} />
                     )}
                   />
-                  {DisplayErrorCentral}
+                  <p className={"error"}>{DisplayErrorCentral}</p>
                   <button type="submit">Save</button>
                 </form>
               )}

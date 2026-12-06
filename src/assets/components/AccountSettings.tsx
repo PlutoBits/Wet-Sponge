@@ -128,8 +128,6 @@ function AccountSettings({
                 />
               ) : Change == "Security" ? (
                 <SettingSecurityTab
-                  setSiderType={setSiderType}
-                  SiderType={SiderType}
                   NavBarOpen={NavBarOpen}
                   setNavBarOpen={setNavBarOpen}
                 />

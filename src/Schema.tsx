@@ -38,3 +38,17 @@ export const PasswordSchema = z.object({
     .min(8, "Password must be at least 8 characters.")
     .regex(/[0-9]/, "Password must contain at least one number."),
 });
+export const DeleteUserSchema = z.object({
+  CurrentPassword: z
+    .string()
+    .min(8, "Password must be at least 8 characters.")
+    .regex(/[0-9]/, "Password must contain at least one number."),
+  Username: z
+    .string()
+    .min(3, "Username must be at least 3 characters.")
+    .max(20, "Username must be at most 20 characters.")
+    .regex(
+      /^[a-zA-Z0-9_]+$/,
+      "Username can only contain Small letters, numbers, and underscores.",
+    ),
+});
