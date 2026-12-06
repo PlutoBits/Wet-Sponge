@@ -19,9 +19,6 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
-  EmailAuthProvider,
-  reauthenticateWithCredential,
-  deleteUser,
 } from "firebase/auth";
 
 export type MangaItems = {
