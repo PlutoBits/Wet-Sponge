@@ -10,27 +10,34 @@ import "./assets/pages/pages.css";
 import "./assets/components/components.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { UserProvider } from "./assets/components/AccountContext";
+import { SkeletonTheme } from "react-loading-skeleton";
 
 const queryClient = new QueryClient();
 
 function App() {
   return (
     <>
-      <UserProvider>
-        <QueryClientProvider client={queryClient}>
-          <ToastContainer theme="dark" position="bottom-right" />
-          <BrowserRouter>
-            <NavBar />
-            <Routes>
-              {PagesContent.map((Content) => (
-                <Route path={Content.name} element={Content.element} />
-              ))}
-              <Route path="/" element={<Navigate to="/Home" replace />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </BrowserRouter>
-        </QueryClientProvider>
-      </UserProvider>
+      <SkeletonTheme
+        baseColor="#202020"
+        highlightColor="#262626"
+        borderRadius="4px"
+      >
+        <UserProvider>
+          <QueryClientProvider client={queryClient}>
+            <ToastContainer theme="dark" position="bottom-right" />
+            <BrowserRouter>
+              <NavBar />
+              <Routes>
+                {PagesContent.map((Content) => (
+                  <Route path={Content.name} element={Content.element} />
+                ))}
+                <Route path="/" element={<Navigate to="/Home" replace />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </BrowserRouter>
+          </QueryClientProvider>
+        </UserProvider>
+      </SkeletonTheme>
     </>
   );
 }

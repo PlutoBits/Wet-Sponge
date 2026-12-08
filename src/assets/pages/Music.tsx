@@ -1,9 +1,31 @@
 import { useMusic } from "../../Config/Functions";
 import Face from "../components/Face";
 import MusicCard from "../components/MusicCard";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+import { useEffect, useRef } from "react";
 
 function Music() {
-  const { data: Music = [], isLoading, error } = useMusic();
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+    useMusic();
+  const music = data?.pages?.flatMap((page) => page.items) ?? [];
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasNextPage && !isFetchingNextPage) {
+          fetchNextPage();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isFetchingNextPage, fetchNextPage, hasNextPage]);
+
   return (
     <>
       <div className="intro">
@@ -15,33 +37,28 @@ function Music() {
           Browse while the bottom player carries the queue across the site.
         </div>
       </div>
-      <div className="Container">
-        {isLoading ? (
-          <Face
-            type="happy"
-            text="Loading"
-            width={260}
-            heigth={480}
-            padding={80}
-          />
-        ) : error ? (
-          <Face type="sad" text="Data fetch failed" width={260} heigth={480} />
-        ) : Music ? (
-          Music.map((Data, key) => (
-            <MusicCard
-              title={Data.title}
-              image={Data.image}
-              index={key}
-              Motion={true}
-              key={key}
-            ></MusicCard>
-          ))
-        ) : (
-          <Face type="sad" text="ahhhh" width={260} heigth={480} />
-        )}
+
+      <div
+        className="Container"
+        style={
+          !isFetchingNextPage
+            ? { paddingBottom: "30px" }
+            : { paddingBottom: "0" }
+        }
+      >
+        {isLoading
+          ? Array.from({ length: 10 }).map((_, i) => (
+              <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
+            ))
+          : music.map((item) => <MusicCard key={item.id} {...item} />)}
+        <div ref={loadMoreRef} />
       </div>
+      {isFetchingNextPage && (
+        <div className="LoadingFooter">
+          <Face type="happy" text="Loading" />
+        </div>
+      )}
     </>
   );
 }
-
 export default Music;

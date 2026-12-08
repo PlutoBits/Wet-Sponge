@@ -1,6 +1,6 @@
 import Article from "../components/Article";
-import { Link } from "react-router-dom";
-import { ArticleData, ButtonData } from "../types/Types";
+import { ArticleData } from "../types/Types";
+import Footer from "../components/footer";
 
 function About() {
   return (
@@ -32,27 +32,7 @@ function About() {
             ))}
           </div>
         </div>
-        <div className="AboutFooter">
-          <div className="lineBorder"></div>
-          <div className="AboutButtonGrid">
-            {ButtonData.map((Data) =>
-              Data.url.startsWith("https:") ? (
-                <a
-                  href={Data.url}
-                  className="AboutButton"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {Data.Name}
-                </a>
-              ) : (
-                <Link to={Data.url} className="AboutButton">
-                  {Data.Name}
-                </Link>
-              ),
-            )}
-          </div>
-        </div>
+        <Footer />
       </div>
     </>
   );

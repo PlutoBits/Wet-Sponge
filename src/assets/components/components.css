@@ -1459,7 +1459,7 @@
   background-color: hsl(from var(--search-pill) h s 5%);
   border-radius: 0.5rem;
   border: 1px solid var(--border);
-  overflow: visible;
+  overflow: hidden;
 }
 .option {
   width: 100%;

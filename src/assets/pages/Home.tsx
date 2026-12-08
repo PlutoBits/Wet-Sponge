@@ -4,23 +4,66 @@ import { useManga, useMusic } from "../../Config/Functions";
 import Face from "../components/Face";
 import MangaCard from "../components/MangaCard";
 import MusicCard from "../components/MusicCard";
+import { useRef, useEffect } from "react";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 function Home() {
   const {
-    data: Manga = [],
+    data: mangaData,
+    fetchNextPage: fetchNextManga,
+    hasNextPage: hasNextManga,
+    isFetchingNextPage: isFetchingNextManga,
     isLoading: isMangaLoading,
-    error: mangaError,
   } = useManga();
+  const manga = mangaData?.pages?.flatMap((page) => page.items) ?? [];
+
   const {
-    data: Music = [],
+    data: musicData,
+    fetchNextPage: fetchNextMusic,
+    hasNextPage: hasNextMusic,
+    isFetchingNextPage: isFetchingNextMusic,
     isLoading: isMusicLoading,
-    error: musicError,
   } = useMusic();
+  const music = musicData?.pages?.flatMap((page) => page.items) ?? [];
+
+  const loadMangaMoreRef = useRef<HTMLDivElement>(null);
+  const loadMusicMoreRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = loadMangaMoreRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasNextManga && !isFetchingNextManga) {
+          fetchNextManga();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isFetchingNextManga, fetchNextManga, hasNextManga]);
+
+  useEffect(() => {
+    const el = loadMusicMoreRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasNextMusic && !isFetchingNextMusic) {
+          fetchNextMusic();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isFetchingNextMusic, fetchNextMusic, hasNextMusic]);
 
   return (
     <>
       <div className="hero-page">
-        <p className="handing">SQEEEZING OUT ART.</p>
+        <p className="handing">SQEEZING OUT ART.</p>
         <h1 className="title-home">Spongies</h1>
         <p className="aboutwebsite">
           Stories, animations, and music created by Wet Sponge.
@@ -40,36 +83,19 @@ function Home() {
             <div className="ShowTitle">Manga</div>
           </div>
           <div className="ShowColumn">
-            {isMangaLoading ? (
-              <Face
-                type="happy"
-                text="Loading"
-                width={260}
-                heigth={227}
-                padding={80}
-              />
-            ) : mangaError ? (
-              <Face
-                type="sad"
-                text="can't find data"
-                width={260}
-                heigth={227}
-              />
-            ) : Manga ? (
-              Manga.map((Manga, key) => (
-                <MangaCard
-                  key={key}
-                  chapter={Manga.chapter}
-                  comments={Manga.comments}
-                  image={Manga.image}
-                  releasedate={Manga.releasedate}
-                  title={Manga.title}
-                  likes={Manga.likes}
-                  index={key}
-                ></MangaCard>
-              ))
-            ) : (
-              <Face type="sad" text="ahhhh" width={260} heigth={480} />
+            {isMangaLoading
+              ? Array.from({ length: 10 }).map((_, i) => (
+                  <Skeleton
+                    key={i}
+                    style={{ height: "482px", width: "260px" }}
+                  />
+                ))
+              : manga.map((item) => <MangaCard key={item.id} {...item} />)}
+            <div ref={loadMangaMoreRef} />
+            {isFetchingNextManga && (
+              <div className="SideLoadingFooter">
+                <Face type="happy" text="Loading" />
+              </div>
             )}
           </div>
         </div>
@@ -78,32 +104,19 @@ function Home() {
             <div className="ShowTitle">Music</div>
           </div>
           <div className="ShowColumn">
-            {isMusicLoading ? (
-              <Face
-                type="happy"
-                text="Loading"
-                width={260}
-                heigth={227}
-                padding={80}
-              />
-            ) : musicError ? (
-              <Face
-                type="sad"
-                text="can't find data"
-                width={260}
-                heigth={227}
-              />
-            ) : Music ? (
-              Music.map((Data, key) => (
-                <MusicCard
-                  title={Data.title}
-                  image={Data.image}
-                  index={key}
-                  key={key}
-                ></MusicCard>
-              ))
-            ) : (
-              <Face type="sad" text="ahhhh" width={260} heigth={480} />
+            {isMusicLoading
+              ? Array.from({ length: 10 }).map((_, i) => (
+                  <Skeleton
+                    key={i}
+                    style={{ height: "482px", width: "260px" }}
+                  />
+                ))
+              : music.map((item) => <MusicCard key={item.id} {...item} />)}
+            <div ref={loadMusicMoreRef} />
+            {isFetchingNextMusic && (
+              <div className="SideLoadingFooter">
+                <Face type="happy" text="Loading" />
+              </div>
             )}
           </div>
         </div>

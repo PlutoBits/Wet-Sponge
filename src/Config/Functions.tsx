@@ -7,9 +7,13 @@ import {
   setDoc,
   query,
   where,
+  orderBy,
+  startAfter,
+  limit,
+  QueryDocumentSnapshot,
 } from "firebase/firestore";
 import { auth, db } from "./FirebaseConfig";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
 import type { UserData } from "../assets/types/Types";
 import {
   verifyBeforeUpdateEmail,
@@ -36,36 +40,54 @@ export type MusicItems = {
   image?: string;
 };
 
-async function fetchManga() {
-  const snap = await getDocs(collection(db, "Manga"));
-  return snap.docs.map(
-    (doc) =>
-      ({
-        id: doc.id,
-        ...doc.data(),
-      }) as MangaItems,
-  );
+async function fetchManga(lastDoc?: QueryDocumentSnapshot) {
+  const q = lastDoc
+    ? query(
+        collection(db, "Manga"),
+        orderBy("releasedate", "desc"),
+        startAfter(lastDoc),
+        limit(10),
+      )
+    : query(collection(db, "Manga"), orderBy("releasedate", "desc"), limit(10));
+  const snap = await getDocs(q);
+  return {
+    items: snap.docs.map(
+      (doc) => ({ id: doc.id, ...doc.data() }) as MangaItems,
+    ),
+    lastDoc: snap.docs[snap.docs.length - 1] ?? null,
+  };
 }
 export function useManga() {
-  return useQuery({
+  return useInfiniteQuery({
     queryKey: ["manga"],
-    queryFn: fetchManga,
+    queryFn: ({ pageParam }) => fetchManga(pageParam),
+    initialPageParam: undefined as QueryDocumentSnapshot | undefined,
+    getNextPageParam: (lastPage) => lastPage.lastDoc ?? undefined,
   });
 }
-async function fetchMusic() {
-  const snap = await getDocs(collection(db, "Music"));
-  return snap.docs.map(
-    (doc) =>
-      ({
-        id: doc.id,
-        ...doc.data(),
-      }) as MusicItems,
-  );
+async function fetchMusic(lastDoc?: QueryDocumentSnapshot) {
+  const q = lastDoc
+    ? query(
+        collection(db, "Music"),
+        orderBy("releasedate", "desc"),
+        startAfter(lastDoc),
+        limit(10),
+      )
+    : query(collection(db, "Music"), orderBy("releasedate", "desc"), limit(10));
+  const snap = await getDocs(q);
+  return {
+    items: snap.docs.map(
+      (doc) => ({ id: doc.id, ...doc.data() }) as MusicItems,
+    ),
+    lastDoc: snap.docs[snap.docs.length - 1] ?? null,
+  };
 }
 export function useMusic() {
-  return useQuery({
-    queryKey: ["Music"],
-    queryFn: fetchMusic,
+  return useInfiniteQuery({
+    queryKey: ["music"],
+    queryFn: ({ pageParam }) => fetchMusic(pageParam),
+    initialPageParam: undefined as QueryDocumentSnapshot | undefined,
+    getNextPageParam: (lastPage) => lastPage.lastDoc ?? undefined,
   });
 }
 export async function fetchUserData(

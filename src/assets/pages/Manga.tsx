@@ -1,9 +1,31 @@
 import MangaCard from "../components/MangaCard";
-import Face from "../components/Face";
 import { useManga } from "../../Config/Functions";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+import { useEffect, useRef } from "react";
+import Face from "../components/Face";
 
 function Manga() {
-  const { data: manga = [], isLoading, error } = useManga();
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+    useManga();
+  const manga = data?.pages.flatMap((page) => page.items) ?? [];
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasNextPage && !isFetchingNextPage) {
+          fetchNextPage();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isFetchingNextPage, fetchNextPage, hasNextPage]);
+
   return (
     <>
       <div className="intro">
@@ -15,35 +37,27 @@ function Manga() {
           Read vertically, save progress, and keep the studio library close.
         </div>
       </div>
-      <div className="Container">
-        {isLoading ? (
-          <Face
-            type="happy"
-            text="Loading"
-            width={260}
-            heigth={480}
-            padding={80}
-          />
-        ) : error ? (
-          <Face type="sad" text="Data fetch failed" width={260} heigth={480} />
-        ) : manga ? (
-          manga.map((Manga, key) => (
-            <MangaCard
-              key={key}
-              chapter={Manga.chapter}
-              comments={Manga.comments}
-              image={Manga.image}
-              releasedate={Manga.releasedate}
-              title={Manga.title}
-              likes={Manga.likes}
-              index={key}
-              Motion={true}
-            ></MangaCard>
-          ))
-        ) : (
-          <Face type="sad" text="ahhhh" width={260} heigth={480} />
-        )}
+
+      <div
+        className="Container"
+        style={
+          !isFetchingNextPage
+            ? { paddingBottom: "30px" }
+            : { paddingBottom: "0" }
+        }
+      >
+        {isLoading
+          ? Array.from({ length: 10 }).map((_, i) => (
+              <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
+            ))
+          : manga.map((item) => <MangaCard key={item.id} {...item} />)}
+        <div ref={loadMoreRef} />
       </div>
+      {isFetchingNextPage && (
+        <div className="LoadingFooter">
+          <Face type="happy" text="Loading" />
+        </div>
+      )}
     </>
   );
 }
