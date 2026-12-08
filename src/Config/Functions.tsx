@@ -13,7 +13,7 @@ import {
   QueryDocumentSnapshot,
 } from "firebase/firestore";
 import { auth, db } from "./FirebaseConfig";
-import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import type { UserData } from "../assets/types/Types";
 import {
   verifyBeforeUpdateEmail,
