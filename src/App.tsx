@@ -27,13 +27,15 @@ function App() {
             <ToastContainer theme="dark" position="bottom-right" />
             <BrowserRouter>
               <NavBar />
-              <Routes>
-                {PagesContent.map((Content) => (
-                  <Route path={Content.name} element={Content.element} />
-                ))}
-                <Route path="/" element={<Navigate to="/Home" replace />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
+              <main>
+                <Routes>
+                  {PagesContent.map((Content) => (
+                    <Route path={Content.name} element={Content.element} />
+                  ))}
+                  <Route path="/" element={<Navigate to="/Home" replace />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </main>
             </BrowserRouter>
           </QueryClientProvider>
         </UserProvider>

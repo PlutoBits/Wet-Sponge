@@ -24,7 +24,7 @@ function OptionContainer({ OptionMap }: OptionContainerProp) {
       <div className="OptionContainer">
         {OptionMap.map((option, key) => (
           <button
-            className={"option"}
+            className={"DataOption"}
             onClick={() => {
               handleClick({ name: option.name });
               option.action();

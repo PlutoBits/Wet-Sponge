@@ -32,6 +32,7 @@ function NavBar() {
               onClick={() => {
                 menuRef.current?.showPopover();
               }}
+              aria-label="Open menu"
             >
               <i className="fa-solid fa-bars" />
             </button>
@@ -40,6 +41,7 @@ function NavBar() {
                 className="LogoIcon"
                 src={WetSponge}
                 style={{ width: `44px`, height: `44px` }}
+                alt="Wet Sponge"
               ></img>
               <h1>WET SPONGE</h1>
             </Link>
@@ -71,10 +73,14 @@ function NavBar() {
                 placeholder="Search Wet Sponge.."
               ></input>
             </form>
-            <button className="notification NavButton">
+            <button
+              className="notification NavButton"
+              aria-label="Notifications"
+            >
               <i className="fa-regular fa-bell"></i>
             </button>
             <button
+              aria-label="Search"
               className="SearchInput-min"
               onClick={() => {
                 setMode("search");
@@ -82,7 +88,11 @@ function NavBar() {
             >
               <i className="fa-solid fa-magnifying-glass"></i>
             </button>
-            <NavLink className="ProfileChip" to={"/Account"}>
+            <NavLink
+              className="ProfileChip"
+              to={"/Account"}
+              aria-label="Account"
+            >
               <UserData.Profile />
             </NavLink>
           </div>
@@ -96,7 +106,11 @@ function NavBar() {
         >
           <div className="second-Child popFirst-Child">
             <div className="sideBarTop">
-              <button className="hambar NavButton" onClick={() => closeMenu()}>
+              <button
+                className="hambar NavButton"
+                onClick={() => closeMenu()}
+                aria-label="Open menu"
+              >
                 <i className="fa-solid fa-bars" />
               </button>
               <div className="logo">
@@ -117,7 +131,10 @@ function NavBar() {
             ))}
           </div>
           <div className="popSecond-Child">
-            <button className="notification NavButton popelement">
+            <button
+              className="notification NavButton popelement"
+              aria-label="Notifications"
+            >
               <p>Notifications</p>
               <i className="fa-regular fa-bell"></i>
             </button>
