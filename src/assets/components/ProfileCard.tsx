@@ -20,7 +20,7 @@ function ProfileCard({ data }: { data?: UserData }) {
         </div>
         <div className="ProfileCardRightBottom">
           <p className="Following">
-            Following {Data.followings == null ? 0 : Data.followings}
+            Following {Data.following == null ? 0 : Data.following}
           </p>
           <p className="Follows">
             Followers {Data.followers == null ? 0 : Data.followers}

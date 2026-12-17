@@ -105,7 +105,7 @@ export async function fetchUserData(
     email: data?.email ?? "",
     Bio: data?.Bio ?? "",
     followers: data?.Followers ?? 0,
-    followings: data?.Followings ?? 0,
+    following: data?.Followings ?? 0,
   };
 }
 export async function UpdateBio(newBio: string) {

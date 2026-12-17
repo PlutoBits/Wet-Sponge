@@ -50,7 +50,7 @@ function SettingDetail({
     },
     {
       name: "Following",
-      value: UserData.followings.toString(),
+      value: UserData.following.toString(),
     },
   ];
   return (

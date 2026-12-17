@@ -29,7 +29,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
           Bio: Pet === "Dowg" ? "A Dowg" : "A Cat",
           Profile: Profile,
           followers: 0,
-          followings: 0,
+          following: 0,
         });
         return;
       }
@@ -45,7 +45,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
             Bio: data?.Bio || (Pet === "Dowg" ? "A Dowg" : "A Cat"),
             Profile: Profile,
             followers: data?.followers ?? 0,
-            followings: data?.followings ?? 0,
+            following: data?.following ?? 0,
           });
           if (user.email && user.email !== data?.email) {
             setDoc(

@@ -18,7 +18,7 @@ export type UserData = {
   email: string;
   createdAt: Timestamp;
   followers: number;
-  followings: number;
+  following: number;
   Profile: IconType;
 };
 import { FaRegUser, FaShieldDog } from "react-icons/fa6";
@@ -30,7 +30,7 @@ export const DefaultUserRef: UserData = {
   username: "",
   Profile: FaShieldDog,
   followers: 0,
-  followings: 0,
+  following: 0,
 };
 export const PagesContent = [
   {
