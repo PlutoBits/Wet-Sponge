@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { AccountCardDate } from "../types/Types";
 import Popover from "../components/LogPopover";
-import { Button } from "../../../@/components/ui/button";
-import AccountDataCard from "../components/AccountDataCard";
+import { Button } from "@/components/ui/button";
+import AccountDataCard from "#/assets/components/AccountDataCard";
 import AccountSettings from "../../assets/components/AccountSettings";
 import ProfileCard from "../components/ProfileCard";
 import { useUser } from "../components/AccountContext";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "@/Config/FirebaseConfig.ts";
+import { auth } from "#/Config/FirebaseConfig.ts";
 import { IoSettingsOutline } from "react-icons/io5";
 import { LogOut } from "../../Config/Functions";
+import SetSkeleton from "../components/SetSkeleton";
 
 function Account() {
   const [PopoverOpener, SetPopoverOpener] = useState(false);
@@ -29,15 +30,17 @@ function Account() {
   }, []);
   return (
     <>
-      <div className="intro" style={{ paddingBottom: `25px` }}>
+      <div className="Account-intro">
         <div className="handing">ACCOUNT</div>
-        <div className="title" style={{ padding: `0px 0px 5px 0px` }}>
-          {UserData.displayName}
+        <div className="title" style={{ paddingBottom: `5px` }}>
+          <SetSkeleton Text={UserData.displayName} />
         </div>
         <div className="accUsername aboutwebsite" style={{ padding: 0 }}>
-          @{UserData.username}
+          <SetSkeleton Text={UserData.displayName} Type={"@"} />
         </div>
-        <div className="aboutwebsite">{UserData.Bio}</div>
+        <div className="aboutwebsite">
+          <SetSkeleton Text={UserData.Bio} />
+        </div>
         <div
           className="AboutContainer"
           style={{ paddingBottom: `1px`, margin: `10px 0` }}

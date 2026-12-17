@@ -6,15 +6,15 @@ import react from "react";
 import * as React from "react";
 import { useUser } from "../AccountContext.tsx";
 import AccountSettingProfileCard from "./AccountSettingProfileCard.tsx";
-import { DisplayNameSchema, UsernameSchema } from "@/Schema.tsx";
+import { DisplayNameSchema, UsernameSchema } from "#/Schema.tsx";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { auth } from "@/Config/FirebaseConfig.ts";
+import { auth } from "#/Config/FirebaseConfig.ts";
 import {
   isUsernameTaken,
   UpdateDisplayName,
   UpdateUsername,
-} from "@/Config/Functions.tsx";
+} from "#/Config/Functions.tsx";
 
 function SettingProfileTab({
   setSiderType,

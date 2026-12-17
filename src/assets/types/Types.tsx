@@ -1,4 +1,13 @@
-import { Home, Manga, Music, Cafe, About, Account, Terms } from "../pages/path";
+import {
+  Home,
+  Manga,
+  Music,
+  Cafe,
+  About,
+  Account,
+  Terms,
+  Profile,
+} from "../pages/path";
 import { Timestamp } from "firebase/firestore/lite";
 
 import type { IconType } from "react-icons";
@@ -8,8 +17,8 @@ export type UserData = {
   Bio: string;
   email: string;
   createdAt: Timestamp;
-  Followers: number;
-  Followings: number;
+  followers: number;
+  followings: number;
   Profile: IconType;
 };
 import { FaRegUser, FaShieldDog } from "react-icons/fa6";
@@ -20,8 +29,8 @@ export const DefaultUserRef: UserData = {
   email: "",
   username: "",
   Profile: FaShieldDog,
-  Followers: 0,
-  Followings: 0,
+  followers: 0,
+  followings: 0,
 };
 export const PagesContent = [
   {
@@ -52,19 +61,15 @@ export const PagesContent = [
     name: "/Terms",
     element: <Terms />,
   },
+  {
+    name: "/:username",
+    element: <Profile />,
+  },
 ];
 
 export const AccountCardDate = [
   {
     name: "Reading History",
-    DataMap: [
-      { name: "Rain Arc Signal" },
-      { name: "Subway Loop: Pilot" },
-      { name: "Ink Wave" },
-    ],
-  },
-  {
-    name: "Watch History",
     DataMap: [
       { name: "Rain Arc Signal" },
       { name: "Subway Loop: Pilot" },
@@ -80,32 +85,11 @@ export const AccountCardDate = [
     ],
   },
   {
-    name: "Saved Manga",
-    DataMap: [
-      { name: "Rain Arc Signal" },
-      { name: "Subway Loop: Pilot" },
-      { name: "Ink Wave" },
-    ],
-  },
-  {
-    name: "Saved Videos",
-    DataMap: [
-      { name: "Rain Arc Signal" },
-      { name: "Subway Loop: Pilot" },
-      { name: "Ink Wave" },
-      { name: "Rain Arc Signal" },
-      { name: "Subway Loop: Pilot" },
-      { name: "Ink Wave" },
-      { name: "Rain Arc Signal" },
-      { name: "Subway Loop: Pilot" },
-      { name: "Ink Wave" },
-    ],
-  },
-  {
     name: "Saved Music",
     DataMap: [
       { name: "Rain Arc Signal" },
       { name: "Subway Loop: Pilot" },
+      { name: "Ink Wave" },
       { name: "Ink Wave" },
     ],
   },
@@ -118,7 +102,7 @@ export const ArticleData = [
   },
   {
     Articletitle: "Founder",
-    Articledescription: "PAIRIO / G7",
+    Articledescription: "Friday / G7",
   },
   {
     Articletitle: "Co-Founders",
@@ -160,6 +144,7 @@ import { GoShieldCheck } from "react-icons/go";
 import { LuMusic4 } from "react-icons/lu";
 import { MdBookmarkBorder } from "react-icons/md";
 import { TbListDetails } from "react-icons/tb";
+import { IoCafeOutline } from "react-icons/io5";
 export const options = [
   {
     name: "Read Manga",
@@ -170,6 +155,11 @@ export const options = [
     name: "Listen Music",
     path: "/Music",
     icon: <LuMusic4 />,
+  },
+  {
+    name: "Cafe",
+    path: "/Cafe",
+    icon: <IoCafeOutline />,
   },
 ];
 import { MdOutlinePrivacyTip } from "react-icons/md";

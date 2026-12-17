@@ -3,17 +3,17 @@ import { useEffect, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import * as z from "zod";
-import { Button } from "../../../@/components/ui/button";
-import { Label } from "../../../@/components/ui/label";
-import { CardFooter } from "../../../@/components/ui/card";
-import { Field } from "../../../@/components/ui/field";
-import { FieldError } from "../../../@/components/ui/field";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { CardFooter } from "@/components/ui/card";
+import { Field } from "@/components/ui/field";
+import { FieldError } from "@/components/ui/field";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "../../../@/components/ui/input-group";
-import { Checkbox } from "../../../@/components/ui/checkbox";
+} from "@/components/ui/input-group";
+import { Checkbox } from "@/components/ui/checkbox";
 
 //* Image Imports *//̥
 import { Link } from "react-router-dom";
@@ -35,8 +35,8 @@ import {
   classicSignUp,
   sendVerification,
   LoginWithGoogle,
-} from "../../Config/Functions";
-import { auth } from "../../Config/FirebaseConfig";
+} from "#/Config/Functions";
+import { auth } from "#/Config/FirebaseConfig";
 import { sendPasswordResetEmail } from "firebase/auth";
 
 //* Props *//

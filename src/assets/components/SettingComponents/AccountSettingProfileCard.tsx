@@ -3,7 +3,7 @@ import { FaPen } from "react-icons/fa";
 import { FaSave } from "react-icons/fa";
 import { useUser } from "../AccountContext";
 import { useState } from "react";
-import { UpdateBio } from "../../../Config/Functions";
+import { UpdateBio } from "#/Config/Functions";
 
 function ProfileCard({
   className,
@@ -58,7 +58,7 @@ function ProfileCard({
               <>
                 {pen && (
                   <>
-                    <p>{AccountData.Bio}</p>
+                    {AccountData.Bio}
                     <button
                       className="PenButtonBio"
                       onClick={() => SetEdit(!inEdit)}

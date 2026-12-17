@@ -1,6 +1,12 @@
 import NotFoundItem from "../components/Face";
 
-function NotFoundPage() {
+function NotFoundPage({
+  message,
+  type = "PAGE",
+}: {
+  message?: string;
+  type?: string;
+}) {
   return (
     <>
       {
@@ -27,9 +33,11 @@ function NotFoundPage() {
       }
       <div className="NotFoundShall">
         <NotFoundItem heigth={70} type="sad" />
-        <h1 className="title">PAGE NOT FOUND</h1>
+        <h1 className="title">{type} NOT FOUND</h1>
         <p className="handing">
-          You went too deep into Wet Sponge that you came to an end.
+          {message
+            ? message
+            : "You went too deep into Wet Sponge that you came to an end."}
         </p>
         <h1 className="aboutwebsite">404</h1>
       </div>

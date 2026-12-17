@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import { options } from "../types/Types";
 import { useManga, useMusic } from "../../Config/Functions";
+import { useRef, useEffect, useState } from "react";
 import Face from "../components/Face";
 import MangaCard from "../components/MangaCard";
 import MusicCard from "../components/MusicCard";
-import { useRef, useEffect } from "react";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { IoIosArrowBack } from "react-icons/io";
+import { IoIosArrowForward } from "react-icons/io";
 
 function Home() {
   const {
@@ -29,6 +31,36 @@ function Home() {
 
   const loadMangaMoreRef = useRef<HTMLDivElement>(null);
   const loadMusicMoreRef = useRef<HTMLDivElement>(null);
+  const MangaRowRef = useRef<HTMLDivElement>(null);
+  const MusicRowRef = useRef<HTMLDivElement>(null);
+  const [MangaLeftArrow, SetMangaLeftArrow] = useState(false);
+  const [MangaRightArrow, SetMangaRightArrow] = useState(false);
+  const [MusicLeftArrow, SetMusicLeftArrow] = useState(false);
+  const [MusicRightArrow, SetMusicRightArrow] = useState(false);
+
+  useEffect(() => {
+    const EL = MangaRowRef.current;
+    if (!EL) return;
+    const update = () => {
+      SetMangaLeftArrow(EL.scrollLeft > 0);
+      SetMangaRightArrow(EL.scrollLeft + EL.clientWidth < EL.scrollWidth - 1);
+    };
+    update();
+    EL.addEventListener("scroll", update);
+    return () => EL.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    const EL = MusicRowRef.current;
+    if (!EL) return;
+    const update = () => {
+      SetMusicLeftArrow(EL.scrollLeft > 0);
+      SetMusicRightArrow(EL.scrollLeft + EL.clientWidth < EL.scrollWidth - 1);
+    };
+    update();
+    EL.addEventListener("scroll", update);
+    return () => EL.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
     const el = loadMangaMoreRef.current;
@@ -44,6 +76,17 @@ function Home() {
     observer.observe(el);
     return () => observer.disconnect();
   }, [isFetchingNextManga, fetchNextManga, hasNextManga]);
+
+  const scrollMangaRow = (dir: number) => {
+    const el = MangaRowRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
+  const scrollMusicRow = (dir: number) => {
+    const el = MusicRowRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
 
   useEffect(() => {
     const el = loadMusicMoreRef.current;
@@ -82,7 +125,14 @@ function Home() {
           <div className="ShowTitleRow">
             <div className="ShowTitle">Manga</div>
           </div>
-          <div className="ShowColumn">
+          {MangaLeftArrow && (
+            <div className={"RowArrow RowArrowLeft"}>
+              <button onClick={() => scrollMangaRow(-1)}>
+                <IoIosArrowBack />
+              </button>
+            </div>
+          )}
+          <div className="ShowColumn" ref={MangaRowRef}>
             {isMangaLoading
               ? Array.from({ length: 10 }).map((_, i) => (
                   <Skeleton
@@ -98,12 +148,26 @@ function Home() {
               </div>
             )}
           </div>
+          {MangaRightArrow && (
+            <div className={`RowArrow RowArrowRight`}>
+              <button onClick={() => scrollMangaRow(1)}>
+                <IoIosArrowForward />
+              </button>
+            </div>
+          )}
         </div>
         <div className="ShowRow">
           <div className="ShowTitleRow">
             <div className="ShowTitle">Music</div>
           </div>
-          <div className="ShowColumn">
+          {MusicLeftArrow && (
+            <div className={`RowArrow RowArrowLeft`}>
+              <button onClick={() => scrollMusicRow(-1)}>
+                <IoIosArrowBack />
+              </button>
+            </div>
+          )}
+          <div className="ShowColumn" ref={MusicRowRef}>
             {isMusicLoading
               ? Array.from({ length: 10 }).map((_, i) => (
                   <Skeleton
@@ -119,6 +183,13 @@ function Home() {
               </div>
             )}
           </div>
+          {MusicRightArrow && (
+            <div className={`RowArrow RowArrowRight`}>
+              <button onClick={() => scrollMusicRow(1)}>
+                <IoIosArrowForward />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </>

@@ -18,8 +18,7 @@ function About() {
           <div className="handing">ABOUT</div>
           <div className="title">Wet Sponge</div>
           <div className="aboutwebsite">
-            Creating original manga, animation, and music under one creative
-            studio.
+            Creating original manga, and music under one creative studio.
           </div>
           <div className="AboutContainer">
             {ArticleData.map((Data, key) => (

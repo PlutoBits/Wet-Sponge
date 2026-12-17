@@ -6,11 +6,11 @@ import { IoIosArrowBack } from "react-icons/io";
 import { useUser } from "../AccountContext";
 import * as z from "zod";
 import OptionContainer from "../OptionContainer";
-import { PasswordSchema, EmailSchema, DeleteUserSchema } from "@/Schema.tsx";
+import { PasswordSchema, EmailSchema, DeleteUserSchema } from "#/Schema.tsx";
 import { IoEyeOutline } from "react-icons/io5";
 import { FaEyeSlash } from "react-icons/fa";
-import { auth } from "@/Config/FirebaseConfig";
-import { getPlainError, UpdateEmail } from "@/Config/Functions";
+import { auth } from "#/Config/FirebaseConfig";
+import { getPlainError, UpdateEmail } from "#/Config/Functions";
 import {
   updatePassword,
   reauthenticateWithCredential,
@@ -18,7 +18,7 @@ import {
   EmailAuthProvider,
 } from "firebase/auth";
 import { deleteDoc, doc } from "firebase/firestore";
-import { db } from "@/Config/FirebaseConfig";
+import { db } from "#/Config/FirebaseConfig";
 
 function SettingSecurityTab({
   setNavBarOpen,

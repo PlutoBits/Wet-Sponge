@@ -1,7 +1,9 @@
 import { useUser } from "./AccountContext";
+import type { UserData } from "../types/Types";
 
-function ProfileCard() {
+function ProfileCard({ data }: { data?: UserData }) {
   const { UserData } = useUser();
+  const Data = data ? data : UserData;
 
   return (
     <div className="ProfileCard">
@@ -14,11 +16,15 @@ function ProfileCard() {
       </div>
       <div className="ProfileCardRight">
         <div className="ProfileCardRightTop">
-          <div className="username">{UserData.displayName}</div>
+          <div className="username">{Data.displayName}</div>
         </div>
         <div className="ProfileCardRightBottom">
-          <p className="Following">Following {UserData.Followings}</p>
-          <p className="Follows">Followers {UserData.Followers}</p>
+          <p className="Following">
+            Following {Data.followings == null ? 0 : Data.followings}
+          </p>
+          <p className="Follows">
+            Followers {Data.followers == null ? 0 : Data.followers}
+          </p>
         </div>
       </div>
     </div>

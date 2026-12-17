@@ -11,6 +11,9 @@ import {
   startAfter,
   limit,
   QueryDocumentSnapshot,
+  writeBatch,
+  serverTimestamp,
+  increment,
 } from "firebase/firestore";
 import { auth, db } from "./FirebaseConfig";
 import { useInfiniteQuery } from "@tanstack/react-query";
@@ -101,8 +104,8 @@ export async function fetchUserData(
     displayName: data?.displayName || "",
     email: data?.email ?? "",
     Bio: data?.Bio ?? "",
-    Followers: data?.Followers ?? 0,
-    Followings: data?.Followings ?? 0,
+    followers: data?.Followers ?? 0,
+    followings: data?.Followings ?? 0,
   };
 }
 export async function UpdateBio(newBio: string) {
@@ -333,4 +336,69 @@ export const ValuePrivacy = async () => {
   const ref = doc(db, "watchList", user.uid);
   const snap = await getDoc(ref);
   return snap.data()?.privacy ?? false;
+};
+
+export const SearchUserByUsername = async (handle: string) => {
+  const q = query(
+    collection(db, "publicUserInfo"),
+    where("username", "==", handle),
+  );
+  const snap = await getDocs(q);
+  if (snap.empty) return null;
+  const d = snap.docs[0];
+  return { uid: d.id, ...d.data() };
+};
+
+export const FollowUser = async (uid: string, targetUid: string) => {
+  if (uid === targetUid) return;
+  const batch = writeBatch(db);
+
+  const followingDoc = doc(db, "publicUserInfo", uid, "following", targetUid);
+  const followDoc = doc(db, "publicUserInfo", targetUid, "followers", uid);
+
+  batch.set(followingDoc, { createdAt: serverTimestamp() });
+  batch.set(followDoc, { createdAt: serverTimestamp() });
+
+  batch.update(doc(db, "publicUserInfo", targetUid), {
+    followers: increment(1),
+  });
+  batch.update(doc(db, "publicUserInfo", uid), { following: increment(1) });
+
+  await batch.commit();
+};
+
+export const UnFollowUser = async (uid: string, targetUid: string) => {
+  if (uid === targetUid) return;
+
+  const batch = writeBatch(db);
+
+  const followingDoc = doc(db, "publicUserInfo", uid, "following", targetUid);
+  const followDoc = doc(db, "publicUserInfo", targetUid, "followers", uid);
+
+  batch.update(doc(db, "publicUserInfo", uid), { following: increment(-1) });
+  batch.update(doc(db, "publicUserInfo", targetUid), {
+    followers: increment(-1),
+  });
+
+  batch.delete(followingDoc);
+  batch.delete(followDoc);
+
+  await batch.commit();
+};
+
+export const isFollowed = async (uid: string, targetUid: string) => {
+  if (uid === targetUid) return;
+
+  const snap = await getDoc(
+    doc(db, "publicUserInfo", uid, "following", targetUid),
+  );
+
+  return snap.exists();
+};
+
+export const fetchFollowingList = async (uid: string) => {
+  const snap = await getDocs(
+    collection(db, "publicUserInfo", uid, "following"),
+  );
+  return snap.docs.map((d) => d.id);
 };

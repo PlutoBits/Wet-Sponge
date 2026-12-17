@@ -1,7 +1,6 @@
 import MangaCard from "../components/MangaCard";
 import { useManga } from "../../Config/Functions";
 import Skeleton from "react-loading-skeleton";
-import "react-loading-skeleton/dist/skeleton.css";
 import { useEffect, useRef } from "react";
 import Face from "../components/Face";
 

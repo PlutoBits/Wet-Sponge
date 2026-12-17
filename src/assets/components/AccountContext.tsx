@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 import { type ReactNode } from "react";
 import type { UserData } from "../types/Types";
 import { DefaultUserRef } from "../types/Types";
-import { auth, db } from "@/Config/FirebaseConfig";
+import { auth, db } from "#/Config/FirebaseConfig";
 import { onAuthStateChanged } from "firebase/auth";
 import { FaShieldDog, FaShieldCat } from "react-icons/fa6";
 import { Timestamp } from "firebase/firestore/lite";
@@ -28,8 +28,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
           email: "",
           Bio: Pet === "Dowg" ? "A Dowg" : "A Cat",
           Profile: Profile,
-          Followers: 0,
-          Followings: 0,
+          followers: 0,
+          followings: 0,
         });
         return;
       }
@@ -44,8 +44,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
             email: data?.email ?? "",
             Bio: data?.Bio || (Pet === "Dowg" ? "A Dowg" : "A Cat"),
             Profile: Profile,
-            Followers: data?.Followers ?? 0,
-            Followings: data?.Followings ?? 0,
+            followers: data?.followers ?? 0,
+            followings: data?.followings ?? 0,
           });
           if (user.email && user.email !== data?.email) {
             setDoc(

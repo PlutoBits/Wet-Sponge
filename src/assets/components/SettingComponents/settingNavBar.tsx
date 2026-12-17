@@ -1,7 +1,7 @@
-import ProfileCard from "@/assets/components/SettingComponents/AccountSettingProfileCard";
-import AccountSettingsBox from "@/assets/components/AccountSettingsBox.tsx";
-import { useUser } from "@/assets/components/AccountContext.tsx";
-import { tabs } from "@/assets/types/Types.tsx";
+import ProfileCard from "#/assets/components/SettingComponents/AccountSettingProfileCard";
+import AccountSettingsBox from "#/assets/components/AccountSettingsBox.tsx";
+import { useUser } from "#/assets/components/AccountContext.tsx";
+import { tabs } from "#/assets/types/Types.tsx";
 import react from "react";
 import * as React from "react";
 

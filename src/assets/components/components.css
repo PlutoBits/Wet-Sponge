@@ -116,11 +116,11 @@
 .searchPill {
   display: flex;
   align-items: center;
-  width: 250px;
+  flex: 1;
   height: 42px;
   padding: 0 12px;
   overflow: hidden;
-  gap: 15px;
+  gap: 5px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background-color: var(--surface);
@@ -409,7 +409,7 @@
   width: 32px;
   height: 27px;
   border: none;
-  border-radius: 8px;
+  border-radius: 5px;
   background-color: var(--button);
   cursor: pointer;
 }
@@ -569,7 +569,6 @@
 .ProfileCardRightBottom {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 5px;
 }
 .Follows {
@@ -1546,6 +1545,8 @@
   justify-content: space-between;
   padding: 5px;
   border-bottom: 1px solid var(--active-border);
+  align-items: center;
+  gap: 12px;
 }
 .dataCase .n {
   font-size: 1rem;
@@ -1554,9 +1555,15 @@
 .dataCase .v {
   font-size: 1rem;
   font-weight: 200;
-  padding: 0 2px;
   border: 1px solid var(--active-border);
   border-radius: 6px;
+  flex: 1;
+  min-width: 0;
+  max-width: 75%;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+  padding: 4px 8px;
+  text-align: left;
 }
 .dataCase[data-state="dataCaseNoBottom"] {
   border: 0;

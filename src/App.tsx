@@ -8,8 +8,9 @@ import { PagesContent } from "./assets/types/Types";
 import NotFoundPage from "./assets/pages/NotFoundPage";
 import "./assets/pages/pages.css";
 import "./assets/components/components.css";
+import "react-loading-skeleton/dist/skeleton.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { UserProvider } from "./assets/components/AccountContext";
+import { UserProvider } from "#/assets/components/AccountContext.tsx";
 import { SkeletonTheme } from "react-loading-skeleton";
 
 const queryClient = new QueryClient();
@@ -33,6 +34,7 @@ function App() {
                     <Route path={Content.name} element={Content.element} />
                   ))}
                   <Route path="/" element={<Navigate to="/Home" replace />} />
+                  <Route path="/404" element={<NotFoundPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </main>

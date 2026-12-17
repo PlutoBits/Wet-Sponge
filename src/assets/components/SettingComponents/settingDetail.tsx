@@ -46,11 +46,11 @@ function SettingDetail({
     },
     {
       name: "Followers",
-      value: UserData.Followers.toString(),
+      value: UserData.followers.toString(),
     },
     {
       name: "Following",
-      value: UserData.Followings.toString(),
+      value: UserData.followings.toString(),
     },
   ];
   return (

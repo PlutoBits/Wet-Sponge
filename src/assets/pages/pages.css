@@ -14,6 +14,7 @@
   --border-hover: #303030;
   --active-broder: #191819;
   --showdow: #ffffff4d;
+  --Dark-showdow: #000000a2;
   --card-border: #393939;
   --button: #6b6b6b;
   --active-button: #7b7b7b;
@@ -71,7 +72,7 @@ body {
 .title {
   font-size: clamp(2rem, 5.5vw, 3rem);
   font-weight: 700;
-  line-height: clamp(2.2rem, 5vw, 5rem);
+  line-height: clamp(2.2rem, 5vw, 3.5rem);
 }
 .title,
 .aboutwebsite,
@@ -126,6 +127,60 @@ body {
 }
 
 /* HOME page classes */
+.ShowRow {
+  position: relative;
+}
+.RowArrow {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  height: 100%;
+  min-width: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  transition: all 550ms ease;
+}
+.RowArrow button {
+  pointer-events: all;
+  width: 50px;
+  height: 50px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.RowArrow.RowArrowLeft {
+  left: 0;
+}
+.RowArrow.RowArrowRight {
+  right: 0;
+}
+.RowArrowLeft:has(button:hover) {
+  background: #ffffff;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+.RowArrowRight:has(button:hover) {
+  background: #ffffff;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+}
+.ShowColumn {
+  scrollbar-width: none;
+}
+.ShowColumn::-webkit-scrollbar {
+  display: none;
+}
 .title-home {
   font-size: clamp(50px, 150px, 20vw);
   font-weight: 700;
@@ -324,6 +379,13 @@ body {
   text-align: center;
   flex: 1;
 }
+.Account-intro {
+  color: var(--text);
+  padding: 3.8vw 8vw 25px;
+  min-height: calc(100vh - 75px);
+  display: flex;
+  flex-direction: column;
+}
 .SignInButton i {
   font-size: 1rem;
 }
@@ -336,6 +398,7 @@ body {
 .SignOutArea {
   display: flex;
   width: 100%;
+  margin-top: auto;
 }
 .SettingsBtn {
   justify-content: center;

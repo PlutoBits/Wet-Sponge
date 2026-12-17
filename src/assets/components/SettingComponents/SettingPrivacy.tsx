@@ -1,6 +1,6 @@
 import { IoIosMenu } from "react-icons/io";
 import react, { useEffect, useState } from "react";
-import { togglePrivacy, ValuePrivacy } from "@/Config/Functions";
+import { togglePrivacy, ValuePrivacy } from "#/Config/Functions";
 
 function SettingPrivacy({
   setNavBarOpen,
