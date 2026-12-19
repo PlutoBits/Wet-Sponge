@@ -11,12 +11,16 @@ import { auth } from "#/Config/FirebaseConfig.ts";
 import { IoSettingsOutline } from "react-icons/io5";
 import { LogOut } from "../../Config/Functions";
 import SetSkeleton from "../components/SetSkeleton";
+import FollowingPopover from "../components/FollowingPopover";
+import FollowersPopover from "../components/FollowersPopover";
 
 function Account() {
   const [PopoverOpener, SetPopoverOpener] = useState(false);
   const [SettingPopoverOpener, SetSettingPopoverOpener] = useState(false);
   const { UserData } = useUser();
   const [IsUserLogged, SetUserLogged] = useState(false);
+  const [followPopoverOpener, SetFollowPopoverOpener] = useState(false);
+  const [followerPopoverOpener, SetFollowerPopoverOpener] = useState(false);
 
   useEffect(() => {
     const cell = onAuthStateChanged(auth, (user) => {
@@ -45,7 +49,10 @@ function Account() {
           className="AboutContainer"
           style={{ paddingBottom: `1px`, margin: `10px 0` }}
         >
-          <ProfileCard></ProfileCard>
+          <ProfileCard
+            FollowingOnClick={() => SetFollowPopoverOpener(true)}
+            FollowerOnClick={() => SetFollowerPopoverOpener(true)}
+          ></ProfileCard>
           {AccountCardDate.map((data, key) => {
             return (
               <AccountDataCard
@@ -95,6 +102,28 @@ function Account() {
       <AccountSettings
         open={SettingPopoverOpener}
         onClose={() => SetSettingPopoverOpener(false)}
+      />
+      {followPopoverOpener && (
+        <div
+          className="barrier"
+          onClick={() => SetFollowPopoverOpener(false)}
+        />
+      )}
+      <FollowingPopover
+        TargetUid={auth.currentUser?.uid ? auth.currentUser.uid : ""}
+        open={followPopoverOpener}
+        onClose={() => SetFollowPopoverOpener(false)}
+      />
+      {followerPopoverOpener && (
+        <div
+          className="barrier"
+          onClick={() => SetFollowerPopoverOpener(false)}
+        />
+      )}
+      <FollowersPopover
+        TargetUid={auth.currentUser?.uid ? auth.currentUser.uid : ""}
+        open={followerPopoverOpener}
+        onClose={() => SetFollowerPopoverOpener(false)}
       />
     </>
   );

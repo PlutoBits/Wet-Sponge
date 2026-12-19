@@ -17,7 +17,6 @@ import {
 } from "firebase/firestore";
 import { auth, db } from "./FirebaseConfig";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import type { UserData } from "../assets/types/Types";
 import {
   verifyBeforeUpdateEmail,
   sendEmailVerification,
@@ -60,6 +59,7 @@ async function fetchManga(lastDoc?: QueryDocumentSnapshot) {
     lastDoc: snap.docs[snap.docs.length - 1] ?? null,
   };
 }
+
 export function useManga() {
   return useInfiniteQuery({
     queryKey: ["manga"],
@@ -68,6 +68,7 @@ export function useManga() {
     getNextPageParam: (lastPage) => lastPage.lastDoc ?? undefined,
   });
 }
+
 async function fetchMusic(lastDoc?: QueryDocumentSnapshot) {
   const q = lastDoc
     ? query(
@@ -85,6 +86,7 @@ async function fetchMusic(lastDoc?: QueryDocumentSnapshot) {
     lastDoc: snap.docs[snap.docs.length - 1] ?? null,
   };
 }
+
 export function useMusic() {
   return useInfiniteQuery({
     queryKey: ["music"],
@@ -93,21 +95,17 @@ export function useMusic() {
     getNextPageParam: (lastPage) => lastPage.lastDoc ?? undefined,
   });
 }
-export async function fetchUserData(
-  uid: string,
-): Promise<Omit<UserData, "Profile">> {
+export async function fetchUserData(uid: string) {
   const snap = await getDoc(doc(db, "publicUserInfo", uid));
   const data = snap.data();
   return {
-    createdAt: data?.createdAt ?? Timestamp.now(),
-    username: data?.username || "",
-    displayName: data?.displayName || "",
-    email: data?.email ?? "",
-    Bio: data?.Bio ?? "",
-    followers: data?.Followers ?? 0,
-    following: data?.Followings ?? 0,
+    uid,
+    ...data,
+    followers: data?.followers ?? 0,
+    following: data?.following ?? 0,
   };
 }
+
 export async function UpdateBio(newBio: string) {
   const user = auth.currentUser;
   if (!user) return;
@@ -118,6 +116,7 @@ export async function UpdateBio(newBio: string) {
     { merge: true },
   );
 }
+
 export const UpdateUsername = (username: string, uid: string) => {
   return Promise.all([
     setDoc(
@@ -128,6 +127,7 @@ export const UpdateUsername = (username: string, uid: string) => {
     setDoc(doc(db, "User", uid), { username: username }, { merge: true }),
   ]);
 };
+
 export const UpdateDisplayName = (displayName: string, uid: string) => {
   return Promise.all([
     setDoc(
@@ -138,6 +138,7 @@ export const UpdateDisplayName = (displayName: string, uid: string) => {
     setDoc(doc(db, "User", uid), { displayName: displayName }, { merge: true }),
   ]);
 };
+
 export const UpdateEmail = async (email: string) => {
   const user = auth.currentUser;
   if (!user) return;
@@ -216,6 +217,7 @@ export async function SetUpUser({
     { merge: true },
   );
 }
+
 export async function isUsernameTaken(username: string) {
   const q = query(
     collection(db, "publicUserInfo"),
@@ -261,6 +263,7 @@ export async function classicSignUp({
     email: email,
   });
 }
+
 export async function classicLogin({
   password,
   email,
@@ -318,6 +321,7 @@ export function getPlainError(error: unknown): string {
       return "Error unknown.";
   }
 }
+
 export const togglePrivacy = async (value: boolean) => {
   const user = auth.currentUser;
   if (!user) return;
@@ -330,6 +334,7 @@ export const togglePrivacy = async (value: boolean) => {
     await setDoc(ref, { privacy: value }, { merge: true });
   }
 };
+
 export const ValuePrivacy = async () => {
   const user = auth.currentUser;
   if (!user) return false;
@@ -400,5 +405,17 @@ export const fetchFollowingList = async (uid: string) => {
   const snap = await getDocs(
     collection(db, "publicUserInfo", uid, "following"),
   );
-  return snap.docs.map((d) => d.id);
+  return snap.docs.map((d) => ({
+    uid: d.id,
+    followedOn: d.data().createdAt,
+  }));
+};
+export const fetchFollowersList = async (uid: string) => {
+  const snap = await getDocs(
+    collection(db, "publicUserInfo", uid, "followers"),
+  );
+  return snap.docs.map((d) => ({
+    uid: d.id,
+    StartedFollowingOn: d.data().createdAt,
+  }));
 };

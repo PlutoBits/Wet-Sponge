@@ -12,6 +12,9 @@ import { AccountCardDate } from "../types/Types";
 import AccountDataCard from "../components/AccountDataCard";
 import { auth } from "#/Config/FirebaseConfig";
 import ProfileCard from "../components/ProfileCard";
+import FollowingPopover from "../components/FollowingPopover";
+import FollowersPopover from "../components/FollowersPopover";
+import Loader from "../components/Loader";
 
 function Profile() {
   const { username } = useParams();
@@ -21,6 +24,29 @@ function Profile() {
   const [UserFound, setUserFound] = useState(true);
   const [isUserFollowed, setIsUserFollowed] = useState(false);
   const [ChangeFollowState, setChangeFollowState] = useState(false);
+  const [followPopoverOpener, SetFollowPopoverOpener] = useState(false);
+  const [followerPopoverOpener, SetFollowerPopoverOpener] = useState(false);
+  const [followLoading, setFollowLoading] = useState(false);
+  const [unfollowLoading, setUnFollowLoading] = useState(false);
+
+  const handleFollow = async () => {
+    setFollowLoading(true);
+    try {
+      await FollowUser(Uid, ReceivedUserData.uid);
+      setChangeFollowState(!ChangeFollowState);
+    } finally {
+      setFollowLoading(false);
+    }
+  };
+  const handleUnFollow = async () => {
+    setUnFollowLoading(true);
+    try {
+      await UnFollowUser(Uid, ReceivedUserData.uid);
+      setChangeFollowState(!ChangeFollowState);
+    } finally {
+      setUnFollowLoading(false);
+    }
+  };
 
   useEffect(() => {
     if (!handle) return;
@@ -67,7 +93,11 @@ function Profile() {
             className="AboutContainer"
             style={{ paddingBottom: `1px`, margin: `10px 0` }}
           >
-            <ProfileCard data={ReceivedUserData} />
+            <ProfileCard
+              data={ReceivedUserData}
+              FollowingOnClick={() => SetFollowPopoverOpener(true)}
+              FollowerOnClick={() => SetFollowerPopoverOpener(true)}
+            />
             {AccountCardDate.map((data, key) => {
               return (
                 <AccountDataCard
@@ -83,24 +113,18 @@ function Profile() {
               {isUserFollowed ? (
                 <button
                   className="SignInButton"
-                  onClick={() =>
-                    UnFollowUser(Uid, ReceivedUserData.uid).then(() =>
-                      setChangeFollowState(!ChangeFollowState),
-                    )
-                  }
+                  disabled={unfollowLoading}
+                  onClick={handleUnFollow}
                 >
-                  Unfollow
+                  {unfollowLoading ? <Loader /> : "Unfollow"}
                 </button>
               ) : (
                 <button
                   className="SignInButton"
-                  onClick={() =>
-                    FollowUser(Uid, ReceivedUserData.uid).then(() =>
-                      setChangeFollowState(!ChangeFollowState),
-                    )
-                  }
+                  onClick={handleFollow}
+                  disabled={followLoading}
                 >
-                  Follow
+                  {followLoading ? <Loader /> : "Follow"}
                 </button>
               )}
             </div>
@@ -114,6 +138,28 @@ function Profile() {
           type={"USERNAME"}
         />
       )}
+      {followPopoverOpener && (
+        <div
+          className="barrier"
+          onClick={() => SetFollowPopoverOpener(false)}
+        />
+      )}
+      <FollowingPopover
+        TargetUid={ReceivedUserData?.uid ?? ""}
+        open={followPopoverOpener}
+        onClose={() => SetFollowPopoverOpener(false)}
+      />
+      {followerPopoverOpener && (
+        <div
+          className="barrier"
+          onClick={() => SetFollowerPopoverOpener(false)}
+        />
+      )}
+      <FollowersPopover
+        TargetUid={ReceivedUserData?.uid ?? ""}
+        open={followerPopoverOpener}
+        onClose={() => SetFollowerPopoverOpener(false)}
+      />
     </>
   );
 }

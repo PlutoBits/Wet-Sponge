@@ -1,3 +1,5 @@
+import Loader from "#/assets/components/Loader";
+
 function Terms() {
   return (
     <>
@@ -7,6 +9,7 @@ function Terms() {
         <div className="aboutwebsite">
           Please read these terms carefully before using Wet Sponge.
         </div>
+        <Loader />
       </div>
     </>
   );

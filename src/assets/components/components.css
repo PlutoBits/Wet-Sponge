@@ -26,6 +26,7 @@
   --active-button: #7b7b7b;
   --link: #4890d8;
   --Dark-Link: #5e5e5e;
+  --Menu-bg: #080808d3;
 
   --text: #ffffff;
   --text-secondary: #a5a5a5;
@@ -571,14 +572,22 @@
   align-items: center;
   gap: 5px;
 }
-.Follows {
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
+.Follows,
 .Following {
   color: var(--text-muted);
   font-size: 12px;
+  cursor: pointer;
+}
+.FollowingMuted {
+  cursor: default;
+  text-decoration: none !important;
+}
+.FollowingMuted:hover {
+  text-decoration: none Imp !important;
+}
+.Following:hover,
+.Follows:hover {
+  text-decoration: underline;
 }
 
 /* AnimationCard.tsx */
@@ -1613,4 +1622,133 @@
   font-size: 0.8rem;
   font-weight: 400;
   color: var(--text-muted);
+}
+
+/* FollowingPopover */
+.SidePopoveruCompartment {
+  transform: translateX(100%);
+  opacity: 0;
+  scrollbar-color: #888888 #00000000;
+  scrollbar-width: thin;
+  margin: auto 0 auto auto;
+  transition:
+    opacity 0.2s ease-in-out,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete,
+    scrollbar-color 0.2s allow-discrete;
+}
+.SidePopoveruCompartment:popover-open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+@starting-style {
+  .SidePopoveruCompartment:popover-open {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  .SidePopoveruCompartment:popover-open::backdrop {
+    backdrop-filter: blur(0);
+    background-color: rgba(0, 0, 0, 0);
+  }
+}
+.SidePopoveruCompartment:popover-open::backdrop {
+  backdrop-filter: blur(12px);
+  background-color: rgba(0, 0, 0, 0.4);
+}
+.SidePopoveruCompartment::backdrop {
+  backdrop-filter: blur(0px);
+  background-color: rgba(0, 0, 0, 0);
+  transition:
+    background-color 0.3s ease-in-out,
+    backdrop-filter 0.3s ease-in-out,
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+.SidePopoveruCompartment {
+  height: 100vh;
+  width: clamp(250px, 30vw, 400px);
+  background-color: var(--Menu-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  border-left: 1px solid var(--border);
+}
+
+.Insides {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  height: 100%;
+}
+.CompartmentTitle {
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+.CompartmentContent {
+  flex: 1;
+  width: 100%;
+  padding-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.CompartmentFooter {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.FollowingUser {
+  width: 100%;
+  background-color: var(--surface);
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px;
+  align-items: center;
+}
+.FollowingUserProfile {
+  padding: 3px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--surface-2);
+}
+.FollowingUserProfile svg {
+  width: 100%;
+  height: 100%;
+}
+.MutedFollowSince {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.FollowUsername {
+  font-weight: 600;
+}
+
+.dots span {
+  display: inline-block;
+  animation: dotBounce 0.9s infinite;
+}
+.dots span svg {
+  width: 12px;
+  height: 14px;
+}
+.dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dotBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
 }
