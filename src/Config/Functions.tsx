@@ -401,21 +401,39 @@ export const isFollowed = async (uid: string, targetUid: string) => {
   return snap.exists();
 };
 
-export const fetchFollowingList = async (uid: string) => {
-  const snap = await getDocs(
-    collection(db, "publicUserInfo", uid, "following"),
-  );
-  return snap.docs.map((d) => ({
-    uid: d.id,
-    followedOn: d.data().createdAt,
-  }));
+export const fetchFollowingList = async (
+  uid: string,
+  lastDoc?: QueryDocumentSnapshot,
+) => {
+  const col = collection(db, "publicUserInfo", uid, "following");
+  const q = lastDoc
+    ? query(col, orderBy("createdAt", "asc"), startAfter(lastDoc), limit(20))
+    : query(col, orderBy("createdAt", "asc"), limit(20));
+  const snap = await getDocs(q);
+  return {
+    entries: snap.docs.map((d) => ({
+      uid: d.id,
+      followedOn: d.data().createdAt,
+    })),
+
+    lastDoc: snap.docs.at(-1) ?? null,
+  };
 };
-export const fetchFollowersList = async (uid: string) => {
-  const snap = await getDocs(
-    collection(db, "publicUserInfo", uid, "followers"),
-  );
-  return snap.docs.map((d) => ({
-    uid: d.id,
-    StartedFollowingOn: d.data().createdAt,
-  }));
+export const fetchFollowersList = async (
+  uid: string,
+  lastDoc?: QueryDocumentSnapshot,
+) => {
+  const col = collection(db, "publicUserInfo", uid, "followers");
+  const q = lastDoc
+    ? query(col, orderBy("createdAt", "asc"), startAfter(lastDoc), limit(20))
+    : query(col, orderBy("createdAt", "asc"), limit(20));
+  const snap = await getDocs(q);
+  return {
+    entries: snap.docs.map((d) => ({
+      uid: d.id,
+      followedOn: d.data().createdAt,
+    })),
+
+    lastDoc: snap.docs.at(-1) ?? null,
+  };
 };

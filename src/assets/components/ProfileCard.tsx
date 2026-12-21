@@ -1,5 +1,6 @@
 import { useUser } from "./AccountContext";
 import type { UserData } from "../types/Types";
+import SetSkeleton from "./SetSkeleton";
 
 function ProfileCard({
   data,
@@ -22,6 +23,7 @@ function ProfileCard({
     if (FollowersMuted) return;
     FollowerOnClick();
   };
+  const isLoading = Data.displayName === "Dowg" || Data.displayName === "Cat";
 
   return (
     <div className="ProfileCard">
@@ -34,20 +36,26 @@ function ProfileCard({
       </div>
       <div className="ProfileCardRight">
         <div className="ProfileCardRightTop">
-          <div className="username">{Data.displayName}</div>
+          <div className="username">
+            <SetSkeleton context={isLoading}>{Data.displayName}</SetSkeleton>
+          </div>
         </div>
         <div className="ProfileCardRightBottom">
           <p
             className={`Following ${FollowingMuted && "FollowingMuted"}`}
             onClick={openFollowingIfNeeded}
           >
-            Following {Data.following == null ? 0 : Data.following}
+            <SetSkeleton context={isLoading}>
+              Following {Data.following == null ? 0 : Data.following}
+            </SetSkeleton>
           </p>
           <p
             className={`Follows ${FollowersMuted && "FollowingMuted"}`}
             onClick={openFollowersIfNeeded}
           >
-            Followers {Data.followers == null ? 0 : Data.followers}
+            <SetSkeleton context={isLoading}>
+              Followers {Data.followers == null ? 0 : Data.followers}
+            </SetSkeleton>
           </p>
         </div>
       </div>

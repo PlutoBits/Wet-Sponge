@@ -37,13 +37,13 @@ function Account() {
       <div className="Account-intro">
         <div className="handing">ACCOUNT</div>
         <div className="title" style={{ paddingBottom: `5px` }}>
-          <SetSkeleton Text={UserData.displayName} />
+          <SetSkeleton>{UserData.displayName}</SetSkeleton>
         </div>
         <div className="accUsername aboutwebsite" style={{ padding: 0 }}>
-          <SetSkeleton Text={UserData.displayName} Type={"@"} />
+          <SetSkeleton Type={"@"}>{UserData.displayName}</SetSkeleton>
         </div>
         <div className="aboutwebsite">
-          <SetSkeleton Text={UserData.Bio} />
+          <SetSkeleton>{UserData.Bio}</SetSkeleton>
         </div>
         <div
           className="AboutContainer"

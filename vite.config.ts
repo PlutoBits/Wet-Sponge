@@ -10,6 +10,7 @@ export default defineConfig({
     alias: {
       "#": path.resolve(import.meta.dirname, "src"),
       "@": path.resolve(import.meta.dirname, "@"),
+      "@Profiles": path.resolve(import.meta.dirname, "src/assets/profiles"),
     },
   },
 });

@@ -17,6 +17,7 @@
 
     "paths": {
       "@/*": ["./@/*"],
+      "@Profiles/*": ["./src/assets/profiles/*"],
       "#/*": ["./src/*"]
     },
 

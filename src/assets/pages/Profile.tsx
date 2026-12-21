@@ -74,20 +74,19 @@ function Profile() {
         <div className="Account-intro">
           <div className="handing">ACCOUNT</div>
           <div className="title" style={{ paddingBottom: `5px` }}>
-            <SetSkeleton
-              Text={ReceivedUserData?.displayName}
-              context={isLoading}
-            />
+            <SetSkeleton context={isLoading}>
+              {ReceivedUserData?.displayName}
+            </SetSkeleton>
           </div>
           <div className="accUsername aboutwebsite" style={{ padding: 0 }}>
-            <SetSkeleton
-              Text={ReceivedUserData?.username}
-              context={isLoading}
-              Type="@"
-            />
+            <SetSkeleton context={isLoading} Type="@">
+              {ReceivedUserData?.username}
+            </SetSkeleton>
           </div>
           <div className="aboutwebsite">
-            <SetSkeleton Text={ReceivedUserData?.Bio} context={isLoading} />
+            <SetSkeleton context={isLoading}>
+              {ReceivedUserData?.Bio}
+            </SetSkeleton>
           </div>
           <div
             className="AboutContainer"
