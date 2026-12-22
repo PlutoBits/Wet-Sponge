@@ -1,4 +1,3 @@
-import type { IconType } from "react-icons";
 import { Link } from "react-router-dom";
 import ProfileImage from "./ProfileImage";
 

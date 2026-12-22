@@ -26,7 +26,6 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
-import { useUser } from "#/assets/components/AccountContext";
 
 export type MangaItems = {
   id: string;

@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import FollowUserSmallCard from "./FollowUserSmallCard";
 import type { QueryDocumentSnapshot } from "firebase/firestore";
 import Skeleton from "react-loading-skeleton";
-import ProfileImage from "./ProfileImage";
 
 function FollowingPopover({
   TargetUid,

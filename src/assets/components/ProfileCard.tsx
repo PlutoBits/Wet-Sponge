@@ -2,8 +2,6 @@ import { useUser } from "./AccountContext";
 import type { UserData } from "../types/Types";
 import SetSkeleton from "./SetSkeleton";
 import ProfileImage from "./ProfileImage";
-import { auth } from "#/Config/FirebaseConfig";
-import { onAuthStateChanged } from "firebase/auth";
 
 function ProfileCard({
   data,
