@@ -1,9 +1,9 @@
 import { fetchFollowersList, fetchUserData } from "#/Config/Functions";
 import { useEffect, useRef, useState } from "react";
-import { useUser } from "./AccountContext";
 import FollowUserSmallCard from "./FollowUserSmallCard";
 import type { QueryDocumentSnapshot } from "firebase/firestore";
 import Skeleton from "react-loading-skeleton";
+import ProfileImage from "./ProfileImage";
 
 function FollowersPopover({
   TargetUid,
@@ -14,7 +14,6 @@ function FollowersPopover({
   open: boolean;
   onClose?: () => void;
 }) {
-  const { UserData } = useUser();
   const FollowersPopoverRef = useRef<HTMLDivElement>(null);
   const [FollowersUsers, SetFollowersUsers] = useState<any[]>([]);
   const [UserDataFetched, SetUserDataFetched] = useState<any>({});
@@ -31,14 +30,16 @@ function FollowersPopover({
     }
   }, [open]);
   useEffect(() => {
+    if (!TargetUid) return;
     fetchUserData(TargetUid).then((e) => SetUserDataFetched(e));
   }, [TargetUid]);
   const loadPage = async (cursor?: QueryDocumentSnapshot) => {
-    setLoading(true);
+    if (!TargetUid) return;
     const { entries, lastDoc: nextLastDoc } = await fetchFollowersList(
       TargetUid,
       cursor,
     );
+    setLoading(true);
     const users = await Promise.all(
       entries.map(async (entry) => {
         const user = await fetchUserData(entry.uid);
@@ -90,7 +91,7 @@ function FollowersPopover({
           {FollowersUsers.map((user, key) => (
             <FollowUserSmallCard
               type="Follower since"
-              Profile={UserData.Profile}
+              Profile={user.Profile}
               date={user.followedOn
                 ?.toDate()
                 .toLocaleDateString()

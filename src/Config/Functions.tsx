@@ -26,6 +26,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
+import { useUser } from "#/assets/components/AccountContext";
 
 export type MangaItems = {
   id: string;
@@ -181,7 +182,7 @@ export const sendVerification = async () => {
 export const LogOut = async () => {
   await signOut(auth);
 };
-
+import { Profile } from "#/assets/components/AccountContext";
 export async function SetUpUser({
   uid,
   username,
@@ -202,6 +203,7 @@ export async function SetUpUser({
       displayName: username,
       email: email,
       username: username.toLowerCase(),
+      Profile: Profile,
     },
     { merge: true },
   );
@@ -436,4 +438,14 @@ export const fetchFollowersList = async (
 
     lastDoc: snap.docs.at(-1) ?? null,
   };
+};
+
+export const ChangeProfile = async (profile: string) => {
+  const user = auth.currentUser;
+  if (!user) return;
+  setDoc(
+    doc(db, "publicUserInfo", user.uid),
+    { Profile: profile },
+    { merge: true },
+  );
 };

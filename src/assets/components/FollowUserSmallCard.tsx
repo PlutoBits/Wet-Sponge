@@ -1,5 +1,6 @@
 import type { IconType } from "react-icons";
 import { Link } from "react-router-dom";
+import ProfileImage from "./ProfileImage";
 
 function FollowUserSmallCard({
   username,
@@ -9,13 +10,13 @@ function FollowUserSmallCard({
 }: {
   username: string;
   date: string;
-  Profile: IconType;
+  Profile: string;
   type?: string;
 }) {
   return (
     <div className={`${username} FollowingUser`}>
       <Link className="FollowingUserProfile" to={`/@${username}`}>
-        <Profile />
+        <ProfileImage Profile={Profile ?? "Unknown"} />
       </Link>
       <span className="FollowingUserDatails">
         <p className="FollowUsername">{username}</p>

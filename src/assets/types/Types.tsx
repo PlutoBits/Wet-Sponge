@@ -10,7 +10,6 @@ import {
 } from "../pages/path";
 import { Timestamp } from "firebase/firestore/lite";
 
-import type { IconType } from "react-icons";
 export type UserData = {
   username: string;
   displayName: string;
@@ -19,16 +18,16 @@ export type UserData = {
   createdAt: Timestamp;
   followers: number;
   following: number;
-  Profile: IconType;
+  Profile: "Dowg" | "Cat" | "BlueMan" | "BlueWoman" | any;
 };
-import { FaRegUser, FaShieldDog } from "react-icons/fa6";
+import { FaRegUser } from "react-icons/fa6";
 export const DefaultUserRef: UserData = {
   createdAt: Timestamp.now(),
   displayName: "",
   Bio: "",
   email: "",
   username: "",
-  Profile: FaShieldDog,
+  Profile: "",
   followers: 0,
   following: 0,
 };

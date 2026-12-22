@@ -2,12 +2,11 @@ import { NavLink } from "react-router-dom";
 import { useState, useRef, type ToggleEvent } from "react";
 import WetSponge from "../Wetsponge.webp";
 import { Link } from "react-router-dom";
-import { useUser } from "../components/AccountContext";
+import ProfileImage from "./ProfileImage";
 
 function NavBar() {
   const [mode, setMode] = useState("all");
   const [searchInput, setSearch] = useState("");
-  const { UserData } = useUser();
 
   const handleSubmit = () => {
     window.location.reload();
@@ -93,7 +92,7 @@ function NavBar() {
               to={"/Account"}
               aria-label="Account"
             >
-              <UserData.Profile />
+              <ProfileImage />
             </NavLink>
           </div>
         </div>

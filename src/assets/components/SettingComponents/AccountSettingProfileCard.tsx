@@ -2,8 +2,13 @@ import { FaCamera } from "react-icons/fa";
 import { FaPen } from "react-icons/fa";
 import { FaSave } from "react-icons/fa";
 import { useUser } from "../AccountContext";
-import { useState } from "react";
-import { UpdateBio } from "#/Config/Functions";
+import { useEffect, useRef, useState } from "react";
+import { ChangeProfile, UpdateBio } from "#/Config/Functions";
+import ProfileImage from "../ProfileImage";
+import BlueMan from "@Profiles/BlueMan.png";
+import BlueWoman from "@Profiles/BlueWoman.png";
+import Dowg from "@Profiles/Dowg.png";
+import Cat from "@Profiles/Cat.png";
 
 function ProfileCard({
   className,
@@ -14,51 +19,82 @@ function ProfileCard({
   pen?: boolean;
   className?: string;
 }) {
-  const { UserData, SetUserData } = useUser();
+  const { SetUserData } = useUser();
   const [inEdit, SetEdit] = useState(false);
   const [Bio, setBio] = useState(AccountData.Bio);
+
+  const ProfileChanger = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!ProfileChanger.current) return;
+    if (open) {
+      ProfileChanger.current.showPopover();
+    } else {
+      ProfileChanger.current.hidePopover();
+    }
+  }, [open]);
+  const ChangeUserProfile = (Profile: string) => {
+    ChangeProfile(Profile);
+    SetUserData((prew) => ({ ...prew, Profile }));
+  };
   return (
-    <div className="AccountSettingsProfileCard">
-      <div className={`AccountSettingsProfileCardIcon ${className}`}>
-        <UserData.Profile />
-        {pen && (
-          <button className="PenButton">
-            <FaCamera />
-          </button>
-        )}
-      </div>
-      <div className={`AccountSettingsProfileCardInfo ${className} g`}>
-        <p className="z c">{AccountData.display}</p>
-        <p className="AccountSettingsProfileCardInfoFollow c">
-          @{AccountData.username}
-        </p>
-        <p className="AccountSettingsProfileCardInfoFollow cc">
-          {pen ? (
-            inEdit ? (
-              <>
-                <input
-                  placeholder={AccountData.Bio}
-                  onChange={(e) => setBio(e.target.value)}
-                  value={Bio}
-                ></input>
-                <button
-                  className="PenButtonBio"
-                  onClick={async (e) => {
-                    e.preventDefault();
-                    await UpdateBio(Bio);
-                    SetUserData((prev) => ({ ...prev, Bio }));
-                    SetEdit(false);
-                  }}
-                  type="submit"
-                >
-                  {inEdit ? <FaSave /> : <FaPen />}
-                </button>
-              </>
+    <>
+      <div className="AccountSettingsProfileCard">
+        <div className={`AccountSettingsProfileCardIcon ${className}`}>
+          <ProfileImage />
+          {pen && (
+            <button className="PenButton" onClick={() => setOpen(!open)}>
+              <FaCamera />
+            </button>
+          )}
+        </div>
+        <div className={`AccountSettingsProfileCardInfo ${className} g`}>
+          <p className="z c">{AccountData.display}</p>
+          <p className="AccountSettingsProfileCardInfoFollow c">
+            @{AccountData.username}
+          </p>
+          <p className="AccountSettingsProfileCardInfoFollow cc">
+            {pen ? (
+              inEdit ? (
+                <>
+                  <input
+                    placeholder={AccountData.Bio}
+                    onChange={(e) => setBio(e.target.value)}
+                    value={Bio}
+                  ></input>
+                  <button
+                    className="PenButtonBio"
+                    onClick={async (e) => {
+                      e.preventDefault();
+                      await UpdateBio(Bio);
+                      SetUserData((prev) => ({ ...prev, Bio }));
+                      SetEdit(false);
+                    }}
+                    type="submit"
+                  >
+                    {inEdit ? <FaSave /> : <FaPen />}
+                  </button>
+                </>
+              ) : (
+                <>
+                  {pen && (
+                    <>
+                      <span className="BioText">{AccountData.Bio}</span>
+                      <button
+                        className="PenButtonBio"
+                        onClick={() => SetEdit(!inEdit)}
+                      >
+                        {inEdit ? <FaSave /> : <FaPen />}
+                      </button>
+                    </>
+                  )}
+                </>
+              )
             ) : (
               <>
                 {pen && (
                   <>
-                    {AccountData.Bio}
+                    <span className="BioText">{AccountData.Bio}</span>
                     <button
                       className="PenButtonBio"
                       onClick={() => SetEdit(!inEdit)}
@@ -68,25 +104,48 @@ function ProfileCard({
                   </>
                 )}
               </>
-            )
-          ) : (
-            <>
-              {pen && (
-                <>
-                  {AccountData.Bio}
-                  <button
-                    className="PenButtonBio"
-                    onClick={() => SetEdit(!inEdit)}
-                  >
-                    {inEdit ? <FaSave /> : <FaPen />}
-                  </button>
-                </>
-              )}
-            </>
-          )}
-        </p>
+            )}
+          </p>
+        </div>
       </div>
-    </div>
+
+      <div
+        className="ProfileChanger"
+        popover="auto"
+        ref={ProfileChanger}
+        onToggle={(e) => {
+          e.newState === "closed" && setOpen(false);
+        }}
+      >
+        <div className="ProfileChangerTop">Profiles</div>
+        <div className="ProfileChangerBottom">
+          <button
+            className="ProfileChangerProfile"
+            onClick={() => ChangeUserProfile("BlueMan")}
+          >
+            <img src={BlueMan} alt="Man In Blue" />
+          </button>
+          <button
+            className="ProfileChangerProfile"
+            onClick={() => ChangeUserProfile("BlueWoman")}
+          >
+            <img src={BlueWoman} alt="Woman In Blue" />
+          </button>
+          <button
+            className="ProfileChangerProfile"
+            onClick={() => ChangeUserProfile("Cat")}
+          >
+            <img src={Cat} alt="Cool Cat" />
+          </button>
+          <button
+            className="ProfileChangerProfile"
+            onClick={() => ChangeUserProfile("Dowg")}
+          >
+            <img src={Dowg} alt="Cool Dowg" />
+          </button>
+        </div>
+      </div>
+    </>
   );
 }
 

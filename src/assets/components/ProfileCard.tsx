@@ -1,6 +1,9 @@
 import { useUser } from "./AccountContext";
 import type { UserData } from "../types/Types";
 import SetSkeleton from "./SetSkeleton";
+import ProfileImage from "./ProfileImage";
+import { auth } from "#/Config/FirebaseConfig";
+import { onAuthStateChanged } from "firebase/auth";
 
 function ProfileCard({
   data,
@@ -11,7 +14,7 @@ function ProfileCard({
   FollowerOnClick: () => void;
   FollowingOnClick: () => void;
 }) {
-  const { UserData } = useUser();
+  const { UserData, loading } = useUser();
   const Data = data ? data : UserData;
   const FollowingMuted = Data.following == null || Data.following === 0;
   const openFollowingIfNeeded = () => {
@@ -23,21 +26,22 @@ function ProfileCard({
     if (FollowersMuted) return;
     FollowerOnClick();
   };
-  const isLoading = Data.displayName === "Dowg" || Data.displayName === "Cat";
 
   return (
     <div className="ProfileCard">
       <div className="ProfileCardRight">
         <div className="Iconback">
           <div className="Icon">
-            <UserData.Profile />
+            <ProfileImage
+              Profile={data ? (Data.Profile ?? "Unknown") : Data.Profile}
+            />
           </div>
         </div>
       </div>
       <div className="ProfileCardRight">
         <div className="ProfileCardRightTop">
           <div className="username">
-            <SetSkeleton context={isLoading}>{Data.displayName}</SetSkeleton>
+            <SetSkeleton context={loading}>{Data.displayName}</SetSkeleton>
           </div>
         </div>
         <div className="ProfileCardRightBottom">
@@ -45,7 +49,7 @@ function ProfileCard({
             className={`Following ${FollowingMuted && "FollowingMuted"}`}
             onClick={openFollowingIfNeeded}
           >
-            <SetSkeleton context={isLoading}>
+            <SetSkeleton context={loading} width="5rem">
               Following {Data.following == null ? 0 : Data.following}
             </SetSkeleton>
           </p>
@@ -53,7 +57,7 @@ function ProfileCard({
             className={`Follows ${FollowersMuted && "FollowingMuted"}`}
             onClick={openFollowersIfNeeded}
           >
-            <SetSkeleton context={isLoading}>
+            <SetSkeleton context={loading} width="5rem">
               Followers {Data.followers == null ? 0 : Data.followers}
             </SetSkeleton>
           </p>

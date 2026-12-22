@@ -4,46 +4,49 @@ import type { UserData } from "../types/Types";
 import { DefaultUserRef } from "../types/Types";
 import { auth, db } from "#/Config/FirebaseConfig";
 import { onAuthStateChanged } from "firebase/auth";
-import { FaShieldDog, FaShieldCat } from "react-icons/fa6";
 import { Timestamp } from "firebase/firestore/lite";
 import { doc, onSnapshot, setDoc } from "firebase/firestore";
 
-const Pet = Math.random() < 0.5 ? "Dowg" : "Cat";
-export const Profile = Pet === "Dowg" ? FaShieldDog : FaShieldCat;
+export const Profile = Math.random() < 0.5 ? "Dowg" : "Cat";
 
 const UserContext = createContext<{
   UserData: UserData;
   SetUserData: React.Dispatch<React.SetStateAction<UserData>>;
+  loading: boolean;
 } | null>(null);
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [UserData, SetUserData] = useState<UserData>(DefaultUserRef);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     const unsubAuth = onAuthStateChanged(auth, (user) => {
+      setLoading(true);
       if (!user) {
         SetUserData({
           createdAt: Timestamp.now(),
-          username: Pet.toLowerCase(),
-          displayName: Pet,
+          username: Profile.toLowerCase(),
+          displayName: Profile,
           email: "",
-          Bio: Pet === "Dowg" ? "A Dowg" : "A Cat",
+          Bio: Profile === "Dowg" ? "A Dowg" : "A Cat",
           Profile: Profile,
           followers: 0,
           following: 0,
         });
+        setLoading(false);
         return;
       }
       const unsubSnap = onSnapshot(
         doc(db, "publicUserInfo", user.uid),
         (snap) => {
+          setLoading(true);
           const data = snap.data();
           SetUserData({
             createdAt: data?.createdAt ?? Timestamp.now(),
-            username: data?.username || Pet,
-            displayName: data?.displayName || Pet,
+            username: data?.username || Profile,
+            displayName: data?.displayName || Profile,
             email: data?.email ?? "",
-            Bio: data?.Bio || (Pet === "Dowg" ? "A Dowg" : "A Cat"),
-            Profile: Profile,
+            Bio: data?.Bio || (Profile === "Dowg" ? "A Dowg" : "A Cat"),
+            Profile: data?.Profile || "Unknown",
             followers: data?.followers ?? 0,
             following: data?.following ?? 0,
           });
@@ -59,6 +62,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
               { merge: true },
             );
           }
+          setLoading(false);
         },
       );
       return () => unsubSnap();
@@ -67,7 +71,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <UserContext.Provider value={{ UserData, SetUserData }}>
+    <UserContext.Provider value={{ UserData, SetUserData, loading }}>
       {children}
     </UserContext.Provider>
   );

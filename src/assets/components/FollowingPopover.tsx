@@ -1,9 +1,9 @@
 import { fetchFollowingList, fetchUserData } from "#/Config/Functions";
 import { useEffect, useRef, useState } from "react";
-import { useUser } from "./AccountContext";
 import FollowUserSmallCard from "./FollowUserSmallCard";
 import type { QueryDocumentSnapshot } from "firebase/firestore";
 import Skeleton from "react-loading-skeleton";
+import ProfileImage from "./ProfileImage";
 
 function FollowingPopover({
   TargetUid,
@@ -14,7 +14,6 @@ function FollowingPopover({
   open: boolean;
   onClose?: () => void;
 }) {
-  const { UserData } = useUser();
   const FollowingPopoverRef = useRef<HTMLDivElement>(null);
   const [FollowingUsers, SetFollowingUsers] = useState<any[]>([]);
   const [UserDataFetched, SetUserDataFetched] = useState<any>({});
@@ -31,9 +30,11 @@ function FollowingPopover({
     }
   }, [open]);
   useEffect(() => {
+    if (!TargetUid) return;
     fetchUserData(TargetUid).then((e) => SetUserDataFetched(e));
   }, [TargetUid]);
   const loadPage = async (cursor?: QueryDocumentSnapshot) => {
+    if (!TargetUid) return;
     setLoading(true);
     const { entries, lastDoc: nextLastDoc } = await fetchFollowingList(
       TargetUid,
@@ -85,7 +86,7 @@ function FollowingPopover({
         <div className="CompartmentContent">
           {FollowingUsers.map((user, key) => (
             <FollowUserSmallCard
-              Profile={UserData.Profile}
+              Profile={user.Profile}
               date={user.followedOn
                 ?.toDate()
                 .toLocaleDateString()
