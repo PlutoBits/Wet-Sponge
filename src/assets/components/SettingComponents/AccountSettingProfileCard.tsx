@@ -9,6 +9,13 @@ import BlueMan from "@Profiles/BlueMan.png";
 import BlueWoman from "@Profiles/BlueWoman.png";
 import Dowg from "@Profiles/Dowg.png";
 import Cat from "@Profiles/Cat.png";
+import BlueHuman from "@Profiles/BlueHuman.png";
+import Fox from "@Profiles/Fox.png";
+import GreenLady from "@Profiles/GreenLady.png";
+import HeadphoneLady from "@Profiles/HeadphoneLady.png";
+import OrangeGirl from "@Profiles/OrangeGirl.png";
+import ReactHuman from "@Profiles/ReactHuman.png";
+import Someone from "@Profiles/Someone.png";
 
 function ProfileCard({
   className,
@@ -24,6 +31,63 @@ function ProfileCard({
   const [Bio, setBio] = useState(AccountData.Bio);
 
   const ProfileChanger = useRef<HTMLDivElement>(null);
+  const Profiles = [
+    {
+      onClick: () => ChangeUserProfile("BlueMan"),
+      Image: BlueMan,
+      alt: "Man In Blue",
+    },
+    {
+      onClick: () => ChangeUserProfile("BlueWoman"),
+      Image: BlueWoman,
+      alt: "Woman In Blue",
+    },
+    {
+      onClick: () => ChangeUserProfile("Cat"),
+      Image: Cat,
+      alt: "Cool Cat",
+    },
+    {
+      onClick: () => ChangeUserProfile("Dowg"),
+      Image: Dowg,
+      alt: "Cool Dowg",
+    },
+    {
+      onClick: () => ChangeUserProfile("Someone"),
+      Image: Someone,
+      alt: "Someone",
+    },
+    {
+      onClick: () => ChangeUserProfile("BlueHuman"),
+      Image: BlueHuman,
+      alt: "A Blue Human",
+    },
+    {
+      onClick: () => ChangeUserProfile("Fox"),
+      Image: Fox,
+      alt: "A Cool Fox",
+    },
+    {
+      onClick: () => ChangeUserProfile("GreenLady"),
+      Image: GreenLady,
+      alt: "A Green Lady",
+    },
+    {
+      onClick: () => ChangeUserProfile("HeadphoneLady"),
+      Image: HeadphoneLady,
+      alt: "A Lady wearing Headphones",
+    },
+    {
+      onClick: () => ChangeUserProfile("OrangeGirl"),
+      Image: OrangeGirl,
+      alt: "A Orange Girl",
+    },
+    {
+      onClick: () => ChangeUserProfile("ReactHuman"),
+      Image: ReactHuman,
+      alt: "ReactHuman",
+    },
+  ];
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!ProfileChanger.current) return;
@@ -119,30 +183,11 @@ function ProfileCard({
       >
         <div className="ProfileChangerTop">Profiles</div>
         <div className="ProfileChangerBottom">
-          <button
-            className="ProfileChangerProfile"
-            onClick={() => ChangeUserProfile("BlueMan")}
-          >
-            <img src={BlueMan} alt="Man In Blue" />
-          </button>
-          <button
-            className="ProfileChangerProfile"
-            onClick={() => ChangeUserProfile("BlueWoman")}
-          >
-            <img src={BlueWoman} alt="Woman In Blue" />
-          </button>
-          <button
-            className="ProfileChangerProfile"
-            onClick={() => ChangeUserProfile("Cat")}
-          >
-            <img src={Cat} alt="Cool Cat" />
-          </button>
-          <button
-            className="ProfileChangerProfile"
-            onClick={() => ChangeUserProfile("Dowg")}
-          >
-            <img src={Dowg} alt="Cool Dowg" />
-          </button>
+          {Profiles.map((Profile) => (
+            <button className="ProfileChangerProfile" onClick={Profile.onClick}>
+              <img src={Profile.Image} alt={Profile.alt} />
+            </button>
+          ))}
         </div>
       </div>
     </>

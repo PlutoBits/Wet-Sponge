@@ -1,12 +1,16 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useState, useRef, type ToggleEvent } from "react";
 import WetSponge from "../Wetsponge.webp";
 import { Link } from "react-router-dom";
 import ProfileImage from "./ProfileImage";
+import AccountSettings from "./AccountSettings";
 
 function NavBar() {
   const [mode, setMode] = useState("all");
   const [searchInput, setSearch] = useState("");
+  const [SettingPopoverOpener, SetSettingPopoverOpener] = useState(false);
+  const { pathname } = useLocation();
+  const inOnAccount = pathname.startsWith("/Account");
 
   const handleSubmit = () => {
     window.location.reload();
@@ -87,15 +91,26 @@ function NavBar() {
             >
               <i className="fa-solid fa-magnifying-glass"></i>
             </button>
-            <NavLink
-              className="ProfileChip"
-              to={"/Account"}
-              aria-label="Account"
-            >
-              <ProfileImage />
-            </NavLink>
+            {inOnAccount ? (
+              <button
+                className="ProfileChip"
+                aria-label="Account"
+                onClick={() => SetSettingPopoverOpener(!SettingPopoverOpener)}
+              >
+                <ProfileImage />
+              </button>
+            ) : (
+              <NavLink
+                className="ProfileChip"
+                to={"/Account"}
+                aria-label="Account"
+              >
+                <ProfileImage />
+              </NavLink>
+            )}
           </div>
         </div>
+
         {isMenuOpen && <div className="barrier" onClick={closeMenu}></div>}
         <div
           popover="auto"
@@ -139,6 +154,17 @@ function NavBar() {
             </button>
           </div>
         </div>
+
+        {SettingPopoverOpener && (
+          <div
+            className="barrier"
+            onClick={() => SetSettingPopoverOpener(false)}
+          />
+        )}
+        <AccountSettings
+          open={SettingPopoverOpener}
+          onClose={() => SetSettingPopoverOpener(false)}
+        />
       </>
     );
   } else if (mode === "search") {

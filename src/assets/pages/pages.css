@@ -429,6 +429,7 @@ body {
   height: 100px;
   border: 1px solid var(--border);
   transition: all 120ms;
+  max-height: 300px;
 }
 .TextArea:hover {
   border: 1px solid var(--border-hover);

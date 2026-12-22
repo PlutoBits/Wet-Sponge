@@ -34,6 +34,7 @@ function FollowingPopover({
   }, [TargetUid]);
   const loadPage = async (cursor?: QueryDocumentSnapshot) => {
     if (!TargetUid) return;
+    if (!cursor) SetFollowingUsers([]);
     setLoading(true);
     const { entries, lastDoc: nextLastDoc } = await fetchFollowingList(
       TargetUid,
@@ -55,8 +56,8 @@ function FollowingPopover({
     setLoading(false);
   };
   useEffect(() => {
-    loadPage();
-  }, [TargetUid]);
+    if (open) loadPage();
+  }, [open, TargetUid]);
   useEffect(() => {
     const el = sentinelRef.current;
     if (!el) return;
