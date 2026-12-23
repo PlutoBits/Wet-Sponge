@@ -38,6 +38,7 @@ import {
 } from "#/Config/Functions";
 import { auth } from "#/Config/FirebaseConfig";
 import { sendPasswordResetEmail } from "firebase/auth";
+import Loader from "./Loader";
 
 //* Props *//
 type PopoverProps = {
@@ -48,6 +49,9 @@ type PopoverProps = {
 function Popover({ open, onClose }: PopoverProps) {
   //* conditions *//
   const [ShowPasswordIcon, SetShowPasswordIcon] = useState(false);
+  const [creatingAccount, SetCreatingAccount] = useState(false);
+  const [loggingIn, SetLogginIn] = useState(false);
+  const [resetingPassword, SetResetingPassword] = useState(false);
   const [signedUpEmail, setSignedUpEmail] = useState("");
   const [option, setOption] = useState("login");
   const [CreateAccError, setCreateAccError] = useState("");
@@ -160,6 +164,7 @@ function Popover({ open, onClose }: PopoverProps) {
 
   const HandleLogin = async (data: z.infer<typeof LoginInSchema>) => {
     try {
+      SetLogginIn(true);
       let email = data.both;
       if (!data.both.includes("@")) {
         const found = await getEmailFromUsername({
@@ -172,13 +177,16 @@ function Popover({ open, onClose }: PopoverProps) {
         email = found;
       }
       await classicLogin({ password: data.password, email: email });
+      SetLogginIn(false);
       CloseMenu();
     } catch (error) {
       setLoginError(getPlainError(error));
+      SetLogginIn(false);
     }
   };
   const HandleSignUp = async (data: z.infer<typeof signUpSchema>) => {
     try {
+      SetCreatingAccount(true);
       if (await isUsernameTaken(data.username)) {
         setCreateAccError("Username is already taken.");
         return;
@@ -191,7 +199,7 @@ function Popover({ open, onClose }: PopoverProps) {
         setSignedUpEmail(data.email);
         setOption("verify");
         try {
-          sendVerification();
+          await sendVerification();
         } catch (error) {
           console.error("Error sending verification email:", error);
           setVerifyError(
@@ -199,9 +207,13 @@ function Popover({ open, onClose }: PopoverProps) {
           );
         }
       }
+      SetCreatingAccount(false);
     } catch (error) {
       setCreateAccError(getPlainError(error));
       console.log(error);
+      SetCreatingAccount(false);
+    } finally {
+      SetCreatingAccount(false);
     }
   };
   useEffect(() => {
@@ -218,14 +230,17 @@ function Popover({ open, onClose }: PopoverProps) {
     return () => clearInterval(timer);
   }, [option]);
 
-  const ResetPassword = (e: React.FormEvent<HTMLFormElement>) => {
+  const ResetPassword = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    SetResetingPassword(true);
     try {
-      sendPasswordResetEmail(auth, resetEmail);
+      await sendPasswordResetEmail(auth, resetEmail);
       setIsSent(true);
+      SetResetingPassword(false);
     } catch (error) {
       setIsSent(false);
       setResetError(getPlainError(error));
+      SetResetingPassword(false);
     }
   };
   const SignInWithGoogle = async () => {
@@ -389,8 +404,9 @@ function Popover({ open, onClose }: PopoverProps) {
                           background: `white`,
                           color: `black`,
                         }}
+                        disabled={!loggingIn}
                       >
-                        Sign In
+                        {loggingIn ? <Loader /> : "Sign In"}
                       </Button>
                       <Button
                         className="SignInButton"
@@ -402,7 +418,7 @@ function Popover({ open, onClose }: PopoverProps) {
                         Sign In With Google
                       </Button>
                       <span className="LoginPopOverfooter">
-                        <Label>Don't have an Sponge account?</Label>
+                        <Label>Don't have a Sponge account?</Label>
                         <Link to={"#"} onClick={() => setOption("SingUp")}>
                           Sign Up
                           <IoIosArrowForward />
@@ -438,10 +454,21 @@ function Popover({ open, onClose }: PopoverProps) {
                   </div>
                   <h1>Verify your email</h1>
                   <span>
-                    <p>We send a verification email to </p>
+                    <p>We sent a verification email to </p>
                     <span className="email">{signedUpEmail}</span>
                   </span>
-                  <Button className="resendBtn">Resend</Button>
+                  <Button
+                    className="resendBtn"
+                    onClick={async () => {
+                      try {
+                        await sendVerification();
+                      } catch {
+                        setVerifyError("Failed...");
+                      }
+                    }}
+                  >
+                    Resend
+                  </Button>
                 </span>
                 <p>
                   Check your spam folder if you don't see it in a few minutes
@@ -497,8 +524,15 @@ function Popover({ open, onClose }: PopoverProps) {
                       <Button
                         className="resendBtn sendBtn resendBtnSend"
                         type="submit"
+                        disabled={!resetingPassword}
                       >
-                        {isSent ? "Resend" : "Send"}
+                        {resetingPassword ? (
+                          <Loader />
+                        ) : isSent ? (
+                          "Resend"
+                        ) : (
+                          "Send"
+                        )}
                       </Button>
                       <Button
                         className="resendBtn sendBtn resendBtnBack"
@@ -549,10 +583,10 @@ function Popover({ open, onClose }: PopoverProps) {
                   <p className="TextDive">Dive into stories.</p>
                   <div className="showcaseImageLine"></div>
                   <p className="TextSingIn">
-                    Create an Sponge account and start your journey.
+                    Create a Sponge account and start your journey.
                   </p>
                   <p className="TextFounder">
-                    PAIRIO / G7 <PiStarFourFill /> CREATING WORLD, TOGETHER.
+                    PAIRIO / G7 <PiStarFourFill /> CREATING WORLDS, TOGETHER.
                   </p>
                 </div>
               </div>
@@ -693,7 +727,7 @@ function Popover({ open, onClose }: PopoverProps) {
                       <Button
                         type="submit"
                         form="form-rhf-input"
-                        disabled={!AgredToTerms}
+                        disabled={!AgredToTerms || !creatingAccount}
                         className="SignInButton"
                         style={
                           AgredToTerms
@@ -704,7 +738,7 @@ function Popover({ open, onClose }: PopoverProps) {
                         Create
                       </Button>
                       <span className="LoginPopOverfooter">
-                        <Label>Already have an Sponge account? </Label>
+                        <Label>Already have a Sponge account? </Label>
                         <Link to={"#"} onClick={() => setOption("login")}>
                           Sign In
                           <IoIosArrowForward />

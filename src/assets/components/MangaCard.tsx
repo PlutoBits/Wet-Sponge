@@ -52,7 +52,7 @@ function MangaCard({
   return (
     <Wrapper
       className={`MangaCard ${className}`}
-      initial={{ opacity: 0, y: 10 }}
+      initial={Motion ? { opacity: 0, y: 10 } : false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{
@@ -104,53 +104,35 @@ function MangaCard({
         <div className="option">
           <span className="firstOptions">
             <span>
-              {comments !== undefined ? (
-                <Button
-                  onClick={() => {
-                    setcomment(!commentStatus);
-                  }}
-                  className="buttonOption"
-                >
-                  {commentStatus ? <FaComment /> : <FaRegComment />}
-                </Button>
-              ) : (
-                <Button className="buttonOption" disabled={true}>
-                  <FaComment />
-                </Button>
-              )}
-              {comments ? formatNumber(comments) : <p>--</p>}
+              <Button
+                onClick={() => {
+                  setcomment(!commentStatus);
+                }}
+                className="buttonOption"
+              >
+                {commentStatus ? <FaComment /> : <FaRegComment />}
+              </Button>
+              {comments !== undefined ? formatNumber(comments) : <p>0</p>}
             </span>
             <span>
-              {likes ? (
-                <Button
-                  onClick={() => {
-                    setLike(!LikeStatus);
-                  }}
-                  className="buttonOption"
-                >
-                  {LikeStatus ? <FaHeart /> : <FaRegHeart />}
-                </Button>
-              ) : (
-                <Button className="buttonOption" disabled={true}>
-                  <FaHeart />
-                </Button>
-              )}
-              {likes ? formatNumber(likes) : <p>--</p>}
+              <Button
+                onClick={() => {
+                  setLike(!LikeStatus);
+                }}
+                className="buttonOption"
+              >
+                {LikeStatus ? <FaHeart /> : <FaRegHeart />}
+              </Button>
+              {likes !== undefined ? formatNumber(likes) : <p>0</p>}
             </span>
           </span>
           <span className="secondOptions">
-            {image && !imageError && title ? (
-              <Button
-                className="buttonOption"
-                onClick={() => setSave(!saveStatus)}
-              >
-                {saveStatus ? <FaBookmark /> : <FaRegBookmark />}
-              </Button>
-            ) : (
-              <Button className="buttonOption" disabled={true}>
-                <FaBookmark />
-              </Button>
-            )}
+            <Button
+              className="buttonOption"
+              onClick={() => setSave(!saveStatus)}
+            >
+              {saveStatus ? <FaBookmark /> : <FaRegBookmark />}
+            </Button>
           </span>
         </div>
       </div>

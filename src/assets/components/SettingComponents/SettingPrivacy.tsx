@@ -1,6 +1,7 @@
 import { IoIosMenu } from "react-icons/io";
 import react, { useEffect, useState } from "react";
 import { togglePrivacy, ValuePrivacy } from "#/Config/Functions";
+import { toast } from "react-toastify";
 
 function SettingPrivacy({
   setNavBarOpen,
@@ -12,7 +13,12 @@ function SettingPrivacy({
   const [Check, setCheck] = useState(false);
 
   useEffect(() => {
-    ValuePrivacy().then((ok) => setCheck(ok));
+    ValuePrivacy()
+      .then((ok) => setCheck(ok))
+      .catch((e) => {
+        toast.error("can't fetch settings.");
+        console.error("can't fetch settings.", e);
+      });
   }, []);
 
   return (

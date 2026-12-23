@@ -12,7 +12,7 @@ function MusicCard({ image, title, index = 0, Motion }: Props) {
   return (
     <Wrapper
       className={`MusicCard`}
-      initial={{ opacity: 0, y: 10 }}
+      initial={Motion ? { opacity: 0, y: 10 } : false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{

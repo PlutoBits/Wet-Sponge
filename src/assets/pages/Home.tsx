@@ -17,6 +17,7 @@ function Home() {
     hasNextPage: hasNextManga,
     isFetchingNextPage: isFetchingNextManga,
     isLoading: isMangaLoading,
+    isError: isMangaError,
   } = useManga();
   const manga = mangaData?.pages?.flatMap((page) => page.items) ?? [];
 
@@ -26,6 +27,7 @@ function Home() {
     hasNextPage: hasNextMusic,
     isFetchingNextPage: isFetchingNextMusic,
     isLoading: isMusicLoading,
+    isError: isMusicError,
   } = useMusic();
   const music = musicData?.pages?.flatMap((page) => page.items) ?? [];
 
@@ -48,7 +50,7 @@ function Home() {
     update();
     EL.addEventListener("scroll", update);
     return () => EL.removeEventListener("scroll", update);
-  }, []);
+  }, [manga.length]);
 
   useEffect(() => {
     const EL = MusicRowRef.current;
@@ -60,7 +62,7 @@ function Home() {
     update();
     EL.addEventListener("scroll", update);
     return () => EL.removeEventListener("scroll", update);
-  }, []);
+  }, [music.length]);
 
   useEffect(() => {
     const el = loadMangaMoreRef.current;
@@ -106,7 +108,7 @@ function Home() {
   return (
     <>
       <div className="hero-page">
-        <p className="handing">SQEEZING OUT ART.</p>
+        <p className="handing">SQUEEZING OUT ART.</p>
         <h1 className="title-home">Spongies</h1>
         <p className="aboutwebsite">
           Stories, animations, and music created by Wet Sponge.
@@ -133,15 +135,20 @@ function Home() {
             </div>
           )}
           <div className="ShowColumn" ref={MangaRowRef}>
-            {isMangaLoading
-              ? Array.from({ length: 10 }).map((_, i) => (
-                  <Skeleton
-                    key={i}
-                    style={{ height: "482px", width: "260px" }}
-                  />
-                ))
-              : manga.map((item) => <MangaCard key={item.id} {...item} />)}
-            <div ref={loadMangaMoreRef} />
+            {isMangaError ? (
+              <Face text="unable to load content." type="sad" />
+            ) : isMangaLoading ? (
+              Array.from({ length: 10 }).map((_, i) => (
+                <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
+              ))
+            ) : (
+              <>
+                {manga.map((item) => (
+                  <MangaCard key={item.id} {...item} />
+                ))}
+                <div ref={loadMangaMoreRef} />
+              </>
+            )}
             {isFetchingNextManga && (
               <div className="SideLoadingFooter">
                 <Face type="happy" text="Loading" />
@@ -168,15 +175,20 @@ function Home() {
             </div>
           )}
           <div className="ShowColumn" ref={MusicRowRef}>
-            {isMusicLoading
-              ? Array.from({ length: 10 }).map((_, i) => (
-                  <Skeleton
-                    key={i}
-                    style={{ height: "482px", width: "260px" }}
-                  />
-                ))
-              : music.map((item) => <MusicCard key={item.id} {...item} />)}
-            <div ref={loadMusicMoreRef} />
+            {isMusicError ? (
+              <Face text="unable to load content." type="sad" />
+            ) : isMusicLoading ? (
+              Array.from({ length: 10 }).map((_, i) => (
+                <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
+              ))
+            ) : (
+              <>
+                {music.map((item) => (
+                  <MusicCard key={item.id} {...item} />
+                ))}
+                <div ref={loadMusicMoreRef} />
+              </>
+            )}
             {isFetchingNextMusic && (
               <div className="SideLoadingFooter">
                 <Face type="happy" text="Loading" />

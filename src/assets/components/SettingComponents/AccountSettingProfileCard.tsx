@@ -26,9 +26,9 @@ function ProfileCard({
   pen?: boolean;
   className?: string;
 }) {
-  const { SetUserData } = useUser();
+  const { SetUserData, UserData } = useUser();
   const [inEdit, SetEdit] = useState(false);
-  const [Bio, setBio] = useState(AccountData.Bio);
+  const [Bio, setBio] = useState("");
 
   const ProfileChanger = useRef<HTMLDivElement>(null);
   const Profiles = [
@@ -97,9 +97,18 @@ function ProfileCard({
       ProfileChanger.current.hidePopover();
     }
   }, [open]);
-  const ChangeUserProfile = (Profile: string) => {
-    ChangeProfile(Profile);
+  const ChangeUserProfile = async (Profile: string) => {
+    await ChangeProfile(Profile);
     SetUserData((prew) => ({ ...prew, Profile }));
+  };
+  const updateBio = async () => {
+    if (Bio !== UserData.Bio && Bio !== "") {
+      await UpdateBio(Bio);
+      SetUserData((prev) => ({ ...prev, Bio }));
+      SetEdit(false);
+    } else {
+      SetEdit(false);
+    }
   };
   return (
     <>
@@ -122,18 +131,13 @@ function ProfileCard({
               inEdit ? (
                 <>
                   <input
-                    placeholder={AccountData.Bio}
+                    placeholder={UserData.Bio}
                     onChange={(e) => setBio(e.target.value)}
                     value={Bio}
                   ></input>
                   <button
                     className="PenButtonBio"
-                    onClick={async (e) => {
-                      e.preventDefault();
-                      await UpdateBio(Bio);
-                      SetUserData((prev) => ({ ...prev, Bio }));
-                      SetEdit(false);
-                    }}
+                    onClick={() => updateBio()}
                     type="submit"
                   >
                     {inEdit ? <FaSave /> : <FaPen />}
@@ -155,19 +159,7 @@ function ProfileCard({
                 </>
               )
             ) : (
-              <>
-                {pen && (
-                  <>
-                    <span className="BioText">{AccountData.Bio}</span>
-                    <button
-                      className="PenButtonBio"
-                      onClick={() => SetEdit(!inEdit)}
-                    >
-                      {inEdit ? <FaSave /> : <FaPen />}
-                    </button>
-                  </>
-                )}
-              </>
+              <span className="BioText">{AccountData.Bio}</span>
             )}
           </p>
         </div>
@@ -183,8 +175,12 @@ function ProfileCard({
       >
         <div className="ProfileChangerTop">Profiles</div>
         <div className="ProfileChangerBottom">
-          {Profiles.map((Profile) => (
-            <button className="ProfileChangerProfile" onClick={Profile.onClick}>
+          {Profiles.map((Profile, i) => (
+            <button
+              className="ProfileChangerProfile"
+              onClick={Profile.onClick}
+              key={i}
+            >
               <img src={Profile.Image} alt={Profile.alt} />
             </button>
           ))}

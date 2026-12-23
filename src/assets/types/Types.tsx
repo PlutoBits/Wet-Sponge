@@ -14,7 +14,7 @@ export type UserData = {
   username: string;
   displayName: string;
   Bio: string;
-  email: string;
+  email?: string;
   createdAt: Timestamp;
   followers: number;
   following: number;

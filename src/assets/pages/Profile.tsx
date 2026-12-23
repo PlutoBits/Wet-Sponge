@@ -15,6 +15,7 @@ import ProfileCard from "../components/ProfileCard";
 import FollowingPopover from "../components/FollowingPopover";
 import FollowersPopover from "../components/FollowersPopover";
 import Loader from "../components/Loader";
+import { toast } from "react-toastify";
 
 function Profile() {
   const { username } = useParams();
@@ -30,19 +31,34 @@ function Profile() {
   const [unfollowLoading, setUnFollowLoading] = useState(false);
 
   const handleFollow = async () => {
+    if (!Uid) {
+      toast.error("Couldn't follow. Please try again.");
+      return;
+    }
     setFollowLoading(true);
+    if (!Uid) return;
     try {
       await FollowUser(Uid, ReceivedUserData.uid);
       setChangeFollowState(!ChangeFollowState);
+    } catch (error) {
+      console.error(error);
+      toast.error("Couldn't follow. Please try again.");
     } finally {
       setFollowLoading(false);
     }
   };
   const handleUnFollow = async () => {
+    if (!Uid) {
+      toast.error("Couldn't unfollow. Please try again.");
+      return;
+    }
     setUnFollowLoading(true);
     try {
       await UnFollowUser(Uid, ReceivedUserData.uid);
       setChangeFollowState(!ChangeFollowState);
+    } catch (error) {
+      console.error(error);
+      toast.error("Couldn't unfollow. Please try again.");
     } finally {
       setUnFollowLoading(false);
     }
@@ -50,18 +66,25 @@ function Profile() {
 
   useEffect(() => {
     if (!handle) return;
-    SearchUserByUsername(handle).then((data) => {
-      SetReceivedUserData(data);
-      if (data == null) {
-        setUserFound(false);
-      } else {
-        setUserFound(true);
-      }
-      SetIsLoading(false);
-    });
+    SearchUserByUsername(handle)
+      .then((data) => {
+        SetReceivedUserData(data);
+        if (data == null) {
+          setUserFound(false);
+        } else {
+          setUserFound(true);
+        }
+      })
+      .catch((error) => {
+        toast.error("Failed to fetch user's data, please try again later.");
+        console.error("Failed to fetch user's data", error);
+      })
+      .finally(() => {
+        SetIsLoading(false);
+      });
   }, [handle, ChangeFollowState]);
 
-  const Uid = auth.currentUser?.uid ? auth.currentUser?.uid : "";
+  const Uid = auth.currentUser?.uid ? auth.currentUser?.uid : null;
 
   useEffect(() => {
     if (!ReceivedUserData?.uid || !Uid) return;

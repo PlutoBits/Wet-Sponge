@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import FollowUserSmallCard from "./FollowUserSmallCard";
 import type { QueryDocumentSnapshot } from "firebase/firestore";
 import Skeleton from "react-loading-skeleton";
+import { toast } from "react-toastify";
 
 function FollowersPopover({
   TargetUid,
@@ -20,6 +21,7 @@ function FollowersPopover({
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!FollowersPopoverRef.current) return;
     if (open) {
@@ -28,38 +30,48 @@ function FollowersPopover({
       FollowersPopoverRef.current.hidePopover();
     }
   }, [open]);
+
   useEffect(() => {
     if (!TargetUid) return;
     fetchUserData(TargetUid).then((e) => SetUserDataFetched(e));
-  }, [TargetUid]);
+  }, [TargetUid, open]);
+
   const loadPage = async (cursor?: QueryDocumentSnapshot) => {
     if (!TargetUid) return;
     if (!cursor) SetFollowersUsers([]);
-    const { entries, lastDoc: nextLastDoc } = await fetchFollowersList(
-      TargetUid,
-      cursor,
-    );
     setLoading(true);
-    const users = await Promise.all(
-      entries.map(async (entry) => {
-        const user = await fetchUserData(entry.uid);
-        return { ...user, followedOn: entry.followedOn };
-      }),
-    );
+    try {
+      const { entries, lastDoc: nextLastDoc } = await fetchFollowersList(
+        TargetUid,
+        cursor,
+      );
+      const users = await Promise.all(
+        entries.map(async (entry) => {
+          const user = await fetchUserData(entry.uid);
+          return { ...user, followedOn: entry.followedOn };
+        }),
+      );
 
-    if (cursor) {
-      SetFollowersUsers((prev) => [...prev, ...users]);
-    } else {
-      SetFollowersUsers(users);
+      if (cursor) {
+        SetFollowersUsers((prev) => [...prev, ...users]);
+      } else {
+        SetFollowersUsers(users);
+      }
+
+      setLastDoc(nextLastDoc);
+      setHasMore(entries.length === 20);
+    } catch (error) {
+      console.error(error);
+      toast.error("Cound't fetch follower list");
+    } finally {
+      setLoading(false);
     }
-
-    setLastDoc(nextLastDoc);
-    setHasMore(entries.length === 20);
-    setLoading(false);
   };
+
   useEffect(() => {
     if (open) loadPage();
   }, [open, TargetUid]);
+
   useEffect(() => {
     const el = sentinelRef.current;
 

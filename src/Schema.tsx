@@ -13,11 +13,11 @@ export const UsernameSchema = z.object({
 export const DisplayNameSchema = z.object({
   DisplayName: z
     .string()
-    .min(3, "Username must be at least 3 characters.")
+    .min(3, "Display name must be at least 3 characters.")
     .max(20, "Username must be at most 20 characters.")
     .regex(
-      /^[a-zA-Z0-9_]+$/,
-      "Username can only contain letters, numbers, and underscores.",
+      /^[a-zA-Z0-9_ ]+$/,
+      "Display name can only contain letters, numbers, and underscores.",
     ),
 });
 export const EmailSchema = z.object({

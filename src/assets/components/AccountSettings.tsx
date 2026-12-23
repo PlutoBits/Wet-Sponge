@@ -15,9 +15,11 @@ import SettingPrivacy from "./SettingComponents/SettingPrivacy.tsx";
 function AccountSettings({
   open,
   onClose,
+  cid,
 }: {
   open: boolean;
   onClose?: () => void;
+  cid?: string;
 }) {
   const wasSignedIn = useRef(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -70,7 +72,7 @@ function AccountSettings({
     <>
       <div
         className="AccountSettings"
-        id="AccountSettings"
+        id={`${cid ? cid : AccountSettings}`}
         popover="manual"
         ref={menuRef}
       >

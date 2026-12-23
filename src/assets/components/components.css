@@ -306,13 +306,13 @@
 }
 #SideBar:popover-open,
 #LoginPopOver:popover-open,
-#AccountSettings:popover-open {
+.AccountSettings:popover-open {
   transform: translateX(0);
   opacity: 1;
 }
 #SideBar::backdrop,
 #LoginPopOver::backdrop,
-#AccountSettings::backdrop {
+.AccountSettings::backdrop {
   backdrop-filter: blur(0px);
   background-color: rgba(0, 0, 0, 0);
   transition:
@@ -323,7 +323,7 @@
 }
 #SideBar:popover-open::backdrop,
 #LoginPopOver:popover-open::backdrop,
-#AccountSettings:popover-open::backdrop {
+.AccountSettings:popover-open::backdrop {
   backdrop-filter: blur(12px);
   background-color: rgba(0, 0, 0, 0.4);
 }
@@ -342,7 +342,7 @@
   }
   #SideBar:popover-open::backdrop,
   #LoginPopOver:popover-open::backdrop,
-  #AccountSettings:popover-open::backdrop {
+  .AccountSettings:popover-open::backdrop {
     backdrop-filter: blur(0);
     background-color: rgba(0, 0, 0, 0);
   }
@@ -1154,7 +1154,7 @@
   }
 }
 /* AccountSettings */
-#AccountSettings {
+.AccountSettings {
   opacity: 0;
   scrollbar-color: #888888 #00000000;
   scrollbar-width: thin;
@@ -1458,7 +1458,6 @@
   flex-shrink: 0;
 }
 .BioText {
-  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1467,6 +1466,7 @@
   width: calc(100% - 50px);
   color: var(--text-muted);
   outline: none;
+  flex: 1;
 }
 @media screen and (max-width: 850px) {
   .AccountSettingsContainer {

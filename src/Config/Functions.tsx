@@ -14,6 +14,7 @@ import {
   writeBatch,
   serverTimestamp,
   increment,
+  deleteDoc,
 } from "firebase/firestore";
 import { auth, db } from "./FirebaseConfig";
 import { useInfiniteQuery } from "@tanstack/react-query";
@@ -117,17 +118,18 @@ export async function UpdateBio(newBio: string) {
   );
 }
 
-export const UpdateUsername = (username: string, uid: string) => {
-  return Promise.all([
-    setDoc(
-      doc(db, "publicUserInfo", uid),
-      { username: username },
-      { merge: true },
-    ),
-    setDoc(doc(db, "User", uid), { username: username }, { merge: true }),
+export const UpdateUsername = async (username: string, uid: string) => {
+  const snap = await getDoc(doc(db, "User", uid));
+  const old = snap.data()?.username;
+  const email = snap.data()?.email;
+  const next = username.toLowerCase();
+  await setDoc(doc(db, "usernames", next), { email, uid });
+  await Promise.all([
+    setDoc(doc(db, "publicUserInfo", uid), { username: next }, { merge: true }),
+    setDoc(doc(db, "User", uid), { username: next }, { merge: true }),
   ]);
+  if (old && old !== next) await deleteDoc(doc(db, "usernames", old));
 };
-
 export const UpdateDisplayName = (displayName: string, uid: string) => {
   return Promise.all([
     setDoc(
@@ -141,18 +143,8 @@ export const UpdateDisplayName = (displayName: string, uid: string) => {
 
 export const UpdateEmail = async (email: string) => {
   const user = auth.currentUser;
-  if (!user) return;
-  try {
-    await verifyBeforeUpdateEmail(user, email);
-    await setDoc(doc(db, "User", user.uid), { email: email }, { merge: true });
-    await setDoc(
-      doc(db, "publicUserInfo", user.uid),
-      { email: email },
-      { merge: true },
-    );
-  } catch (error) {
-    console.error("error Updating email: ", error);
-  }
+  if (!user) throw new Error("Not signed in");
+  await verifyBeforeUpdateEmail(user, email);
 };
 
 export const getEmailFromUsername = async ({
@@ -160,16 +152,8 @@ export const getEmailFromUsername = async ({
 }: {
   username: string;
 }) => {
-  const q = query(
-    collection(db, "publicUserInfo"),
-    where("username", "==", username),
-  );
-  const snap = await getDocs(q);
-  if (snap.empty) {
-    return null;
-  }
-  const email = snap.docs[0].data().email;
-  return email;
+  const snap = await getDoc(doc(db, "usernames", username.toLowerCase()));
+  return snap.exists() ? snap.data().email : null;
 };
 
 export const sendVerification = async () => {
@@ -179,6 +163,8 @@ export const sendVerification = async () => {
 };
 
 export const LogOut = async () => {
+  const user = auth.currentUser;
+  if (!user) return;
   await signOut(auth);
 };
 import { Profile } from "#/assets/components/AccountContext";
@@ -194,29 +180,31 @@ export async function SetUpUser({
   const userDoc = await getDoc(doc(db, "User", uid));
   if (userDoc.exists()) return;
 
-  await setDoc(
+  const batch = writeBatch(db);
+  batch.set(
     doc(db, "publicUserInfo", uid),
     {
       Bio: "",
       createdAt: Timestamp.now(),
       displayName: username,
-      email: email,
       username: username.toLowerCase(),
       Profile: Profile,
     },
     { merge: true },
   );
-  await setDoc(
+  batch.set(
     doc(db, "User", uid),
     {
       Bio: "",
       createdAt: Timestamp.now(),
       displayName: username,
-      email: email,
+      email,
       username: username.toLowerCase(),
     },
     { merge: true },
   );
+  batch.set(doc(db, "usernames", username.toLowerCase()), { email, uid });
+  await batch.commit();
 }
 
 export async function isUsernameTaken(username: string) {
@@ -236,6 +224,11 @@ export async function LoginWithGoogle() {
     const username = user.displayName
       ? user.displayName.toLowerCase().replace(/[^a-z0-9_]/g, "_")
       : user.email!.split("@")[0];
+    let suffixUsername = username;
+    if (await isUsernameTaken(suffixUsername)) {
+      while (await isUsernameTaken(suffixUsername))
+        suffixUsername = `${suffixUsername}_${Math.floor(Math.random() * 10000)}`;
+    }
     await SetUpUser({ uid: user.uid, username, email: user.email! });
     return "true";
   } catch (error) {
@@ -318,8 +311,12 @@ export function getPlainError(error: unknown): string {
       return "You don't have permission to do that.";
     case "unavailable":
       return "Database can't be reached.";
+    case "auth/account-exists-with-different-credential":
+      return "Account already exists with different sign-in.";
+    case "auth/credential-already-in-use":
+      return "Account already exists with different sign-in.";
     default:
-      return "Error unknown.";
+      return "Something went wrong. Please try again.";
   }
 }
 

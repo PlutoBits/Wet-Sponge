@@ -6,8 +6,14 @@ import "react-loading-skeleton/dist/skeleton.css";
 import { useEffect, useRef } from "react";
 
 function Music() {
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-    useMusic();
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+    isError,
+  } = useMusic();
   const music = data?.pages?.flatMap((page) => page.items) ?? [];
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
@@ -46,12 +52,20 @@ function Music() {
             : { paddingBottom: "0" }
         }
       >
-        {isLoading
-          ? Array.from({ length: 10 }).map((_, i) => (
-              <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
-            ))
-          : music.map((item) => <MusicCard key={item.id} {...item} />)}
-        <div ref={loadMoreRef} />
+        {isError ? (
+          <Face text="unable to load content." type="sad" />
+        ) : isLoading ? (
+          Array.from({ length: 10 }).map((_, i) => (
+            <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
+          ))
+        ) : (
+          <>
+            {music.map((item) => (
+              <MusicCard key={item.id} {...item} />
+            ))}
+            <div ref={loadMoreRef} />
+          </>
+        )}
       </div>
       {isFetchingNextPage && (
         <div className="LoadingFooter">

@@ -56,6 +56,7 @@ function SettingProfileTab({
   const handleSaveUsername = async (data: { Username: string }) => {
     const user = auth.currentUser;
     if (!user) return;
+    if (data.Username.toLocaleLowerCase() === UserData.username) return;
     const name = data.Username.toLowerCase();
     if (await isUsernameTaken(name)) {
       UsernameForm.setError("Username", { message: "Username is taken" });
@@ -67,6 +68,7 @@ function SettingProfileTab({
   };
   const handleSaveDisplayName = async (data: { DisplayName: string }) => {
     const user = auth.currentUser;
+    if (data.DisplayName === UserData.displayName) return;
     if (!user) return;
     await UpdateDisplayName(data.DisplayName, user.uid);
     SetUserData((prev) => ({ ...prev, displayName: data.DisplayName }));
@@ -118,7 +120,7 @@ function SettingProfileTab({
                     ? "Change DisplayName"
                     : SiderType === "Password"
                       ? "Password"
-                      : "UnknowProperties"}
+                      : "Unknown"}
               </h1>
               <p>
                 {SiderType === "username"
@@ -127,7 +129,7 @@ function SettingProfileTab({
                     ? "Change Your New DisplayName"
                     : SiderType === "Password"
                       ? "Change Your Password"
-                      : "UnknowProperties"}
+                      : "Unknown"}
               </p>
               {SiderType === "username" && (
                 <form onSubmit={UsernameForm.handleSubmit(handleSaveUsername)}>

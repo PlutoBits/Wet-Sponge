@@ -18,8 +18,11 @@ const UserContext = createContext<{
 export function UserProvider({ children }: { children: ReactNode }) {
   const [UserData, SetUserData] = useState<UserData>(DefaultUserRef);
   const [loading, setLoading] = useState(true);
+
   useEffect(() => {
+    let unsubSnap: (() => void) | undefined;
     const unsubAuth = onAuthStateChanged(auth, (user) => {
+      unsubSnap?.();
       setLoading(true);
       if (!user) {
         SetUserData({
@@ -35,37 +38,36 @@ export function UserProvider({ children }: { children: ReactNode }) {
         setLoading(false);
         return;
       }
-      const unsubSnap = onSnapshot(
-        doc(db, "publicUserInfo", user.uid),
-        (snap) => {
-          setLoading(true);
-          const data = snap.data();
-          SetUserData({
-            createdAt: data?.createdAt ?? Timestamp.now(),
-            username: data?.username || Profile,
-            displayName: data?.displayName || Profile,
-            email: data?.email ?? "",
-            Bio: data?.Bio || (Profile === "Dowg" ? "A Dowg" : "A Cat"),
-            Profile: data?.Profile || "Unknown",
-            followers: data?.followers ?? 0,
-            following: data?.following ?? 0,
-          });
-          if (user.email && user.email !== data?.email) {
+      unsubSnap = onSnapshot(doc(db, "publicUserInfo", user.uid), (snap) => {
+        const data = snap.data();
+        SetUserData({
+          createdAt: data?.createdAt ?? Timestamp.now(),
+          username: data?.username || Profile,
+          displayName: data?.displayName || Profile,
+          Bio: data?.Bio || (Profile === "Dowg" ? "A Dowg" : "A Cat"),
+          Profile: data?.Profile || "Unknown",
+          followers: data?.followers ?? 0,
+          following: data?.following ?? 0,
+        });
+        if (user.email && user.email !== data?.email) {
+          if (data?.username)
             setDoc(
-              doc(db, "publicUserInfo", user.uid),
-              { email: user.email },
+              doc(db, "usernames", data.username),
+              { email: user.email, uid: user.uid },
               { merge: true },
             );
-            setDoc(
-              doc(db, "User", user.uid),
-              { email: user.email },
-              { merge: true },
-            );
-          }
-          setLoading(false);
-        },
-      );
-      return () => unsubSnap();
+          setDoc(
+            doc(db, "User", user.uid),
+            { email: user.email },
+            { merge: true },
+          );
+        }
+        setLoading(false);
+      });
+      return () => {
+        unsubSnap?.();
+        unsubAuth();
+      };
     });
     return () => unsubAuth();
   }, []);

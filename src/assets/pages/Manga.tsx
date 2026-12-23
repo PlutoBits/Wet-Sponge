@@ -5,8 +5,14 @@ import { useEffect, useRef } from "react";
 import Face from "../components/Face";
 
 function Manga() {
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-    useManga();
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+    isError,
+  } = useManga();
   const manga = data?.pages.flatMap((page) => page.items) ?? [];
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
@@ -45,12 +51,20 @@ function Manga() {
             : { paddingBottom: "0" }
         }
       >
-        {isLoading
-          ? Array.from({ length: 10 }).map((_, i) => (
-              <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
-            ))
-          : manga.map((item) => <MangaCard key={item.id} {...item} />)}
-        <div ref={loadMoreRef} />
+        {isError ? (
+          <Face text="unable to load content." type="sad" />
+        ) : isLoading ? (
+          Array.from({ length: 10 }).map((_, i) => (
+            <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
+          ))
+        ) : (
+          <>
+            {manga.map((item) => (
+              <MangaCard key={item.id} {...item} />
+            ))}
+            <div ref={loadMoreRef} />
+          </>
+        )}
       </div>
       {isFetchingNextPage && (
         <div className="LoadingFooter">

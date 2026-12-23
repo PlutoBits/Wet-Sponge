@@ -31,29 +31,34 @@ function FollowingPopover({
   useEffect(() => {
     if (!TargetUid) return;
     fetchUserData(TargetUid).then((e) => SetUserDataFetched(e));
-  }, [TargetUid]);
+  }, [TargetUid, open]);
   const loadPage = async (cursor?: QueryDocumentSnapshot) => {
     if (!TargetUid) return;
     if (!cursor) SetFollowingUsers([]);
     setLoading(true);
-    const { entries, lastDoc: nextLastDoc } = await fetchFollowingList(
-      TargetUid,
-      cursor,
-    );
-    const users = await Promise.all(
-      entries.map(async (entry) => {
-        const user = await fetchUserData(entry.uid);
-        return { ...user, followedOn: entry.followedOn };
-      }),
-    );
-    if (cursor) {
-      SetFollowingUsers((prev) => [...prev, ...users]);
-    } else {
-      SetFollowingUsers(users);
+    try {
+      const { entries, lastDoc: nextLastDoc } = await fetchFollowingList(
+        TargetUid,
+        cursor,
+      );
+      const users = await Promise.all(
+        entries.map(async (entry) => {
+          const user = await fetchUserData(entry.uid);
+          return { ...user, followedOn: entry.followedOn };
+        }),
+      );
+      if (cursor) {
+        SetFollowingUsers((prev) => [...prev, ...users]);
+      } else {
+        SetFollowingUsers(users);
+      }
+      setLastDoc(nextLastDoc);
+      setHasMore(entries.length === 20);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
     }
-    setLastDoc(nextLastDoc);
-    setHasMore(entries.length === 20);
-    setLoading(false);
   };
   useEffect(() => {
     if (open) loadPage();

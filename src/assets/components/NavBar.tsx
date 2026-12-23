@@ -164,6 +164,7 @@ function NavBar() {
         <AccountSettings
           open={SettingPopoverOpener}
           onClose={() => SetSettingPopoverOpener(false)}
+          cid="AccountSettings2"
         />
       </>
     );

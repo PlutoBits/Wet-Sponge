@@ -24,13 +24,9 @@ function Account() {
 
   useEffect(() => {
     const cell = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        SetUserLogged(true);
-      } else {
-        SetUserLogged(false);
-      }
-      return cell;
+      SetUserLogged(!!user);
     });
+    return cell;
   }, []);
   return (
     <>
@@ -40,7 +36,7 @@ function Account() {
           <SetSkeleton>{UserData.displayName}</SetSkeleton>
         </div>
         <div className="accUsername aboutwebsite" style={{ padding: 0 }}>
-          <SetSkeleton Type={"@"}>{UserData.displayName}</SetSkeleton>
+          <SetSkeleton Type={"@"}>{UserData.username}</SetSkeleton>
         </div>
         <div className="aboutwebsite">
           <SetSkeleton>{UserData.Bio}</SetSkeleton>

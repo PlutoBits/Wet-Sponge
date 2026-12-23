@@ -13,7 +13,7 @@ function Face({
   width = 100,
   heigth = 100,
   classis,
-  padding,
+  padding = 0,
   text,
   type,
 }: NotFoundItemProm) {
@@ -65,6 +65,28 @@ function Face({
           {text ? <div className="text handing">{text}</div> : null}
         </div>
       </>
+    );
+  } else {
+    return (
+      <div
+        className={`${classis} Face`}
+        style={{
+          width: `${width}px`,
+          height: `${heigth}px`,
+          padding: `0 ${padding}px`,
+        }}
+      >
+        <span className="eyeRow">
+          <div className="leftEye">
+            <div className="eye">{"("}</div>
+          </div>
+          <div className="rightEye">
+            <div className="eye">{"("}</div>
+          </div>
+        </span>
+        <span className="Mouth">{")"}</span>
+        {text ? <div className="text handing">{"unkown"}</div> : null}
+      </div>
     );
   }
 }

@@ -3,6 +3,7 @@ import react from "react";
 import DataContainer from "../DataContainer";
 import { useUser } from "../AccountContext";
 import { Timestamp } from "firebase/firestore";
+import { auth } from "#/Config/FirebaseConfig";
 
 function formatDate(timestamp: Timestamp | number | Date) {
   const d =
@@ -38,7 +39,7 @@ function SettingDetail({
     },
     {
       name: "Email",
-      value: UserData.email,
+      value: auth.currentUser?.email ?? "",
     },
     {
       name: "Bio",

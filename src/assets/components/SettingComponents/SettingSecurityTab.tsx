@@ -14,11 +14,14 @@ import { getPlainError, UpdateEmail } from "#/Config/Functions";
 import {
   updatePassword,
   reauthenticateWithCredential,
+  GoogleAuthProvider,
+  reauthenticateWithPopup,
   deleteUser,
   EmailAuthProvider,
 } from "firebase/auth";
-import { deleteDoc, doc } from "firebase/firestore";
+import { doc, writeBatch } from "firebase/firestore";
 import { db } from "#/Config/FirebaseConfig";
+import { Button } from "@/components/ui/button";
 
 function SettingSecurityTab({
   setNavBarOpen,
@@ -33,6 +36,7 @@ function SettingSecurityTab({
   const [RetryPasswordIcon, setRetryPasswordIcon] = useState(true);
   const [PasswordIcon, setPasswordIcon] = useState(true);
   const [DeletePasswordIcon, setDeletePasswordIcon] = useState(true);
+  const [googleConfirmed, setGoogleConfirmed] = useState(false);
   const { UserData } = useUser();
   const Options = [
     {
@@ -43,7 +47,7 @@ function SettingSecurityTab({
     {
       name: "Email",
       action: () => setSiderType("email"),
-      type: UserData.email,
+      type: UserData.email ?? "",
     },
     {
       name: "Delete",
@@ -88,7 +92,7 @@ function SettingSecurityTab({
   }) => {
     if (data.NewPassword !== data.NewPasswordRetry) {
       PasswordForm.setError("NewPasswordRetry", {
-        message: "The password is doesn't match",
+        message: "The password doesn't match",
       });
       return;
     }
@@ -134,25 +138,60 @@ function SettingSecurityTab({
     Username: string;
     CurrentPassword: string;
   }) => {
-    if (data.Username !== UserData.username) {
+    if (data.Username.toLocaleLowerCase() !== UserData.username) {
       DeleteUserForm.setError("Username", {
         message:
-          "to confirm deletion of your account please fill in you username.",
+          "to confirm deletion of your account please fill in your username.",
       });
       return;
     }
     const user = auth.currentUser;
     if (!user || !user.email) return;
-    const credential = EmailAuthProvider.credential(
-      user.email,
-      data.CurrentPassword,
-    );
-    await reauthenticateWithCredential(user, credential);
-    await deleteDoc(doc(db, "User", user.uid));
-    await deleteDoc(doc(db, "publicUserInfo", user.uid));
-    await deleteDoc(doc(db, "watchList", user.uid));
-    await deleteUser(user);
+    if (googleConfirmed) {
+      const batch = writeBatch(db);
+      batch.delete(doc(db, "User", user.uid));
+      batch.delete(doc(db, "publicUserInfo", user.uid));
+      batch.delete(doc(db, "watchList", user.uid));
+      batch.delete(doc(db, "usernames", UserData.username));
+      await batch.commit();
+      await deleteUser(user);
+    } else {
+      const credential = EmailAuthProvider.credential(
+        user.email,
+        data.CurrentPassword,
+      );
+      try {
+        const batch = writeBatch(db);
+        await reauthenticateWithCredential(user, credential);
+        batch.delete(doc(db, "User", user.uid));
+        batch.delete(doc(db, "publicUserInfo", user.uid));
+        batch.delete(doc(db, "watchList", user.uid));
+        batch.delete(doc(db, "usernames", UserData.username));
+        await batch.commit();
+        await deleteUser(user);
+      } catch (error) {
+        console.error(error);
+        DeleteUserForm.setError("CurrentPassword", {
+          message: "There were some while deleting your account.",
+        });
+      }
+    }
   };
+  const ReAuthWithGoogle = async () => {
+    const user = auth.currentUser;
+    if (!user) return;
+    try {
+      const provider = new GoogleAuthProvider();
+      await reauthenticateWithPopup(auth.currentUser!, provider);
+      setGoogleConfirmed(true);
+    } catch (error) {
+      console.error(error);
+      DeleteUserForm.setError("CurrentPassword", {
+        message: "There were some while problem confirming with google.",
+      });
+    }
+  };
+
   return (
     <div className="ProfileContainer">
       <div
@@ -185,7 +224,7 @@ function SettingSecurityTab({
                   ? "Email"
                   : SiderType === "delete"
                     ? "Delete"
-                    : "UnknowProperties"}
+                    : "Unknown"}
             </h1>
             <p>
               {SiderType === "password"
@@ -194,7 +233,7 @@ function SettingSecurityTab({
                   ? "Change your email"
                   : SiderType === "delete"
                     ? "You can delete your account here."
-                    : "UnknowProperties"}
+                    : "Unknown"}
             </p>
             {SiderType === "password" && (
               <form onSubmit={PasswordForm.handleSubmit(handleSavePassword)}>
@@ -352,6 +391,22 @@ function SettingSecurityTab({
                           )}
                         </button>
                       </span>
+                      <div className="orBorder"></div>
+                      <Button
+                        className="SignInButton"
+                        style={{
+                          fontFamily: "Alexandria",
+                          background: "transparent",
+                          color: "var(--text)",
+                          fontWeight: "400",
+                          padding: "5px 0",
+                        }}
+                        type="button"
+                        onClick={() => ReAuthWithGoogle()}
+                      >
+                        <i className="fa-brands fa-google" />
+                        Confirm With Google
+                      </Button>
                     </>
                   )}
                 />
