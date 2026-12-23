@@ -4,8 +4,11 @@ import WetSponge from "../Wetsponge.webp";
 import { Link } from "react-router-dom";
 import ProfileImage from "./ProfileImage";
 import AccountSettings from "./AccountSettings";
+import { useUser } from "./AccountContext";
+import Skeleton from "react-loading-skeleton";
 
 function NavBar() {
+  const { loading } = useUser();
   const [mode, setMode] = useState("all");
   const [searchInput, setSearch] = useState("");
   const [SettingPopoverOpener, SetSettingPopoverOpener] = useState(false);
@@ -97,7 +100,16 @@ function NavBar() {
                 aria-label="Account"
                 onClick={() => SetSettingPopoverOpener(!SettingPopoverOpener)}
               >
-                <ProfileImage />
+                {loading ? (
+                  <Skeleton
+                    circle
+                    height={"7rem"}
+                    width={"7rem"}
+                    highlightColor="#333"
+                  />
+                ) : (
+                  <ProfileImage />
+                )}
               </button>
             ) : (
               <NavLink

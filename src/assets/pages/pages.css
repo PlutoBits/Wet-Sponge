@@ -73,6 +73,7 @@ body {
   font-size: clamp(2rem, 5.5vw, 3rem);
   font-weight: 700;
   line-height: clamp(2.2rem, 5vw, 3.5rem);
+  padding-bottom: 3px;
 }
 .title,
 .aboutwebsite,
@@ -296,7 +297,7 @@ body {
   inset: 0;
   pointer-events: none;
   background-color: transparent;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(2px);
 }
 .ShowBall {
   background-color: var(--white);

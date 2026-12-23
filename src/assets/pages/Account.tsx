@@ -17,7 +17,7 @@ import FollowersPopover from "../components/FollowersPopover";
 function Account() {
   const [PopoverOpener, SetPopoverOpener] = useState(false);
   const [SettingPopoverOpener, SetSettingPopoverOpener] = useState(false);
-  const { UserData } = useUser();
+  const { UserData, loading } = useUser();
   const [IsUserLogged, SetUserLogged] = useState(false);
   const [followPopoverOpener, SetFollowPopoverOpener] = useState(false);
   const [followerPopoverOpener, SetFollowerPopoverOpener] = useState(false);
@@ -33,13 +33,23 @@ function Account() {
       <div className="Account-intro">
         <div className="handing">ACCOUNT</div>
         <div className="title" style={{ paddingBottom: `5px` }}>
-          <SetSkeleton>{UserData.displayName}</SetSkeleton>
+          <SetSkeleton context={loading} width={"clamp(2rem, 40%, 10rem)"}>
+            {UserData.displayName}
+          </SetSkeleton>
         </div>
         <div className="accUsername aboutwebsite" style={{ padding: 0 }}>
-          <SetSkeleton Type={"@"}>{UserData.username}</SetSkeleton>
+          <SetSkeleton
+            Type={"@"}
+            context={loading}
+            width={"clamp(4rem, 50%, 15rem)"}
+          >
+            {UserData.username}
+          </SetSkeleton>
         </div>
         <div className="aboutwebsite">
-          <SetSkeleton>{UserData.Bio}</SetSkeleton>
+          <SetSkeleton context={loading} width={"clamp(5rem, 70%, 30rem)"}>
+            {UserData.Bio}
+          </SetSkeleton>
         </div>
         <div
           className="AboutContainer"

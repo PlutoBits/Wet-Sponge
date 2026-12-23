@@ -40,8 +40,13 @@ export function UserProvider({ children }: { children: ReactNode }) {
       }
       unsubSnap = onSnapshot(doc(db, "publicUserInfo", user.uid), (snap) => {
         const data = snap.data();
+        const creationTime = user.metadata.creationTime;
         SetUserData({
-          createdAt: data?.createdAt ?? Timestamp.now(),
+          createdAt:
+            data?.createdAt ??
+            (creationTime
+              ? Timestamp.fromDate(new Date(creationTime))
+              : Timestamp.now()),
           username: data?.username || Profile,
           displayName: data?.displayName || Profile,
           Bio: data?.Bio || (Profile === "Dowg" ? "A Dowg" : "A Cat"),
@@ -64,12 +69,11 @@ export function UserProvider({ children }: { children: ReactNode }) {
         }
         setLoading(false);
       });
-      return () => {
-        unsubSnap?.();
-        unsubAuth();
-      };
     });
-    return () => unsubAuth();
+    return () => {
+      unsubSnap?.();
+      unsubAuth();
+    };
   }, []);
 
   return (

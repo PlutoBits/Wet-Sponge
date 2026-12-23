@@ -1,5 +1,5 @@
 import { Component, type ReactNode } from "react";
-import Face from "./assets/components/Face";
+import NotFoundPage from "./assets/pages/NotFoundPage";
 
 class ErrorBoundary extends Component<
   { children: ReactNode },
@@ -11,7 +11,11 @@ class ErrorBoundary extends Component<
   }
   render() {
     return this.state.hasError ? (
-      <Face type="sad" text="Something broke" />
+      <NotFoundPage
+        message="Something broke on our side. Try refreshing."
+        fullType="SOMETHING BROKE"
+        ErrorNum="500"
+      />
     ) : (
       this.props.children
     );

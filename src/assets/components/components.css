@@ -576,6 +576,11 @@
 
 .ProfileCardRightBottom {
   display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.ProfileCardRightBottomTop {
+  display: flex;
   align-items: center;
   gap: 5px;
 }
