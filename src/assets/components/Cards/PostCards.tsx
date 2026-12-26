@@ -5,8 +5,6 @@ import { BiLike, BiDislike, BiSolidDislike, BiSolidLike } from "react-icons/bi";
 function PostCard({
   text,
   ProfileKind,
-  onLike,
-  onDislike,
 }: {
   text: string;
   ProfileKind?: string;

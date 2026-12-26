@@ -21,6 +21,10 @@ function SettingPrivacy({
         console.error("can't fetch settings.", e);
       });
   }, []);
+  useEffect(() => {
+    if (Check) togglePrivacy(true);
+    else togglePrivacy(false);
+  }, [Check]);
 
   return (
     <div className="ProfileContainer">

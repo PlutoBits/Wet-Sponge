@@ -8,7 +8,7 @@ import PostCard from "../components/Cards/PostCards";
 
 function Cafe() {
   const [TextareaData, SetTextareaData] = useState("");
-  const { posts, loading } = UsePosts();
+  const { posts } = UsePosts();
   const HandlePost = async () => {
     const user = auth.currentUser;
     if (!user?.uid) {
