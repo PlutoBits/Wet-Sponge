@@ -15,6 +15,8 @@ import {
   UpdateDisplayName,
   UpdateUsername,
 } from "#/Config/Functions.tsx";
+import { MdDriveFileRenameOutline } from "react-icons/md";
+import { FaDisplay } from "react-icons/fa6";
 
 function SettingProfileTab({
   setSiderType,
@@ -33,11 +35,13 @@ function SettingProfileTab({
       name: "Username",
       action: () => setSiderType("username"),
       type: UserData.username,
+      icon: <MdDriveFileRenameOutline />,
     },
     {
       name: "Display Name",
       action: () => setSiderType("displayname"),
       type: UserData.displayName,
+      icon: <FaDisplay />,
     },
   ];
 
@@ -87,7 +91,7 @@ function SettingProfileTab({
             </button>
             <span>
               <h1>Profile</h1>
-              <p>Manage your public profile and how you appear to others.</p>
+              <p>Manage how you appear to others.</p>
             </span>
           </div>
           <div className="Linee Line"></div>

@@ -1,8 +1,8 @@
-import MangaCard from "../components/MangaCard";
+import MangaCard from "../components/Cards/MangaCard";
 import { useManga } from "../../Config/Functions";
-import Skeleton from "react-loading-skeleton";
 import { useEffect, useRef } from "react";
 import Face from "../components/Face";
+import MangaCardSkeleton from "../components/Cards/Skeleton/MangaCardSkeleton";
 
 function Manga() {
   const {
@@ -55,7 +55,7 @@ function Manga() {
           <Face text="unable to load content." type="sad" />
         ) : isLoading ? (
           Array.from({ length: 10 }).map((_, i) => (
-            <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
+            <MangaCardSkeleton key={i} />
           ))
         ) : (
           <>

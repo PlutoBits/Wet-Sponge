@@ -404,7 +404,7 @@ function Popover({ open, onClose }: PopoverProps) {
                           background: `white`,
                           color: `black`,
                         }}
-                        disabled={!loggingIn}
+                        disabled={loggingIn}
                       >
                         {loggingIn ? <Loader /> : "Sign In"}
                       </Button>
@@ -727,7 +727,7 @@ function Popover({ open, onClose }: PopoverProps) {
                       <Button
                         type="submit"
                         form="form-rhf-input"
-                        disabled={!AgredToTerms || !creatingAccount}
+                        disabled={!AgredToTerms || creatingAccount}
                         className="SignInButton"
                         style={
                           AgredToTerms

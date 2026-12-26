@@ -63,7 +63,9 @@ function AccountSettings({
         wasSignedIn.current = true;
       } else if (wasSignedIn.current) {
         CloseMenu();
-        toast.info("You've been signed out. Sign in again.");
+        toast.info("You've been signed out. Sign in again.", {
+          toastId: "signed-out",
+        });
       }
     });
   }, []);

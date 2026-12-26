@@ -5,9 +5,10 @@ type Props = {
   title?: string;
   index?: number;
   Motion?: boolean;
+  artistId?: string;
 };
 
-function MusicCard({ image, title, index = 0, Motion }: Props) {
+function MusicCard({ image, title, index = 0, Motion, artistId }: Props) {
   const Wrapper = Motion ? motion.div : "div";
   return (
     <Wrapper
@@ -21,10 +22,11 @@ function MusicCard({ image, title, index = 0, Motion }: Props) {
       }}
     >
       <div className="MusicCardTop">
-        {image && <img src={image} alt={title} className="cover" />}
+        {image && <img src={image} alt={title} />}
       </div>
       <div className="MusicCardbottom">
-        <h1 className="MusicCardtitle">{title}</h1>
+        <h1>{title}</h1>
+        <p>By {artistId}</p>
       </div>
     </Wrapper>
   );

@@ -1,5 +1,5 @@
 import type { Timestamp } from "firebase/firestore/lite";
-import Face from "./Face";
+import Face from "../Face";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaRegComment } from "react-icons/fa";
@@ -8,7 +8,7 @@ import { FaRegHeart } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa";
 import { FaBookmark } from "react-icons/fa";
 import { FaRegBookmark } from "react-icons/fa";
-import { Button } from "../../../@/components/ui/button";
+import { Button } from "../../../../@/components/ui/button";
 
 type props = {
   chapter?: number;
@@ -83,23 +83,15 @@ function MangaCard({
       </div>
       <div className="bottom">
         <span>
-          {title ? (
-            <h1 className="MangaTitle">{title}</h1>
-          ) : (
-            <h1 className="MangaTitle">Title Not Found</h1>
-          )}
-          {releasedate ? (
-            <p className="releasedate">
-              Chapter {chapter} /{" "}
-              {releasedate?.toDate().toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              })}
-            </p>
-          ) : (
-            <p className="releasedate">Chapter --- / --- --, ----</p>
-          )}
+          <h1 className="MangaTitle">{title}</h1>
+          <p className="releasedate">
+            Chapter {chapter} /{" "}
+            {releasedate?.toDate().toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            })}
+          </p>
         </span>
         <div className="option">
           <span className="firstOptions">

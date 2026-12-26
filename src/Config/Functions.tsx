@@ -15,6 +15,8 @@ import {
   serverTimestamp,
   increment,
   deleteDoc,
+  addDoc,
+  onSnapshot,
 } from "firebase/firestore";
 import { auth, db } from "./FirebaseConfig";
 import { useInfiniteQuery } from "@tanstack/react-query";
@@ -96,15 +98,14 @@ export function useMusic() {
     getNextPageParam: (lastPage) => lastPage.lastDoc ?? undefined,
   });
 }
-export async function fetchUserData(uid: string) {
+export async function fetchUserData(uid: string): Promise<UserData> {
   const snap = await getDoc(doc(db, "publicUserInfo", uid));
-  const data = snap.data();
+  const data = snap.data() as UserData | undefined;
   return {
-    uid,
     ...data,
     followers: data?.followers ?? 0,
     following: data?.following ?? 0,
-  };
+  } as UserData;
 }
 
 export async function UpdateBio(newBio: string) {
@@ -168,6 +169,8 @@ export const LogOut = async () => {
   await signOut(auth);
 };
 import { Profile } from "#/assets/components/AccountContext";
+import type { CafePost, loadedCafePost, UserData } from "#/assets/types/Types";
+import { useEffect, useState } from "react";
 export async function SetUpUser({
   uid,
   username,
@@ -444,4 +447,43 @@ export const ChangeProfile = async (profile: string) => {
     { Profile: profile },
     { merge: true },
   );
+};
+
+export const Post = async (text: string) => {
+  const user = auth.currentUser;
+  if (!user?.uid || !text.trim() || !user?.emailVerified) return;
+  await addDoc(collection(db, "CafePosts"), {
+    uid: user.uid,
+    text: text.trim(),
+    createdAt: serverTimestamp(),
+    edited: false,
+  });
+};
+
+export const UsePosts = () => {
+  const [posts, setPosts] = useState<loadedCafePost[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const q = query(
+      collection(db, "CafePosts"),
+      orderBy("createdAt", "desc"),
+      limit(10),
+    );
+
+    const unSub = onSnapshot(q, async (snap) => {
+      const loaded = await Promise.all(
+        snap.docs.map(async (d) => {
+          const data = d.data() as CafePost;
+          return { ...data, id: d.id, user: await fetchUserData(data.uid) };
+        }),
+      );
+      setPosts(loaded as loadedCafePost[]);
+      setLoading(false);
+    });
+
+    return unSub;
+  }, []);
+
+  return { posts, loading };
 };

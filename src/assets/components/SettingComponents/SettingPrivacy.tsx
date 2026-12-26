@@ -2,6 +2,7 @@ import { IoIosMenu } from "react-icons/io";
 import react, { useEffect, useState } from "react";
 import { togglePrivacy, ValuePrivacy } from "#/Config/Functions";
 import { toast } from "react-toastify";
+import Switch from "../Switch";
 
 function SettingPrivacy({
   setNavBarOpen,
@@ -35,14 +36,11 @@ function SettingPrivacy({
         </div>
         <div className="Linee Line"></div>
         <span className="CheckBox">
-          <p>Allow others to see your watchlists.</p>
-          <input
-            type="checkbox"
-            checked={Check}
-            onChange={(e) => {
-              (setCheck(e.target.checked), togglePrivacy(e.target.checked));
-            }}
-          />
+          <span>
+            <h1>Watchlist Privacy</h1>
+            <p>Allow others to see your watchlists.</p>
+          </span>
+          <Switch ValueState={Check} ValueSetState={setCheck} />
         </span>
       </div>
     </div>

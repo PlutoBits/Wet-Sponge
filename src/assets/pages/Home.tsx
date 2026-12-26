@@ -3,12 +3,14 @@ import { options } from "../types/Types";
 import { useManga, useMusic } from "../../Config/Functions";
 import { useRef, useEffect, useState } from "react";
 import Face from "../components/Face";
-import MangaCard from "../components/MangaCard";
-import MusicCard from "../components/MusicCard";
+import MangaCard from "../components/Cards/MangaCard";
+import MusicCard from "../components/Cards/MusicCard";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { IoIosArrowBack } from "react-icons/io";
 import { IoIosArrowForward } from "react-icons/io";
+import MusicCardSkeleton from "../components/Cards/Skeleton/MusicCardSeleton";
+import MangaCardSkeleton from "../components/Cards/Skeleton/MangaCardSkeleton";
 
 function Home() {
   const {
@@ -138,13 +140,11 @@ function Home() {
             {isMangaError ? (
               <Face text="unable to load content." type="sad" />
             ) : isMangaLoading ? (
-              Array.from({ length: 10 }).map((_, i) => (
-                <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
-              ))
+              Array.from({ length: 10 }).map((_, i) => <MangaCardSkeleton />)
             ) : (
               <>
                 {manga.map((item) => (
-                  <MangaCard key={item.id} {...item} />
+                  <MangaCard key={item.id} {...item} Motion={false} />
                 ))}
                 <div ref={loadMangaMoreRef} />
               </>
@@ -178,13 +178,11 @@ function Home() {
             {isMusicError ? (
               <Face text="unable to load content." type="sad" />
             ) : isMusicLoading ? (
-              Array.from({ length: 10 }).map((_, i) => (
-                <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
-              ))
+              Array.from({ length: 10 }).map((_, i) => <MusicCardSkeleton />)
             ) : (
               <>
                 {music.map((item) => (
-                  <MusicCard key={item.id} {...item} />
+                  <MusicCard key={item.id} {...item} Motion={false} />
                 ))}
                 <div ref={loadMusicMoreRef} />
               </>

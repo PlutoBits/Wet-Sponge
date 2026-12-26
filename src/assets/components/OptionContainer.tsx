@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { IoIosArrowForward } from "react-icons/io";
+import type { ReactElement } from "react";
 
 type OptionContainerProp = {
   OptionMap: {
     name: string;
     action: () => void;
     type: string;
+    icon: ReactElement;
   }[];
 };
 
@@ -30,8 +32,12 @@ function OptionContainer({ OptionMap }: OptionContainerProp) {
               option.action();
             }}
             key={key}
+            data-state={OptionMap.length - 1 === key ? "Bottom" : undefined}
           >
-            {option.name}
+            <span>
+              <div>{option.icon}</div>
+              <p>{option.name}</p>
+            </span>
             <IoIosArrowForward
               key={tap}
               className={clicked === option.name ? "clicked" : ""}

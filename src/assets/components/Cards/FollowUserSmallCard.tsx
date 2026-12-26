@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import ProfileImage from "./ProfileImage";
+import ProfileImage from "../ProfileImage";
 
 function FollowUserSmallCard({
   username,

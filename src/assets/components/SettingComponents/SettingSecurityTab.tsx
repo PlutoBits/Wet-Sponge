@@ -22,6 +22,11 @@ import {
 import { doc, writeBatch } from "firebase/firestore";
 import { db } from "#/Config/FirebaseConfig";
 import { Button } from "@/components/ui/button";
+import {
+  MdDeleteOutline,
+  MdOutlineMail,
+  MdOutlinePassword,
+} from "react-icons/md";
 
 function SettingSecurityTab({
   setNavBarOpen,
@@ -43,16 +48,19 @@ function SettingSecurityTab({
       name: "Password",
       action: () => setSiderType("password"),
       type: "Password",
+      icon: <MdOutlinePassword />,
     },
     {
       name: "Email",
       action: () => setSiderType("email"),
       type: UserData.email ?? "",
+      icon: <MdOutlineMail />,
     },
     {
       name: "Delete",
       action: () => setSiderType("delete"),
       type: "Delete",
+      icon: <MdDeleteOutline />,
     },
   ];
   const EmailForm = useForm<z.infer<typeof EmailSchema>>({

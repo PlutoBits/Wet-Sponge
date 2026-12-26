@@ -1,9 +1,9 @@
 import { useMusic } from "../../Config/Functions";
 import Face from "../components/Face";
-import MusicCard from "../components/MusicCard";
-import Skeleton from "react-loading-skeleton";
+import MusicCard from "../components/Cards/MusicCard";
 import "react-loading-skeleton/dist/skeleton.css";
 import { useEffect, useRef } from "react";
+import MusicCardSkeleton from "../components/Cards/Skeleton/MusicCardSeleton";
 
 function Music() {
   const {
@@ -45,7 +45,7 @@ function Music() {
       </div>
 
       <div
-        className="Container"
+        className="MusicContainer"
         style={
           !isFetchingNextPage
             ? { paddingBottom: "30px" }
@@ -56,7 +56,7 @@ function Music() {
           <Face text="unable to load content." type="sad" />
         ) : isLoading ? (
           Array.from({ length: 10 }).map((_, i) => (
-            <Skeleton key={i} style={{ height: "482px", width: "260px" }} />
+            <MusicCardSkeleton key={i} />
           ))
         ) : (
           <>

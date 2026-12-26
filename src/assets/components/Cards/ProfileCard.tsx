@@ -1,7 +1,7 @@
-import { useUser } from "./AccountContext";
-import type { UserData } from "../types/Types";
-import SetSkeleton from "./SetSkeleton";
-import ProfileImage from "./ProfileImage";
+import { useUser } from "../AccountContext";
+import type { UserData } from "../../types/Types";
+import SetSkeleton from "../SetSkeleton";
+import ProfileImage from "../ProfileImage";
 import Skeleton from "react-loading-skeleton";
 
 function ProfileCard({
@@ -71,10 +71,7 @@ function ProfileCard({
               </SetSkeleton>
             </p>
           </div>
-          <p
-            className={`Following FollowingMuted`}
-            onClick={openFollowingIfNeeded}
-          >
+          <p className={`Following FollowingMuted`}>
             <SetSkeleton context={loading} width="10.5rem">
               Member since{" "}
               {Data.createdAt.toDate().toLocaleDateString("en-US", {

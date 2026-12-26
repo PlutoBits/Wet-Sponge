@@ -20,6 +20,31 @@ export type UserData = {
   following: number;
   Profile: "Dowg" | "Cat" | "BlueMan" | "BlueWoman" | any;
 };
+export type CafePost = {
+  id: string;
+  uid: string;
+  text: string;
+  createdAt?: Timestamp;
+  edited: boolean;
+};
+export type loadedCafePost = {
+  id: string;
+  uid: string;
+  text: string;
+  createdAt?: Timestamp;
+  edited: boolean;
+  user: {
+    username: string;
+    displayName: string;
+    Bio: string;
+    email?: string;
+    createdAt: Timestamp;
+    followers: number;
+    following: number;
+    Profile: "Dowg" | "Cat" | "BlueMan" | "BlueWoman" | any;
+  };
+};
+
 import { FaRegUser } from "react-icons/fa6";
 export const DefaultUserRef: UserData = {
   createdAt: Timestamp.now(),

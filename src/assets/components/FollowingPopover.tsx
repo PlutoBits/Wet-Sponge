@@ -1,6 +1,6 @@
 import { fetchFollowingList, fetchUserData } from "#/Config/Functions";
 import { useEffect, useRef, useState } from "react";
-import FollowUserSmallCard from "./FollowUserSmallCard";
+import FollowUserSmallCard from "./Cards/FollowUserSmallCard";
 import type { QueryDocumentSnapshot } from "firebase/firestore";
 import Skeleton from "react-loading-skeleton";
 
