@@ -3,7 +3,6 @@ import type { Timestamp } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { FaCaretUp, FaCaretDown } from "react-icons/fa";
 import { BsThreeDotsVertical } from "react-icons/bs";
-import { User } from "lucide-react";
 import { auth } from "#/Config/FirebaseConfig";
 
 export const TimeAgo = (createdAt?: Timestamp) => {
