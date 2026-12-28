@@ -61,6 +61,16 @@ function PostCard({
         SetIsUpvoted(false);
         SetIsDownvoted(true);
       }
+    } else {
+      if (type === "up") {
+        await Vote(DocId, 1, 1);
+        SetIsUpvoted(true);
+        SetIsDownvoted(false);
+      } else if (type === "down") {
+        await Vote(DocId, -1, -1);
+        SetIsUpvoted(false);
+        SetIsDownvoted(true);
+      }
     }
   };
   return (
@@ -84,11 +94,12 @@ function PostCard({
           <h1>{title}</h1>
           <p>
             {spoiler ? (
-              showBody ? (
-                body
-              ) : (
-                <button onClick={() => SetShowBody(true)}>Reveal Body</button>
-              )
+              <button
+                onClick={() => SetShowBody(true)}
+                className={showBody ? "RevealBtn" : "RevealBtn RevealBtnActive"}
+              >
+                {body}
+              </button>
             ) : (
               body
             )}

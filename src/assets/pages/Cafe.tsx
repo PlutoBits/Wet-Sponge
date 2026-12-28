@@ -8,6 +8,7 @@ import { useUser } from "../components/AccountContext";
 import Skeleton from "react-loading-skeleton";
 import SetSkeleton from "../components/SetSkeleton";
 import PostCard from "../components/Cards/PostCards";
+import PostCardSkeleton from "../components/Cards/Skeleton/PostCardSkeleton";
 
 function Cafe() {
   const [ShowPostPanel, SetShowPostPanel] = useState(false);
@@ -26,7 +27,7 @@ function Cafe() {
 
   const sleep = (ms: number) =>
     new Promise((resolve) => setTimeout(resolve, ms));
-  const { posts } = UsePosts();
+  const { posts, loading: PostLoading } = UsePosts();
   const HandlePost = async () => {
     const user = auth.currentUser;
     if (!user?.uid) {
@@ -240,20 +241,24 @@ function Cafe() {
           </form>
         </div>
         <div className="PostsArea">
-          {posts?.map((post) => (
-            <PostCard
-              CreatedAt={post.createdAt}
-              spoiler={post.spoiler}
-              Username={post.user.username}
-              displayName={post.user.displayName}
-              body={post.body}
-              title={post.title}
-              key={post.id}
-              score={post.score}
-              edited={post.edited}
-              DocId={post.id}
-            />
-          ))}
+          {PostLoading
+            ? Array.from({ length: 5 }).map((_, i) => (
+                <PostCardSkeleton key={i} />
+              ))
+            : posts?.map((post) => (
+                <PostCard
+                  CreatedAt={post.createdAt}
+                  spoiler={post.spoiler}
+                  Username={post.user.username}
+                  displayName={post.user.displayName}
+                  body={post.body}
+                  title={post.title}
+                  key={post.id}
+                  score={post.score}
+                  edited={post.edited}
+                  DocId={post.id}
+                />
+              ))}
         </div>
       </div>
     </>

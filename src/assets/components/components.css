@@ -1740,12 +1740,20 @@
   align-items: center;
 }
 .votedBtn {
-  color: var(--link);
+  color: #eaec69;
 }
 .PostCards code {
   padding: 5px;
   border: 1px solid var(--border);
   border-radius: 15px;
+}
+.RevealBtn {
+  transition: all 120ms ease;
+  cursor: default;
+}
+.RevealBtnActive {
+  filter: blur(6px);
+  cursor: pointer !important;
 }
 .Text {
   color: var(--text-muted);
