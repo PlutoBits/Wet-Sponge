@@ -2,6 +2,9 @@ import { fetchUsersVoteValue, Vote } from "#/Config/Functions";
 import type { Timestamp } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { FaCaretUp, FaCaretDown } from "react-icons/fa";
+import { BsThreeDotsVertical } from "react-icons/bs";
+import { User } from "lucide-react";
+import { auth } from "#/Config/FirebaseConfig";
 
 export const TimeAgo = (createdAt?: Timestamp) => {
   if (!createdAt) return "now";
@@ -23,6 +26,8 @@ function PostCard({
   title,
   edited,
   DocId,
+  commentCount,
+  CreatorsId,
 }: {
   DocId: string;
   spoiler: boolean;
@@ -33,6 +38,8 @@ function PostCard({
   score: number;
   title: string;
   edited: boolean;
+  commentCount: number;
+  CreatorsId: string;
 }) {
   const [showBody, SetShowBody] = useState(false);
   const [isUpvoted, SetIsUpvoted] = useState(false);
@@ -104,6 +111,17 @@ function PostCard({
               body
             )}
           </p>
+        </div>
+        <div className="bottomOptions">
+          <span>
+            <button className="BottomOption">Share</button>
+            <button className="BottomOption">{commentCount} Comments</button>
+          </span>
+          {CreatorsId === auth.currentUser?.uid && (
+            <button className="ThreeDotOption">
+              <BsThreeDotsVertical />
+            </button>
+          )}
         </div>
       </span>
     </div>

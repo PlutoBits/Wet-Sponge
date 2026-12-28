@@ -1747,13 +1747,23 @@
   border: 1px solid var(--border);
   border-radius: 15px;
 }
+.PostCardsContent {
+  width: 100%;
+}
 .RevealBtn {
-  transition: all 120ms ease;
+  transition: all 300ms ease;
   cursor: default;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
 }
 .RevealBtnActive {
   filter: blur(6px);
   cursor: pointer !important;
+  overflow: auto !important;
 }
 .Text {
   color: var(--text-muted);
@@ -1764,7 +1774,34 @@
   color: var(--text);
   font-size: 1.3rem;
 }
+.bottomOptions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+}
+.bottomOptions span {
+  display: flex;
+  gap: 10px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.BottomOption {
+  transition: text-decoration 300ms ease;
+  text-decoration: underline dotted;
+  text-decoration-color: transparent;
+}
+.BottomOption:hover {
+  text-decoration-color: var(--text-muted);
+}
+.ThreeDotOption {
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  padding: 5px;
+}
 
+/* Switch.tsx */
 .switch {
   position: relative;
   display: inline-block;

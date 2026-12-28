@@ -257,6 +257,8 @@ function Cafe() {
                   score={post.score}
                   edited={post.edited}
                   DocId={post.id}
+                  commentCount={post.commentCount}
+                  CreatorsId={post.uid}
                 />
               ))}
         </div>

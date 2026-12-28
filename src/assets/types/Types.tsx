@@ -26,6 +26,7 @@ export type CafePost = {
   body: string;
   title: string;
   score: number;
+  commentCount: number;
   spoiler: boolean;
   createdAt?: Timestamp;
   edited: boolean;
@@ -38,6 +39,7 @@ export type loadedCafePost = {
   score: number;
   spoiler: boolean;
   createdAt?: Timestamp;
+  commentCount: number;
   edited: boolean;
   user: {
     username: string;

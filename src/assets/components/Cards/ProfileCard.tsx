@@ -25,6 +25,7 @@ function ProfileCard({
     if (FollowersMuted) return;
     FollowerOnClick();
   };
+  const since = Data.createdAt?.toDate() ?? new Date();
 
   return (
     <div className="ProfileCard">
@@ -74,11 +75,11 @@ function ProfileCard({
           <p className={`Following FollowingMuted`}>
             <SetSkeleton context={loading} width="10.5rem">
               Spongie since{" "}
-              {Data.createdAt.toDate().toLocaleDateString("en-US", {
+              {since.toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
               })}
-              , {String(Data.createdAt.toDate().getFullYear()).padStart(4, "0")}
+              , {String(since.getFullYear()).padStart(4, "0")}
             </SetSkeleton>
           </p>
         </div>
