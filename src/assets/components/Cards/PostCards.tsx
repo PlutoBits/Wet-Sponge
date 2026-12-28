@@ -1,4 +1,4 @@
-import { fetchIsVoted, Vote } from "#/Config/Functions";
+import { fetchUsersVoteValue, Vote } from "#/Config/Functions";
 import type { Timestamp } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { FaCaretUp, FaCaretDown } from "react-icons/fa";
@@ -39,19 +39,28 @@ function PostCard({
   const [isDownvoted, SetIsDownvoted] = useState(false);
   useEffect(() => {
     (async () => {
-      const vote = await fetchIsVoted(DocId);
-      if (vote === "up") {
-        SetIsUpvoted(true);
-      } else if (vote == "down") {
+      const value = await fetchUsersVoteValue(DocId);
+      if (value === -1) {
         SetIsDownvoted(true);
+      } else if (value === 1) {
+        SetIsUpvoted(true);
       }
     })();
   }, [DocId]);
   const vote = async (type: string) => {
-    if (type === "up") {
-      Vote(DocId, 1, isDownvoted ? 2 : 1);
-    } else {
-      Vote(DocId, -1, isUpvoted ? -2 : -1);
+    const value = await fetchUsersVoteValue(DocId);
+    if (value === -1) {
+      if (type === "up") {
+        await Vote(DocId, 1, 2);
+        SetIsUpvoted(true);
+        SetIsDownvoted(false);
+      }
+    } else if (value === 1) {
+      if (type === "down") {
+        await Vote(DocId, -1, -2);
+        SetIsUpvoted(false);
+        SetIsDownvoted(true);
+      }
     }
   };
   return (

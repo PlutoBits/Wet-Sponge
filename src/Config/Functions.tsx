@@ -475,12 +475,12 @@ export const Vote = async (postId: string, value: 1 | -1, delta: number) => {
   });
   await batch.commit();
 };
-export const fetchIsVoted = async (postId: string) => {
+export const fetchUsersVoteValue = async (postId: string) => {
   const user = auth.currentUser;
   if (!user) return;
   const snap = await getDoc(doc(db, "CafePosts", postId, "votes", user.uid));
-  if (!snap.exists()) return null;
-  return snap.data().value === 1 ? "up" : "down";
+  if (!snap.exists()) return;
+  return snap.data().value;
 };
 
 export const UsePosts = () => {
