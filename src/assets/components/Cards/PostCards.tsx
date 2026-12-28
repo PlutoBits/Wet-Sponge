@@ -1,42 +1,90 @@
-import { useState } from "react";
-import ProfileImage from "../ProfileImage";
-import { BiLike, BiDislike, BiSolidDislike, BiSolidLike } from "react-icons/bi";
+import { fetchIsVoted, Vote } from "#/Config/Functions";
+import type { Timestamp } from "firebase/firestore";
+import { useEffect, useState } from "react";
+import { FaCaretUp, FaCaretDown } from "react-icons/fa";
+
+export const TimeAgo = (createdAt?: Timestamp) => {
+  if (!createdAt) return "now";
+  const mins = Math.floor((Date.now() - createdAt.toMillis()) / 60000);
+  if (mins < 1) return "now";
+  if (mins < 60) return `${mins}m ago`;
+  if (mins < 1440) return `${Math.floor(mins / 60)}h ago`;
+  if (mins < 43200) return `${Math.floor(mins / 1440)}d ago`;
+  return createdAt.toDate().toLocaleDateString();
+};
 
 function PostCard({
-  text,
-  ProfileKind,
+  body,
+  displayName,
+  Username,
+  CreatedAt,
+  spoiler,
+  score,
+  title,
+  edited,
+  DocId,
 }: {
-  text: string;
-  ProfileKind?: string;
-  onLike?: () => void;
-  onDislike?: () => void;
+  DocId: string;
+  spoiler: boolean;
+  CreatedAt?: Timestamp;
+  displayName: string;
+  Username: string;
+  body: string;
+  score: number;
+  title: string;
+  edited: boolean;
 }) {
-  const [liked, setLiked] = useState(false);
-  const [disliked, SetDisliked] = useState(false);
+  const [showBody, SetShowBody] = useState(false);
+  const [isUpvoted, SetIsUpvoted] = useState(false);
+  const [isDownvoted, SetIsDownvoted] = useState(false);
+  useEffect(() => {
+    (async () => {
+      const vote = await fetchIsVoted(DocId);
+      if (vote === "up") {
+        SetIsUpvoted(true);
+      } else if (vote == "down") {
+        SetIsDownvoted(true);
+      }
+    })();
+  }, [DocId]);
+  const vote = async (type: string) => {
+    if (type === "up") {
+      Vote(DocId, 1, isDownvoted ? 2 : 1);
+    } else {
+      Vote(DocId, -1, isUpvoted ? -2 : -1);
+    }
+  };
   return (
     <div className="PostCards">
-      <span className="PostCardsContent">
-        <div className="PostUserIcon">
-          <ProfileImage Profile={ProfileKind} />
-        </div>
-        <div className="Text">
-          <p className="PostProfilePart">@Profile 23/22/22</p>
-          <p>{text}</p>
-        </div>
+      <span className="PostCardsScoreArrows">
+        <button onClick={() => vote("up")}>
+          <FaCaretUp className={isUpvoted ? "votedBtn" : ""} />
+        </button>
+        {score}
+        <button onClick={() => vote("down")}>
+          <FaCaretDown className={isDownvoted ? "votedBtn" : ""} />
+        </button>
       </span>
-      <span className="PostCardsOptions">
-        <span>
-          <button onClick={() => setLiked(!liked)}>
-            {liked ? <BiSolidLike /> : <BiLike />}
-          </button>
-          <p>200</p>
-        </span>
-        <span>
-          <button onClick={() => SetDisliked(!disliked)}>
-            {disliked ? <BiSolidDislike /> : <BiDislike />}
-          </button>
-          <p>200</p>
-        </span>
+      <span className="PostCardsContent">
+        <div className="Text">
+          <p className="PostProfilePart">
+            {displayName} • @{Username} {CreatedAt && `• ${TimeAgo(CreatedAt)}`}{" "}
+            {spoiler && "•"} {spoiler && <code>Spoiler</code>} {edited && "•"}{" "}
+            {edited && <code>edited</code>}
+          </p>
+          <h1>{title}</h1>
+          <p>
+            {spoiler ? (
+              showBody ? (
+                body
+              ) : (
+                <button onClick={() => SetShowBody(true)}>Reveal Body</button>
+              )
+            ) : (
+              body
+            )}
+          </p>
+        </div>
       </span>
     </div>
   );

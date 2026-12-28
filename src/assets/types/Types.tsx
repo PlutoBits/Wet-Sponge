@@ -23,14 +23,20 @@ export type UserData = {
 export type CafePost = {
   id: string;
   uid: string;
-  text: string;
+  body: string;
+  title: string;
+  score: number;
+  spoiler: boolean;
   createdAt?: Timestamp;
   edited: boolean;
 };
 export type loadedCafePost = {
   id: string;
   uid: string;
-  text: string;
+  body: string;
+  title: string;
+  score: number;
+  spoiler: boolean;
   createdAt?: Timestamp;
   edited: boolean;
   user: {

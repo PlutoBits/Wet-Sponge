@@ -15,6 +15,7 @@ class ErrorBoundary extends Component<
         message="Something broke on our side. Try refreshing."
         fullType="SOMETHING BROKE"
         ErrorNum="500"
+        reload={true}
       />
     ) : (
       this.props.children

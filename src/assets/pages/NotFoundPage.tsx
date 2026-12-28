@@ -6,11 +6,13 @@ function NotFoundPage({
   type = "PAGE",
   fullType = "PAGE NOT FOUND",
   ErrorNum = "404",
+  reload = false,
 }: {
   message?: string;
   type?: string;
   fullType?: string;
   ErrorNum?: string;
+  reload?: boolean;
 }) {
   return (
     <>
@@ -34,6 +36,14 @@ function NotFoundPage({
             : "You went too deep into Wet Sponge that you came to an end."}
         </p>
         <h1 className="aboutwebsite">{ErrorNum}</h1>
+        {reload && (
+          <button
+            onClick={() => window.location.reload()}
+            className="NotFoundReloadButton"
+          >
+            Reload
+          </button>
+        )}
       </div>
     </>
   );

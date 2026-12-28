@@ -16,6 +16,8 @@
   --nav-bg: #0808087c;
   --surface: #0d0d0d;
   --surface-2: #111111;
+  --PostBorder: #333335;
+  --PostBg: #131314;
 
   --border: #242424;
   --border-hover: #303030;
@@ -1722,48 +1724,37 @@
 }
 
 /* PostCard.tsx */
-.PostUserIcon {
-  max-width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  overflow: hidden;
-  margin-right: 5px;
-}
-.PostCardsContent {
+.PostCards {
   display: flex;
-  margin-bottom: 10px;
+  background-color: var(--PostBg);
+  border: 1px solid var(--PostBorder);
+  border-radius: 10px;
+  padding: 10px;
+  gap: 10px;
+  content-visibility: auto;
+  contain-intrinsic-size: 160px;
 }
-.PostCardsOptions {
-  width: 100%;
+.PostCardsScoreArrows {
   display: flex;
-  column-gap: 5px;
-}
-.PostCardsOptions button {
-  background-color: var(--button);
-  padding: 3px;
-  border-radius: 3px;
-  border: 1px solid var(--border);
-}
-.PostCardsOptions span {
-  display: flex;
-  gap: 2px;
+  flex-direction: column;
   align-items: center;
 }
-.PostCardsOptions p {
+.votedBtn {
+  color: var(--link);
+}
+.PostCards code {
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+.Text {
   color: var(--text-muted);
   font-size: 0.8rem;
+  font-weight: 600;
 }
-.PostProfilePart {
-  font-size: 0.8rem;
-}
-.PostCards {
-  height: auto;
-  width: 100%;
-  border: 1px solid var(--border);
-  background-color: var(--surface);
-  border-radius: 6px;
-  padding: 10px;
+.Text h1 {
+  color: var(--text);
+  font-size: 1.3rem;
 }
 
 .switch {

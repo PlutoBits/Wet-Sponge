@@ -449,15 +449,38 @@ export const ChangeProfile = async (profile: string) => {
   );
 };
 
-export const Post = async (text: string) => {
+export const Post = async (body: string, title: string, spoiler: boolean) => {
   const user = auth.currentUser;
-  if (!user?.uid || !text.trim() || !user?.emailVerified) return;
+  if (!user?.uid || !body.trim() || !user?.emailVerified) return;
   await addDoc(collection(db, "CafePosts"), {
     uid: user.uid,
-    text: text.trim(),
+    title: title.trim(),
+    body: body.trim(),
+    score: 0,
+    commentCount: 0,
+    spoiler: spoiler,
     createdAt: serverTimestamp(),
     edited: false,
   });
+};
+export const Vote = async (postId: string, value: 1 | -1, delta: number) => {
+  const user = auth.currentUser;
+  if (!user) return;
+  const batch = writeBatch(db);
+  batch.set(doc(db, "CafePosts", postId, "votes", user.uid), {
+    value: value,
+  });
+  batch.update(doc(db, "CafePosts", postId), {
+    score: increment(delta),
+  });
+  await batch.commit();
+};
+export const fetchIsVoted = async (postId: string) => {
+  const user = auth.currentUser;
+  if (!user) return;
+  const snap = await getDoc(doc(db, "CafePosts", postId, "votes", user.uid));
+  if (!snap.exists()) return null;
+  return snap.data().value === 1 ? "up" : "down";
 };
 
 export const UsePosts = () => {

@@ -73,7 +73,7 @@ function ProfileCard({
           </div>
           <p className={`Following FollowingMuted`}>
             <SetSkeleton context={loading} width="10.5rem">
-              Member since{" "}
+              Spongie since{" "}
               {Data.createdAt.toDate().toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
