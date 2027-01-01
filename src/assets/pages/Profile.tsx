@@ -6,7 +6,7 @@ import {
 } from "#/Config/Functions";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { NotFoundPage } from "#/assets/pages/path";
+import NotFoundPage from "#/assets/pages/NotFoundPage";
 import SetSkeleton from "../components/SetSkeleton";
 import { AccountCardDate } from "../types/Types";
 import AccountDataCard from "../components/Cards/AccountDataCard";
