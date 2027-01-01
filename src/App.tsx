@@ -49,14 +49,6 @@ function App() {
                         />
                       ))}
                       <Route
-                        path="/auto"
-                        element={
-                          <div className="SuspenseBody">
-                            <Face text="Loading" type="happy" margin="auto" />
-                          </div>
-                        }
-                      />
-                      <Route
                         path="/"
                         element={<Navigate to="/Home" replace />}
                       />

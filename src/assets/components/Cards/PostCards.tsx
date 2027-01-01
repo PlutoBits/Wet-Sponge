@@ -7,7 +7,6 @@ import {
 } from "#/Config/Functions";
 import type { Timestamp } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { FaCaretUp, FaCaretDown } from "react-icons/fa";
 import { MdOutlineModeEditOutline } from "react-icons/md";
 import { FaRegCopy } from "react-icons/fa6";
 import { BsThreeDotsVertical } from "react-icons/bs";
@@ -15,6 +14,13 @@ import { auth } from "#/Config/FirebaseConfig";
 import { toast } from "react-toastify";
 import Loader from "../Loader";
 import { MdDeleteOutline } from "react-icons/md";
+import {
+  RiArrowDropDownLine,
+  RiArrowDropUpLine,
+  RiArrowDropDownFill,
+  RiArrowDropUpFill,
+} from "react-icons/ri";
+import { MdOutlineHowToVote } from "react-icons/md";
 
 export const TimeAgo = (createdAt?: Timestamp) => {
   if (!createdAt) return "now";
@@ -174,11 +180,19 @@ function PostCard({
       <div className="PostCards">
         <span className="PostCardsScoreArrows">
           <button onClick={() => vote("up")}>
-            <FaCaretUp className={isUpvoted ? "votedBtn" : ""} />
+            {isUpvoted ? (
+              <RiArrowDropUpFill className={isUpvoted ? "votedBtn" : ""} />
+            ) : (
+              <RiArrowDropUpLine className={isUpvoted ? "votedBtn" : ""} />
+            )}
           </button>
           {score}
           <button onClick={() => vote("down")}>
-            <FaCaretDown className={isDownvoted ? "votedBtn" : ""} />
+            {isDownvoted ? (
+              <RiArrowDropDownFill className={isDownvoted ? "votedBtn" : ""} />
+            ) : (
+              <RiArrowDropDownLine className={isDownvoted ? "votedBtn" : ""} />
+            )}
           </button>
         </span>
         <span className="PostCardsContent">
@@ -325,11 +339,12 @@ function PostCard({
           </button>
           {!isUpvoted && (
             <button
+              className={"MenuVoteBtn"}
               onClick={async () => {
                 vote("up");
               }}
             >
-              <FaRegCopy />
+              <RiArrowDropUpLine />
               Up vote
             </button>
           )}
@@ -341,17 +356,18 @@ function PostCard({
                 SetIsDownvoted(false);
               }}
             >
-              <FaRegCopy />
+              <MdOutlineHowToVote />
               Unvote
             </button>
           )}
           {!isDownvoted && (
             <button
+              className="MenuVoteBtn"
               onClick={async () => {
                 vote("down");
               }}
             >
-              <FaRegCopy />
+              <RiArrowDropDownLine />
               Down vote
             </button>
           )}

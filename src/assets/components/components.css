@@ -1565,6 +1565,14 @@
   flex-direction: column;
   align-items: center;
 }
+.PostCardsScoreArrows svg {
+  width: 15px;
+  height: 15px;
+  scale: 2;
+}
+.MenuVoteBtn svg {
+  scale: 1.8;
+}
 .votedBtn {
   color: #eaec69;
 }
@@ -1641,13 +1649,27 @@
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 6px;
+  opacity: 0;
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    overlay 0.18s allow-discrete,
+    display 0.18s allow-discrete;
+}
+.PostThreeDotsMenu:popover-open {
+  opacity: 1;
+}
+@starting-style {
+  .PostThreeDotsMenu:popover-open {
+    opacity: 0;
+  }
 }
 .PostThreeDotsMenu span {
   display: flex;
   flex-direction: column;
 }
 .PostThreeDotsMenu button {
-  padding: 8px;
+  padding: 10px;
   text-align: start;
   display: flex;
   align-items: center;
