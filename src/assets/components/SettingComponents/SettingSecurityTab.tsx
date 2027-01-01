@@ -27,6 +27,7 @@ import {
   MdOutlineMail,
   MdOutlinePassword,
 } from "react-icons/md";
+import { FaGoogle } from "react-icons/fa6";
 
 function SettingSecurityTab({
   setNavBarOpen,
@@ -412,7 +413,7 @@ function SettingSecurityTab({
                         type="button"
                         onClick={() => ReAuthWithGoogle()}
                       >
-                        <i className="fa-brands fa-google" />
+                        <FaGoogle />
                         Confirm With Google
                       </Button>
                     </>

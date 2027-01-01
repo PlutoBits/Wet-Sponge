@@ -4,7 +4,7 @@ function MusicCardSkeleton() {
   return (
     <div className={`MusicCard MusicCardSke`}>
       <div className="MusicCardTop">
-        <Skeleton height={180} width={180} />
+        <Skeleton height={180} width={180} className="MusicCardTopImgSkeke" />
       </div>
       <div className="MusicCardbottom">
         <h1>

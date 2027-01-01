@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FaX } from "react-icons/fa6";
 
 type NotFoundItemProm = {
   width?: number;
@@ -31,10 +32,10 @@ function Face({
         >
           <span className="eyeRow">
             <div className="leftEye">
-              <i className="fa-solid fa-x" />
+              <FaX />
             </div>
             <div className="rightEye">
-              <i className="fa-solid fa-x" />
+              <FaX />
             </div>
           </span>
           <span className="Mouth">{"("}</span>

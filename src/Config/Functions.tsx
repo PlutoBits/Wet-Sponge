@@ -17,6 +17,7 @@ import {
   deleteDoc,
   addDoc,
   onSnapshot,
+  updateDoc,
 } from "firebase/firestore";
 import { auth, db } from "./FirebaseConfig";
 import { useInfiniteQuery } from "@tanstack/react-query";
@@ -30,14 +31,13 @@ import {
   signOut,
 } from "firebase/auth";
 
-export type MangaItems = {
+export type MagazineItems = {
   id: string;
   chapter?: number;
-  comments?: number;
   image?: string;
   releasedate?: Timestamp;
   title?: string;
-  likes?: number;
+  artistId: string;
 };
 export type MusicItems = {
   id: string;
@@ -45,28 +45,32 @@ export type MusicItems = {
   image?: string;
 };
 
-async function fetchManga(lastDoc?: QueryDocumentSnapshot) {
+async function fetchMagazineCard(lastDoc?: QueryDocumentSnapshot) {
   const q = lastDoc
     ? query(
-        collection(db, "Manga"),
+        collection(db, "Magazines"),
         orderBy("releasedate", "desc"),
         startAfter(lastDoc),
         limit(10),
       )
-    : query(collection(db, "Manga"), orderBy("releasedate", "desc"), limit(10));
+    : query(
+        collection(db, "Magazines"),
+        orderBy("releasedate", "desc"),
+        limit(10),
+      );
   const snap = await getDocs(q);
   return {
     items: snap.docs.map(
-      (doc) => ({ id: doc.id, ...doc.data() }) as MangaItems,
+      (doc) => ({ id: doc.id, ...doc.data() }) as MagazineItems,
     ),
     lastDoc: snap.docs[snap.docs.length - 1] ?? null,
   };
 }
 
-export function useManga() {
+export function useMagazines() {
   return useInfiniteQuery({
-    queryKey: ["manga"],
-    queryFn: ({ pageParam }) => fetchManga(pageParam),
+    queryKey: ["Magazines"],
+    queryFn: ({ pageParam }) => fetchMagazineCard(pageParam),
     initialPageParam: undefined as QueryDocumentSnapshot | undefined,
     getNextPageParam: (lastPage) => lastPage.lastDoc ?? undefined,
   });
@@ -180,8 +184,8 @@ export async function SetUpUser({
   username: string;
   email: string;
 }) {
-  const userDoc = await getDoc(doc(db, "User", uid));
-  if (userDoc.exists()) return;
+  const pub = await getDoc(doc(db, "publicUserInfo", uid));
+  if (pub.data()?.username) return;
 
   const batch = writeBatch(db);
   batch.set(
@@ -482,6 +486,41 @@ export const fetchUsersVoteValue = async (postId: string) => {
   if (!snap.exists()) return;
   return snap.data().value;
 };
+export const unVote = async (postId: string) => {
+  const user = auth.currentUser;
+  if (!user) return;
+  const snap = await getDoc(doc(db, "CafePosts", postId, "votes", user.uid));
+  if (!snap.exists()) return;
+  const batch = writeBatch(db);
+  if (snap.data().value === -1) {
+    batch.delete(doc(db, "CafePosts", postId, "votes", user.uid));
+    batch.update(doc(db, "CafePosts", postId), { score: increment(1) });
+  } else if (snap.data().value === 1) {
+    batch.delete(doc(db, "CafePosts", postId, "votes", user.uid));
+    batch.update(doc(db, "CafePosts", postId), { score: increment(-1) });
+  }
+  batch.commit();
+};
+export const DeletePost = async (PostId: string) => {
+  const user = auth.currentUser;
+  if (!user) return;
+  await deleteDoc(doc(db, "CafePosts", PostId));
+};
+export const EditPost = async (
+  PostId: string,
+  body: string,
+  title: string,
+  spoiler: boolean,
+) => {
+  const user = auth.currentUser;
+  if (!user) return;
+  await updateDoc(doc(db, "CafePosts", PostId), {
+    title: title.trim(),
+    body: body.trim(),
+    spoiler: spoiler,
+    edited: true,
+  });
+};
 
 export const UsePosts = () => {
   const [posts, setPosts] = useState<loadedCafePost[]>([]);
@@ -491,7 +530,7 @@ export const UsePosts = () => {
     const q = query(
       collection(db, "CafePosts"),
       orderBy("createdAt", "desc"),
-      limit(10),
+      limit(20),
     );
 
     const unSub = onSnapshot(q, async (snap) => {
@@ -501,7 +540,13 @@ export const UsePosts = () => {
           return { ...data, id: d.id, user: await fetchUserData(data.uid) };
         }),
       );
+      const hots = (p: CafePost) => {
+        const created = p.createdAt?.toMillis() ?? Date.now();
+        const hoursOld = (Date.now() - created) / 3600000;
+        return p.score / Math.pow(hoursOld + 2, 1.5);
+      };
       setPosts(loaded as loadedCafePost[]);
+      posts.sort((a, b) => hots(b) - hots(a));
       setLoading(false);
     });
 

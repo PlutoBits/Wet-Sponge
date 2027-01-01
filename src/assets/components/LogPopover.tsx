@@ -39,6 +39,7 @@ import {
 import { auth } from "#/Config/FirebaseConfig";
 import { sendPasswordResetEmail } from "firebase/auth";
 import Loader from "./Loader";
+import { FaGoogle } from "react-icons/fa6";
 
 //* Props *//
 type PopoverProps = {
@@ -414,7 +415,7 @@ function Popover({ open, onClose }: PopoverProps) {
                         type="button"
                         onClick={() => SignInWithGoogle()}
                       >
-                        <i className="fa-brands fa-google" />
+                        <FaGoogle />
                         Sign In With Google
                       </Button>
                       <span className="LoginPopOverfooter">

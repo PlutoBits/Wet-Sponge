@@ -1,26 +1,26 @@
 import { Link } from "react-router-dom";
 import { options } from "../types/Types";
-import { useManga, useMusic } from "../../Config/Functions";
+import { useMagazines, useMusic } from "../../Config/Functions";
 import { useRef, useEffect, useState } from "react";
 import Face from "../components/Face";
-import MangaCard from "../components/Cards/MangaCard";
+import MagazineCard from "../components/Cards/MagazineCard";
 import MusicCard from "../components/Cards/MusicCard";
 import "react-loading-skeleton/dist/skeleton.css";
 import { IoIosArrowBack } from "react-icons/io";
 import { IoIosArrowForward } from "react-icons/io";
 import MusicCardSkeleton from "../components/Cards/Skeleton/MusicCardSeleton";
-import MangaCardSkeleton from "../components/Cards/Skeleton/MangaCardSkeleton";
+import MagazinesCardSkeleton from "../components/Cards/Skeleton/MagazineCardSkeleton";
 
 function Home() {
   const {
-    data: mangaData,
-    fetchNextPage: fetchNextManga,
-    hasNextPage: hasNextManga,
-    isFetchingNextPage: isFetchingNextManga,
-    isLoading: isMangaLoading,
-    isError: isMangaError,
-  } = useManga();
-  const manga = mangaData?.pages?.flatMap((page) => page.items) ?? [];
+    data: MagazineData,
+    fetchNextPage: fetchNextMagazine,
+    hasNextPage: hasNextMagazine,
+    isFetchingNextPage: isFetchingNextMagazine,
+    isLoading: isMagazineLoading,
+    isError: isMagazineError,
+  } = useMagazines();
+  const Magazines = MagazineData?.pages?.flatMap((page) => page.items) ?? [];
 
   const {
     data: musicData,
@@ -32,26 +32,28 @@ function Home() {
   } = useMusic();
   const music = musicData?.pages?.flatMap((page) => page.items) ?? [];
 
-  const loadMangaMoreRef = useRef<HTMLDivElement>(null);
+  const loadMagazinesMoreRef = useRef<HTMLDivElement>(null);
   const loadMusicMoreRef = useRef<HTMLDivElement>(null);
-  const MangaRowRef = useRef<HTMLDivElement>(null);
+  const MagazinesRowRef = useRef<HTMLDivElement>(null);
   const MusicRowRef = useRef<HTMLDivElement>(null);
-  const [MangaLeftArrow, SetMangaLeftArrow] = useState(false);
-  const [MangaRightArrow, SetMangaRightArrow] = useState(false);
+  const [MagazineLeftArrow, SetMagazineLeftArrow] = useState(false);
+  const [MagazineRightArrow, SetMagazineRightArrow] = useState(false);
   const [MusicLeftArrow, SetMusicLeftArrow] = useState(false);
   const [MusicRightArrow, SetMusicRightArrow] = useState(false);
 
   useEffect(() => {
-    const EL = MangaRowRef.current;
+    const EL = MagazinesRowRef.current;
     if (!EL) return;
     const update = () => {
-      SetMangaLeftArrow(EL.scrollLeft > 0);
-      SetMangaRightArrow(EL.scrollLeft + EL.clientWidth < EL.scrollWidth - 1);
+      SetMagazineLeftArrow(EL.scrollLeft > 0);
+      SetMagazineRightArrow(
+        EL.scrollLeft + EL.clientWidth < EL.scrollWidth - 1,
+      );
     };
     update();
     EL.addEventListener("scroll", update);
     return () => EL.removeEventListener("scroll", update);
-  }, [manga.length]);
+  }, [Magazines.length]);
 
   useEffect(() => {
     const EL = MusicRowRef.current;
@@ -66,22 +68,26 @@ function Home() {
   }, [music.length]);
 
   useEffect(() => {
-    const el = loadMangaMoreRef.current;
+    const el = loadMagazinesMoreRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && hasNextManga && !isFetchingNextManga) {
-          fetchNextManga();
+        if (
+          entries[0].isIntersecting &&
+          hasNextMagazine &&
+          !isFetchingNextMagazine
+        ) {
+          fetchNextMagazine();
         }
       },
       { rootMargin: "200px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isFetchingNextManga, fetchNextManga, hasNextManga]);
+  }, [isFetchingNextMagazine, fetchNextMagazine, hasNextMagazine]);
 
   const scrollMangaRow = (dir: number) => {
-    const el = MangaRowRef.current;
+    const el = MagazinesRowRef.current;
     if (!el) return;
     el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
   };
@@ -126,35 +132,37 @@ function Home() {
       <div className="Shows">
         <div className="ShowRow">
           <div className="ShowTitleRow">
-            <div className="ShowTitle">Manga</div>
+            <div className="ShowTitle">Magazine</div>
           </div>
-          {MangaLeftArrow && (
+          {MagazineLeftArrow && (
             <div className={"RowArrow RowArrowLeft"}>
               <button onClick={() => scrollMangaRow(-1)}>
                 <IoIosArrowBack />
               </button>
             </div>
           )}
-          <div className="ShowColumn" ref={MangaRowRef}>
-            {isMangaError ? (
+          <div className="ShowColumn" ref={MagazinesRowRef}>
+            {isMagazineError ? (
               <Face text="unable to load content." type="sad" />
-            ) : isMangaLoading ? (
-              Array.from({ length: 10 }).map(() => <MangaCardSkeleton />)
+            ) : isMagazineLoading ? (
+              Array.from({ length: 10 }).map((_, i) => (
+                <MagazinesCardSkeleton key={i} />
+              ))
             ) : (
               <>
-                {manga.map((item) => (
-                  <MangaCard key={item.id} {...item} Motion={false} />
+                {Magazines.map((item) => (
+                  <MagazineCard key={item.id} {...item} Motion={false} />
                 ))}
-                <div ref={loadMangaMoreRef} />
+                <div ref={loadMagazinesMoreRef} />
               </>
             )}
-            {isFetchingNextManga && (
+            {isFetchingNextMagazine && (
               <div className="SideLoadingFooter">
                 <Face type="happy" text="Loading" />
               </div>
             )}
           </div>
-          {MangaRightArrow && (
+          {MagazineRightArrow && (
             <div className={`RowArrow RowArrowRight`}>
               <button onClick={() => scrollMangaRow(1)}>
                 <IoIosArrowForward />
@@ -177,7 +185,9 @@ function Home() {
             {isMusicError ? (
               <Face text="unable to load content." type="sad" />
             ) : isMusicLoading ? (
-              Array.from({ length: 10 }).map(() => <MusicCardSkeleton />)
+              Array.from({ length: 10 }).map((_, i) => (
+                <MusicCardSkeleton key={i} />
+              ))
             ) : (
               <>
                 {music.map((item) => (

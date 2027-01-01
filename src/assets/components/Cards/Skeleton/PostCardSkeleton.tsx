@@ -26,6 +26,30 @@ function PostCardSkeleton() {
             <Skeleton width={"19rem"} />
           </p>
         </div>
+        <div className="bottomOptions">
+          <span>
+            <button
+              style={{
+                border: "1px solid var(--border)",
+                borderRadius: "15px",
+                maxWidth: "3rem",
+                overflow: "hidden",
+              }}
+            >
+              <Skeleton style={{ minWidth: "5rem" }} />
+            </button>
+            <button
+              style={{
+                border: "1px solid var(--border)",
+                borderRadius: "15px",
+                maxWidth: "3rem",
+                overflow: "hidden",
+              }}
+            >
+              <Skeleton style={{ minWidth: "5rem" }} />
+            </button>
+          </span>
+        </div>
       </span>
     </div>
   );

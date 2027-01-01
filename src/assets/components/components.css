@@ -1,13 +1,3 @@
-/* animations */
-@keyframes silder {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
 /* theme */
 :root {
   --icon: #ffffff;
@@ -18,21 +8,19 @@
   --surface-2: #111111;
   --PostBorder: #333335;
   --PostBg: #131314;
-
+  --LoginPopOver: #040405;
+  --LoginPopOverBorder: #ffffff24;
+  --LoginPopOverLine: #2f2f2f;
   --border: #242424;
   --border-hover: #303030;
   --active-border: #191819;
-  --showdow: #ffffff4d;
-  --card-border: #393939;
-  --button: #6b6b6b;
-  --active-button: #7b7b7b;
   --link: #4890d8;
   --Dark-Link: #5e5e5e;
   --Menu-bg: #080808d3;
-
-  --text: #ffffff;
-  --text-secondary: #a5a5a5;
-  --text-muted: #969696;
+  --text: #f5f5f5;
+  --text-secondary: #686868;
+  --text-secondary-light: #afafaf;
+  --text-muted: #b9b8b8;
   --white: #ffffff;
   --smooth-white: #e8f0fe;
   --black: #000000;
@@ -73,7 +61,6 @@
 .LogoIcon {
   width: 44px;
   height: 44px;
-  filter: grayscale(100%);
 }
 .tabs {
   display: flex;
@@ -115,56 +102,6 @@
   align-items: center;
   gap: 10px;
 }
-
-.searchPill {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  height: 42px;
-  padding: 0 12px;
-  overflow: hidden;
-  gap: 5px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background-color: var(--surface);
-  cursor: text;
-}
-.searchPill:hover {
-  border: 1px solid var(--border-hover);
-}
-.searchPill:active {
-  border: 1px solid var(--border);
-}
-.SearchInput-min {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 12px;
-  border: 1px solid #333333;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: transparent;
-  background-color: var(--surface);
-  color: var(--text);
-  font-size: 1rem;
-  cursor: pointer;
-}
-.searchInput {
-  width: 200px;
-  height: 23px;
-  padding: 0 2px;
-  border: none;
-  background-color: transparent;
-  color: var(--text);
-  font-size: 16px;
-  font-family: inherit;
-  cursor: inherit;
-}
-.searchModeSearchBar {
-  flex-shrink: 1;
-}
 .NavButton {
   display: flex;
   align-items: center;
@@ -181,35 +118,17 @@
   cursor: pointer;
   transition: all 120ms;
 }
+.NavButton svg {
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.4));
+  width: 20px;
+  height: 20px;
+}
 .NavButton:hover {
   border: 1px solid var(--border-hover);
 }
 .NavButton:active {
   border: 1px solid var(--active-border);
   transform: translateY(1px);
-}
-.popelement {
-  display: none;
-  justify-content: center;
-  width: 100%;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 1rem;
-  font-family: inherit;
-  text-align: center;
-}
-.hambar {
-  display: none;
-  font-size: 1rem;
-}
-.fa-bell {
-  color: var(--icon);
-  font-size: 18px;
-}
-.fa-solid,
-.fa-regular,
-.fa-brands {
-  color: var(--icon);
 }
 .ProfileChip {
   display: flex;
@@ -240,61 +159,6 @@
   border: 1px solid var(--active-border);
   transform: translateY(1px);
 }
-.popFirst-Child,
-.popSecond-Child {
-  display: flex;
-  flex-direction: column;
-  padding: 12px 20px 20px 20px;
-  gap: 10px;
-}
-.IconNav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  object-fit: cover;
-  border-radius: 50%;
-}
-.popTabs {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin: 0 0 5px;
-  font-family: inherit;
-}
-#SideBar {
-  width: 230px;
-  height: 100%;
-  border: 1px solid var(--border);
-  background-color: var(--nav-bg);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-#SideBar:popover-open {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.sideBarTop {
-  display: flex;
-  align-items: center;
-  margin-bottom: 20px;
-  gap: 10px;
-}
-#SideBar {
-  transform: translateX(-100%);
-  opacity: 0;
-  scrollbar-color: #888888 #00000000;
-  scrollbar-width: thin;
-  transition:
-    opacity 0.2s ease-in-out,
-    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
-    display 0.2s allow-discrete,
-    overlay 0.2s allow-discrete,
-    scrollbar-color 0.2s allow-discrete;
-}
 #LoginPopOver {
   opacity: 0;
   scrollbar-color: #888888 #00000000;
@@ -306,13 +170,11 @@
     overlay 0.2s allow-discrete,
     scrollbar-color 0.2s allow-discrete;
 }
-#SideBar:popover-open,
 #LoginPopOver:popover-open,
 .AccountSettings:popover-open {
   transform: translateX(0);
   opacity: 1;
 }
-#SideBar::backdrop,
 #LoginPopOver::backdrop,
 .AccountSettings::backdrop {
   backdrop-filter: blur(0px);
@@ -323,7 +185,6 @@
     display 0.3s allow-discrete,
     overlay 0.3s allow-discrete;
 }
-#SideBar:popover-open::backdrop,
 #LoginPopOver:popover-open::backdrop,
 .AccountSettings:popover-open::backdrop {
   backdrop-filter: blur(12px);
@@ -338,50 +199,31 @@
   background-color: transparent;
 }
 @starting-style {
-  #SideBar:popover-open {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-  #SideBar:popover-open::backdrop,
   #LoginPopOver:popover-open::backdrop,
   .AccountSettings:popover-open::backdrop {
     backdrop-filter: blur(0);
     background-color: rgba(0, 0, 0, 0);
   }
 }
-@media screen and (max-width: 1125px) {
+@media screen and (max-width: 880px) {
   .tabs {
     display: none;
   }
-  .hambar {
-    display: flex;
-  }
   .SearchInput-min {
-    display: flex;
-  }
-  .searchPill {
-    display: none;
-  }
-  .notification {
-    display: none;
-  }
-  .popelement {
-    display: flex;
-  }
-  .searchModeSearchBar {
-    display: flex;
-  }
-  .LogoIcon {
     display: none;
   }
 }
 
-/* MangaCard.tsx */
-.MangaCard {
-  width: 260px;
+/* MagazineCard.tsx */
+.MagazineCard {
+  width: clamp(155px, calc(50vw - 24px), 200px);
   height: auto;
   overflow: hidden;
   transform: translateY(0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   border: 1px solid #393939;
   border-radius: 6px;
@@ -391,87 +233,69 @@
     box-shadow 300ms ease,
     transform 300ms ease;
 }
-.MangaCard:hover {
-  border: 1px solid var(--icon);
-  box-shadow: 0 0 25px #ffffff4d;
-}
-.MangaCardSkele {
+.MagazineCardSkele {
   transform: inherit !important;
   border: inherit !important;
   box-shadow: inherit !important;
 }
-
-.NoAble {
-  width: 32px;
-  height: 27px;
-  border: none;
-  border-radius: 3px;
-  background-color: var(--button);
-  cursor: auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.MagazineCard:hover {
+  border: 1px solid var(--icon);
+  box-shadow: 0 0 25px #ffffff4d;
 }
-.NoAble:hover {
-  background-color: var(--button);
+.MagazineCoverImg {
+  position: relative;
+  display: block;
 }
-
-.buttonOption {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 27px;
-  border: none;
-  border-radius: 5px;
-  background-color: var(--button);
-  cursor: pointer;
+.MagazineChapter,
+.MagazineType {
+  position: absolute;
+  padding: 1px 5px;
+  font-size: 0.8rem;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 6px;
 }
-.buttonOption:hover {
-  background-color: var(--active-button);
+.MagazineChapter {
+  left: 10px;
+  bottom: 10px;
 }
-
+.MagazineType {
+  right: 10px;
+  bottom: 10px;
+}
 .cover {
-  width: 100%;
-  height: 380px;
+  width: calc(100% - 10px);
+  height: auto;
   object-fit: cover;
   display: block;
   user-select: none;
-  border-bottom: 1px solid #393939;
+  border: 1px solid var(--border);
   border-radius: 5px;
+  aspect-ratio: 2/3;
+  margin: 5px;
 }
-.imageError {
-  border-radius: 6px;
-  background-color: var(--surface);
-}
-.MangaTitle {
+.MagazineTitle {
   font-weight: 600;
   font-size: 1.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.releasedate {
+.MagazineCreator {
   color: var(--text-muted);
+  font-size: 0.9rem;
   font-weight: 500;
-  font-size: 0.8rem;
-  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .bottom {
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 100px;
   padding: 3px 10px 10px;
-}
-.option {
-  display: flex;
-  justify-content: space-between;
-}
-.firstOptions {
-  display: flex;
-  gap: 10px;
-}
-.firstOptions span {
-  display: flex;
-  gap: 5px;
 }
 
 /* ForFoundItem */
@@ -614,8 +438,8 @@
   align-items: center;
   flex-direction: column;
   justify-content: center;
-  height: 230px;
-  width: 200px;
+  height: auto;
+  width: clamp(140px, calc(50vw - 24px), 200px);
   overflow: hidden;
   transform: translateY(0);
   border: 1px solid #393939;
@@ -628,9 +452,10 @@
     transform 300ms ease;
 }
 .MusicCardTop img {
-  width: 180px;
+  width: clamp(140px, calc(50vw - 24px), 189px);
   height: 180;
   border-radius: 5px;
+  margin: 5px;
 }
 .MusicCard:hover {
   border: 1px solid var(--icon);
@@ -642,8 +467,8 @@
   box-shadow: inherit !important;
 }
 .MusicCardbottom {
-  padding: 2px 0 0;
-  width: 180px;
+  padding: 5px;
+  width: clamp(140px, calc(50vw - 24px), 200px);
   display: flex;
   flex-direction: column;
 }
@@ -736,6 +561,7 @@
 .TextDive {
   font-size: 2rem;
   line-height: 2.2rem;
+  color: var(--text);
 }
 .showcaseImageLine {
   width: 60px;
@@ -1761,11 +1587,13 @@
   overflow-wrap: break-word;
 }
 .RevealBtnActive {
-  filter: blur(6px);
+  filter: blur(14px);
   cursor: pointer !important;
   overflow: auto !important;
 }
 .Text {
+  display: flex;
+  flex-direction: column;
   color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 600;
@@ -1799,6 +1627,43 @@
   border-radius: 15px;
   border: 1px solid var(--border);
   padding: 5px;
+  transition: all 120ms ease;
+}
+.ThreeDotOption:active {
+  transform: translateY(1px);
+}
+.PostThreeDotsMenu {
+  position: fixed;
+  position-area: top left;
+  position-try-fallbacks: flip-block;
+  margin: 0;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.PostThreeDotsMenu span {
+  display: flex;
+  flex-direction: column;
+}
+.PostThreeDotsMenu button {
+  padding: 8px;
+  text-align: start;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 35px;
+}
+.PostThreeDotsMenu button > .dots {
+  display: flex;
+  flex-direction: row;
+  transform: translateY(3px);
+}
+.PostThreeDotsMenu button > .dots span {
+  width: min-content;
+}
+.PostThreeDotsMenu button:hover {
+  background-color: var(--surface-2);
 }
 
 /* Switch.tsx */

@@ -1,10 +1,10 @@
-import MangaCard from "../components/Cards/MangaCard";
-import { useManga } from "../../Config/Functions";
+import MagazineCard from "../components/Cards/MagazineCard";
+import { useMagazines } from "../../Config/Functions";
 import { useEffect, useRef } from "react";
 import Face from "../components/Face";
-import MangaCardSkeleton from "../components/Cards/Skeleton/MangaCardSkeleton";
+import MagazinesCardSkeleton from "../components/Cards/Skeleton/MagazineCardSkeleton";
 
-function Manga() {
+function Magazine() {
   const {
     data,
     fetchNextPage,
@@ -12,8 +12,8 @@ function Manga() {
     isFetchingNextPage,
     isLoading,
     isError,
-  } = useManga();
-  const manga = data?.pages.flatMap((page) => page.items) ?? [];
+  } = useMagazines();
+  const magazines = data?.pages.flatMap((page) => page.items) ?? [];
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,9 +34,9 @@ function Manga() {
   return (
     <>
       <div className="intro">
-        <div className="handing">MANGA</div>
+        <div className="handing">MAGAZINES</div>
         <div className="title">
-          Original chapters from the Wet Sponge shelf.
+          Original Magazine from the Wet Sponge shelf.
         </div>
         <div className="aboutwebsite">
           Read vertically, save progress, and keep the studio library close.
@@ -55,12 +55,12 @@ function Manga() {
           <Face text="unable to load content." type="sad" />
         ) : isLoading ? (
           Array.from({ length: 10 }).map((_, i) => (
-            <MangaCardSkeleton key={i} />
+            <MagazinesCardSkeleton key={i} />
           ))
         ) : (
           <>
-            {manga.map((item) => (
-              <MangaCard key={item.id} {...item} />
+            {magazines.map((item) => (
+              <MagazineCard key={item.id} {...item} />
             ))}
             <div ref={loadMoreRef} />
           </>
@@ -74,4 +74,4 @@ function Manga() {
     </>
   );
 }
-export default Manga;
+export default Magazine;

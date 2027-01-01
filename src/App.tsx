@@ -13,6 +13,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { UserProvider } from "#/assets/components/AccountContext.tsx";
 import { SkeletonTheme } from "react-loading-skeleton";
 import ErrorBoundary from "./ErrorBoundary";
+import { Suspense } from "react";
+import Face from "./assets/components/Face";
 
 const queryClient = new QueryClient();
 
@@ -31,18 +33,23 @@ function App() {
               <BrowserRouter>
                 <NavBar />
                 <main>
-                  <Routes>
-                    {PagesContent.map((Content, i) => (
+                  <Suspense fallback={<Face text="Loading" type="happy" />}>
+                    <Routes>
+                      {PagesContent.map((Content, i) => (
+                        <Route
+                          path={Content.name}
+                          element={Content.element}
+                          key={i}
+                        />
+                      ))}
                       <Route
-                        path={Content.name}
-                        element={Content.element}
-                        key={i}
+                        path="/"
+                        element={<Navigate to="/Home" replace />}
                       />
-                    ))}
-                    <Route path="/" element={<Navigate to="/Home" replace />} />
-                    <Route path="/404" element={<NotFoundPage />} />
-                    <Route path="*" element={<NotFoundPage />} />
-                  </Routes>
+                      <Route path="/404" element={<NotFoundPage />} />
+                      <Route path="*" element={<NotFoundPage />} />
+                    </Routes>
+                  </Suspense>
                 </main>
               </BrowserRouter>
             </QueryClientProvider>

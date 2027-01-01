@@ -1,13 +1,3 @@
-import {
-  Home,
-  Manga,
-  Music,
-  Cafe,
-  About,
-  Account,
-  Terms,
-  Profile,
-} from "../pages/path";
 import { Timestamp } from "firebase/firestore/lite";
 
 export type UserData = {
@@ -64,14 +54,23 @@ export const DefaultUserRef: UserData = {
   followers: 0,
   following: 0,
 };
+
+const Home = lazy(() => import("#/assets/pages/Home"));
+const Cafe = lazy(() => import("#/assets/pages/Cafe"));
+const Magazines = lazy(() => import("#/assets/pages/Magazines"));
+const Music = lazy(() => import("#/assets/pages/Music"));
+const About = lazy(() => import("#/assets/pages/About"));
+const Account = lazy(() => import("#/assets/pages/Account"));
+const Terms = lazy(() => import("#/assets/pages/Terms"));
+const Profile = lazy(() => import("#/assets/pages/Profile"));
 export const PagesContent = [
   {
     name: "/Home",
     element: <Home />,
   },
   {
-    name: "/Manga",
-    element: <Manga />,
+    name: "/Magazine",
+    element: <Magazines />,
   },
   {
     name: "/Music",
@@ -179,8 +178,8 @@ import { TbListDetails } from "react-icons/tb";
 import { IoCafeOutline } from "react-icons/io5";
 export const options = [
   {
-    name: "Read Manga",
-    path: "/Manga",
+    name: "Read Magazines",
+    path: "/Magazine",
     icon: <MdBookmarkBorder />,
   },
   {
@@ -195,6 +194,7 @@ export const options = [
   },
 ];
 import { MdOutlinePrivacyTip } from "react-icons/md";
+import { lazy } from "react";
 export const tabs = [
   { name: "Profile", icon: <FaRegUser /> },
   { name: "Detail", icon: <TbListDetails /> },
