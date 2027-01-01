@@ -6,7 +6,7 @@ import {
   EditPost,
 } from "#/Config/Functions";
 import type { Timestamp } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MdOutlineModeEditOutline } from "react-icons/md";
 import { FaRegCopy } from "react-icons/fa6";
 import { BsThreeDotsVertical } from "react-icons/bs";
@@ -68,6 +68,7 @@ function PostCard({
   const [titleValue, setTitleValue] = useState("");
   const [BodyValue, setBodyValue] = useState("");
   const [CapsLock, SetCapsLock] = useState(false);
+  const PostThreeDotMenu = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     (async () => {
@@ -174,6 +175,9 @@ function PostCard({
   const SavePost = async () => {
     await EditPost(DocId, BodyValue, titleValue, IsNowSpoiler);
     turnEditMode(false);
+  };
+  const CloseMenu = () => {
+    PostThreeDotMenu.current?.hidePopover();
   };
   return (
     <>
@@ -308,10 +312,11 @@ function PostCard({
         popover="auto"
         id={`PostThreeDotsMenu_${i}`}
         style={{ positionAnchor: `--Menu_${i}` }}
+        ref={PostThreeDotMenu}
       >
         <span>
           {CreatorsId === auth.currentUser?.uid && (
-            <button onClick={() => deletePost()}>
+            <button onClick={() => (deletePost(), CloseMenu())}>
               {isDeleting ? (
                 <Loader />
               ) : (
@@ -323,7 +328,7 @@ function PostCard({
             </button>
           )}
           {CreatorsId === auth.currentUser?.uid && (
-            <button onClick={() => turnEditMode(true)}>
+            <button onClick={() => (turnEditMode(true), CloseMenu())}>
               <MdOutlineModeEditOutline />
               Edit
             </button>
@@ -332,6 +337,7 @@ function PostCard({
             onClick={async () => {
               await navigator.clipboard.writeText(body);
               toast.info("Message copied.");
+              CloseMenu();
             }}
           >
             <FaRegCopy />
@@ -342,6 +348,7 @@ function PostCard({
               className={"MenuVoteBtn"}
               onClick={async () => {
                 vote("up");
+                CloseMenu();
               }}
             >
               <RiArrowDropUpLine />
@@ -354,6 +361,7 @@ function PostCard({
                 await unVote(DocId);
                 SetIsUpvoted(false);
                 SetIsDownvoted(false);
+                CloseMenu();
               }}
             >
               <MdOutlineHowToVote />
@@ -365,6 +373,7 @@ function PostCard({
               className="MenuVoteBtn"
               onClick={async () => {
                 vote("down");
+                CloseMenu();
               }}
             >
               <RiArrowDropDownLine />
