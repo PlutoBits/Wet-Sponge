@@ -12,7 +12,8 @@
   transition: scrollbar-color 200ms ease-in-out;
 }
 
-body {
+body,
+.SuspenseBody {
   width: 100%;
   height: 100vh;
   font-family:
@@ -23,6 +24,12 @@ body {
     "Segoe UI",
     sans-serif;
   overflow-x: hidden;
+}
+.SuspenseBody {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
 body {

@@ -33,7 +33,13 @@ function App() {
               <BrowserRouter>
                 <NavBar />
                 <main>
-                  <Suspense fallback={<Face text="Loading" type="happy" />}>
+                  <Suspense
+                    fallback={
+                      <div className="SuspenseBody">
+                        <Face text="Loading" type="happy" margin="auto" />
+                      </div>
+                    }
+                  >
                     <Routes>
                       {PagesContent.map((Content, i) => (
                         <Route
@@ -42,6 +48,14 @@ function App() {
                           key={i}
                         />
                       ))}
+                      <Route
+                        path="/auto"
+                        element={
+                          <div className="SuspenseBody">
+                            <Face text="Loading" type="happy" margin="auto" />
+                          </div>
+                        }
+                      />
                       <Route
                         path="/"
                         element={<Navigate to="/Home" replace />}

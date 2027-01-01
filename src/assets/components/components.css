@@ -1626,8 +1626,8 @@
 .ThreeDotOption {
   border-radius: 15px;
   border: 1px solid var(--border);
-  padding: 5px;
   transition: all 120ms ease;
+  padding: 7px;
 }
 .ThreeDotOption:active {
   transform: translateY(1px);
@@ -1654,6 +1654,10 @@
   gap: 5px;
   height: 35px;
 }
+.PostThreeDotsMenu button svg {
+  width: 18px;
+  height: 18px;
+}
 .PostThreeDotsMenu button > .dots {
   display: flex;
   flex-direction: row;
@@ -1664,6 +1668,50 @@
 }
 .PostThreeDotsMenu button:hover {
   background-color: var(--surface-2);
+}
+.EditTitleInput {
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 5px;
+  border-radius: 6px;
+  outline: none;
+  margin: 4px;
+  transition: outline 200ms ease;
+  outline: 3px solid transparent;
+  height: 1.6rem;
+}
+.EditTitleInput:focus {
+  outline: 3px solid var(--border);
+}
+.EditBodyInput {
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 5px;
+  border-radius: 6px;
+  outline: none;
+  margin: 4px;
+  transition: outline 200ms ease;
+  outline: 3px solid transparent;
+  min-height: 1rem;
+  max-height: 8rem;
+}
+.EditBodyInput:focus {
+  outline: 3px solid var(--border);
+}
+.postButton {
+  padding: 5px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+.postButtonActive {
+  background-color: var(--surface-Dark);
+}
+.bottomOptionsRight button {
+  font-weight: 500;
 }
 
 /* Switch.tsx */

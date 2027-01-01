@@ -74,7 +74,6 @@ function Cafe() {
   const form = useRef<HTMLFormElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const GifButtonRef = useRef<HTMLButtonElement>(null);
-  const EmoButtonRef = useRef<HTMLButtonElement>(null);
   const StickersButtonRef = useRef<HTMLButtonElement>(null);
   const GIFsSearchRef = useRef<HTMLInputElement>(null);
 
@@ -83,10 +82,6 @@ function Cafe() {
       SetOffsetTop(GifButtonRef.current?.offsetTop ?? 0);
       setOffsetLeft(GifButtonRef.current?.offsetLeft ?? 0);
       SetMainSearchValue("gifs");
-    } else if (CurrentOption === "emoji") {
-      SetOffsetTop(EmoButtonRef.current?.offsetTop ?? 0);
-      setOffsetLeft(EmoButtonRef.current?.offsetLeft ?? 0);
-      SetMainSearchValue("emoji");
     } else if (CurrentOption === "stickers") {
       SetOffsetTop(StickersButtonRef.current?.offsetTop ?? 0);
       setOffsetLeft(StickersButtonRef.current?.offsetLeft ?? 0);
@@ -456,12 +451,6 @@ function Cafe() {
                 ref={GifButtonRef}
               >
                 GIFs
-              </button>
-              <button
-                onClick={() => SetCurrentOption("emoji")}
-                ref={EmoButtonRef}
-              >
-                Emoji
               </button>
               <button
                 onClick={() => SetCurrentOption("stickers")}

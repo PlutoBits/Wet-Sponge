@@ -64,7 +64,9 @@ function MagazineCard({
               onLoad={() => SetLoaded(true)}
               style={{ display: loaded ? "block" : "none" }}
               onError={(e) =>
-                console.error(`image ${title} failed to laod: ${e}`)
+                console.error(
+                  `image ${title} failed to laod: ${e.currentTarget.src}`,
+                )
               }
             />
             <code className="MagazineChapter">{`ch.${chapter ?? 0}`}</code>

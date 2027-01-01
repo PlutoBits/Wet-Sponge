@@ -745,17 +745,13 @@ body {
   align-items: center;
   justify-self: center;
 }
-.SearchSpan button {
-  width: 5px;
-  height: 5px;
-}
 .GifPickNavOptions button {
   height: 30px;
-  width: 80px;
+  width: 50%;
   font-weight: 400;
 }
 .GifContentSilder {
-  width: 80px;
+  width: 48%;
   height: 30px;
   position: absolute;
   background-color: var(--surface-2);

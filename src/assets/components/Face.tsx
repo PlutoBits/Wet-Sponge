@@ -2,21 +2,23 @@ import { useState } from "react";
 import { FaX } from "react-icons/fa6";
 
 type NotFoundItemProm = {
-  width?: number;
-  heigth?: number;
+  width?: number | string;
+  heigth?: number | string;
   classis?: string;
   padding?: number;
   text?: string;
   type?: string;
+  margin?: string;
 };
 
 function Face({
-  width = 100,
-  heigth = 100,
+  width,
+  heigth,
   classis,
   padding = 0,
   text,
   type,
+  margin,
 }: NotFoundItemProm) {
   const [typeState] = useState(type);
   if (typeState == "sad") {
@@ -25,9 +27,20 @@ function Face({
         <div
           className={`${classis} Face`}
           style={{
-            width: `${width}px`,
-            height: `${heigth}px`,
+            width:
+              typeof width === "number"
+                ? `${width}px`
+                : typeof width === "string"
+                  ? width
+                  : "100px",
+            height:
+              typeof heigth === "number"
+                ? `${heigth}px`
+                : typeof heigth === "string"
+                  ? heigth
+                  : "100px",
             padding: `0 ${padding}px`,
+            margin: margin,
           }}
         >
           <span className="eyeRow">

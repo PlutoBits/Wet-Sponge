@@ -3,6 +3,7 @@ import {
   Vote,
   unVote,
   DeletePost,
+  EditPost,
 } from "#/Config/Functions";
 import type { Timestamp } from "firebase/firestore";
 import { useEffect, useState } from "react";
@@ -56,9 +57,11 @@ function PostCard({
   const [isUpvoted, SetIsUpvoted] = useState(false);
   const [isDownvoted, SetIsDownvoted] = useState(false);
   const [isDeleting, SetDeleting] = useState(false);
+  const [IsNowSpoiler, SetNowSpoiler] = useState(false);
   const [isInEditMode, turnEditMode] = useState(false);
   const [titleValue, setTitleValue] = useState("");
   const [BodyValue, setBodyValue] = useState("");
+  const [CapsLock, SetCapsLock] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -73,6 +76,7 @@ function PostCard({
   useEffect(() => {
     setTitleValue(title);
     setBodyValue(body);
+    SetNowSpoiler(spoiler);
   }, []);
 
   const vote = async (type: string) => {
@@ -127,7 +131,7 @@ function PostCard({
     const newValue = e.target.value;
 
     if (newValue.length <= 1000) {
-      if (newValue.length > BodyValue.length) {
+      if (CapsLock && newValue.length > BodyValue.length) {
         const addedPart = newValue.slice(BodyValue.length).toUpperCase();
         setBodyValue(BodyValue + addedPart);
       } else {
@@ -146,7 +150,7 @@ function PostCard({
     const newValue = e.target.value;
 
     if (newValue.length <= 100) {
-      if (newValue.length > titleValue.length) {
+      if (CapsLock && newValue.length > titleValue.length) {
         const addedPart = newValue.slice(titleValue.length).toUpperCase();
         setTitleValue(titleValue + addedPart);
       } else {
@@ -160,6 +164,10 @@ function PostCard({
       await sleep(300);
       document.body.classList.remove("ScreenShake");
     }
+  };
+  const SavePost = async () => {
+    await EditPost(DocId, BodyValue, titleValue, IsNowSpoiler);
+    turnEditMode(false);
   };
   return (
     <>
@@ -177,17 +185,28 @@ function PostCard({
           <div className="Text">
             <p className="PostProfilePart">
               {displayName} • @{Username}{" "}
-              {CreatedAt && `• ${TimeAgo(CreatedAt)}`} {spoiler && "•"}{" "}
-              {spoiler && <code>Spoiler</code>} {edited && "•"}{" "}
-              {edited && <code>edited</code>}
+              {CreatedAt && `• ${TimeAgo(CreatedAt)}`}{" "}
+              {isInEditMode ? IsNowSpoiler && "•" : spoiler && "•"}{" "}
+              {isInEditMode
+                ? IsNowSpoiler && <code>Spoiler</code>
+                : spoiler && <code>Spoiler</code>}{" "}
+              {edited && "•"} {edited && <code>edited</code>}
             </p>
             {isInEditMode ? (
-              <input onChange={(e) => handleTitle(e)} />
+              <input
+                onChange={(e) => handleTitle(e)}
+                value={titleValue}
+                className="EditTitleInput"
+              />
             ) : (
               <h1>{title}</h1>
             )}
             {isInEditMode ? (
-              <textarea onChange={(e) => handleBody(e)} />
+              <textarea
+                onChange={(e) => handleBody(e)}
+                value={BodyValue}
+                className="EditBodyInput"
+              />
             ) : (
               <p>
                 {spoiler ? (
@@ -207,16 +226,65 @@ function PostCard({
           </div>
           <div className="bottomOptions">
             <span>
-              <button className="BottomOption">Share</button>
-              <button className="BottomOption">{commentCount} Comments</button>
+              {!isInEditMode && (
+                <>
+                  <button className="BottomOption">Share</button>
+                  <button className="BottomOption">
+                    {commentCount} Comments
+                  </button>
+                </>
+              )}
+              {isInEditMode && (
+                <>
+                  <button
+                    className={
+                      IsNowSpoiler
+                        ? "postButton postButtonActive"
+                        : "postButton"
+                    }
+                    onClick={(e) => {
+                      (e.preventDefault(), SetNowSpoiler(!IsNowSpoiler));
+                    }}
+                  >
+                    Spoiler
+                  </button>
+                  <button
+                    className={
+                      CapsLock ? "postButton postButtonActive" : "postButton"
+                    }
+                    onClick={(e) => {
+                      (e.preventDefault(), SetCapsLock(!CapsLock));
+                    }}
+                  >
+                    Aa
+                  </button>
+                </>
+              )}
             </span>
-            <button
-              className="ThreeDotOption"
-              popoverTarget={`PostThreeDotsMenu_${i}`}
-              style={{ anchorName: `--Menu_${i}` }}
-            >
-              <BsThreeDotsVertical />
-            </button>
+            <span className="bottomOptionsRight">
+              {isInEditMode && (
+                <>
+                  <button
+                    className="PostCancelButton"
+                    onClick={() => turnEditMode(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button className="PostPostButton" onClick={() => SavePost()}>
+                    Save
+                  </button>
+                </>
+              )}
+              {!isInEditMode && (
+                <button
+                  className={"ThreeDotOption"}
+                  popoverTarget={`PostThreeDotsMenu_${i}`}
+                  style={{ anchorName: `--Menu_${i}` }}
+                >
+                  <BsThreeDotsVertical />
+                </button>
+              )}
+            </span>
           </div>
         </span>
       </div>
@@ -255,6 +323,38 @@ function PostCard({
             <FaRegCopy />
             Copy Message
           </button>
+          {!isUpvoted && (
+            <button
+              onClick={async () => {
+                vote("up");
+              }}
+            >
+              <FaRegCopy />
+              Up vote
+            </button>
+          )}
+          {(isUpvoted || isDownvoted) && (
+            <button
+              onClick={async () => {
+                await unVote(DocId);
+                SetIsUpvoted(false);
+                SetIsDownvoted(false);
+              }}
+            >
+              <FaRegCopy />
+              Unvote
+            </button>
+          )}
+          {!isDownvoted && (
+            <button
+              onClick={async () => {
+                vote("down");
+              }}
+            >
+              <FaRegCopy />
+              Down vote
+            </button>
+          )}
         </span>
       </div>
     </>
