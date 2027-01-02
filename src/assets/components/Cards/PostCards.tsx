@@ -46,6 +46,7 @@ function PostCard({
   commentCount,
   CreatorsId,
   attachmentUrl,
+  attachmentId,
   i,
 }: {
   i: number;
@@ -93,6 +94,7 @@ function PostCard({
     setBodyValue(body);
     SetNowSpoiler(spoiler);
     SetSelectedGifUrl(attachmentUrl);
+    SetSelectedGifId(attachmentId);
   }, []);
 
   const vote = async (type: string) => {
@@ -235,6 +237,8 @@ function PostCard({
       body: BodyValue,
       title: titleValue,
       spoiler: IsNowSpoiler,
+      attachmentUrl: SelectedGifUrl,
+      attachmentId: SelectedGifId,
     });
     turnEditMode(false);
   };
@@ -316,6 +320,7 @@ function PostCard({
                   maxHeight: "200px",
                   borderRadius: "6px",
                   border: "1px solid var(--border)",
+                  marginBottom: `${attachmentUrl ? "5px" : ""}`,
                 }}
               />
             </div>
@@ -359,7 +364,7 @@ function PostCard({
                       Gif ? "postButton postButtonActive" : "postButton"
                     }
                     style={{ anchorName: "--GifMenuOnPost" }}
-                    popoverTarget="--GifMenuOnPost"
+                    popoverTarget={`GifPickMenu_${i}`}
                     type="button"
                   >
                     Gif
@@ -479,6 +484,7 @@ function PostCard({
         SelectedGifUrl={SelectedGifUrl}
         SetGif={SetGif}
         anchor="--GifMenuOnPost"
+        id={`GifPickMenu_${i}`}
       />
     </>
   );

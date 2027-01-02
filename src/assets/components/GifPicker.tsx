@@ -48,6 +48,7 @@ function GifPicker({
   SetSelectedGifId,
   anchor,
   onGifClick,
+  id,
 }: {
   SelectedGifId: number;
   SetSelectedGifId: React.Dispatch<React.SetStateAction<number>>;
@@ -57,6 +58,7 @@ function GifPicker({
   Gif: boolean;
   anchor: string;
   onGifClick?: () => void;
+  id?: string;
 }) {
   const [CurrentOption, SetCurrentOption] = useState("gifs");
   const [CurrentMainOption, SetMainSearchValue] = useState("");
@@ -137,7 +139,7 @@ function GifPicker({
   return (
     <div
       className="GifPickMenu"
-      id="GifPickMenu"
+      id={id ? id : "GifPickMenu"}
       popover="auto"
       onToggle={(e) => {
         if (e.currentTarget.matches(":popover-open")) SetGif(true);
