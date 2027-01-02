@@ -1,11 +1,10 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { TiHome } from "react-icons/ti";
-import { LuNotebook } from "react-icons/lu";
 import { RiNeteaseCloudMusicLine } from "react-icons/ri";
 import { CiCoffeeCup } from "react-icons/ci";
 import { HiOutlineBookmark } from "react-icons/hi";
 import { AiOutlineAppstore } from "react-icons/ai";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 function Dock() {
   const tabs = [
