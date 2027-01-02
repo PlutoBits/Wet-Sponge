@@ -17,6 +17,9 @@ export type CafePost = {
   title: string;
   score: number;
   commentCount: number;
+  attachmentType?: string;
+  attachmentId?: number;
+  attachmentUrl?: string;
   spoiler: boolean;
   createdAt?: Timestamp;
   edited: boolean;
@@ -26,6 +29,9 @@ export type loadedCafePost = {
   uid: string;
   body: string;
   title: string;
+  attachmentType?: string;
+  attachmentId?: number;
+  attachmentUrl?: string;
   score: number;
   spoiler: boolean;
   createdAt?: Timestamp;

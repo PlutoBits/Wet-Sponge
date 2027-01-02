@@ -702,100 +702,23 @@ body {
 .ScreenShake {
   animation: shake 400ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
-.GifButton {
-  anchor-name: --GifMenu;
+.Loader {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
 }
-.GifPickMenu {
-  width: 300px;
-  height: 380px;
-  background-color: var(--surface);
-  border: 1px solid var(--LoginPopOverBorder);
-  border-radius: 16px;
-  position-anchor: --GifMenu;
-  position: fixed;
-  position-area: bottom right;
-  position-try-fallbacks: flip-block;
-  color: white;
-  overflow: hidden;
-  transition:
-    opacity 200ms ease,
-    display 200ms allow-discrete,
-    overlay 200ms allow-discrete;
-  opacity: 0;
+.LoaderOuter {
+  height: 21px;
+  width: 19px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.GifPickMenu:popover-open {
-  opacity: 1;
-}
-@starting-style {
-  .GifPickMenu:popover-open {
-    opacity: 0;
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
-}
-.GifPickNav {
-  display: flex;
-  position: relative;
-  justify-content: center;
-  flex-direction: column;
-  padding: 5px 5px 8px;
-}
-.GifPickNavOptions {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  align-items: center;
-  justify-self: center;
-}
-.GifPickNavOptions button {
-  height: 30px;
-  width: 50%;
-  font-weight: 400;
-}
-.GifContentSilder {
-  width: 48%;
-  height: 30px;
-  position: absolute;
-  background-color: var(--surface-2);
-  border: 1px solid var(--border);
-  z-index: -1;
-  transition: all 200ms ease;
-  border-radius: 16px;
-}
-.SearchSpan {
-  color: var(--text-muted);
-  width: calc(100% - 10px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.SearchSpan button {
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  flex-shrink: 0;
-}
-.SearchSpan input {
-  width: 100%;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-.GIFsSearch {
-  width: calc(100% - 10px);
-  text-align: center;
-  outline: none;
-  font-size: 1rem;
-}
-.GIFsSearchActive {
-  width: 288px;
-}
-.GifPickMenuInner {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-.GifContent {
-  flex: 1;
-  border-radius: 16px;
-  background-color: var(--LoginPopOver);
-  border-top: 1px solid var(--LoginPopOverBorder);
-  overflow: hidden;
 }

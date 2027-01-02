@@ -453,18 +453,32 @@ export const ChangeProfile = async (profile: string) => {
   );
 };
 
-export const Post = async (body: string, title: string, spoiler: boolean) => {
+export const Post = async ({
+  body,
+  title,
+  spoiler,
+  attachmentUrl,
+  attachmentId,
+}: {
+  body?: string;
+  title?: string;
+  spoiler: boolean;
+  attachmentUrl?: string;
+  attachmentId?: number;
+}) => {
   const user = auth.currentUser;
-  if (!user?.uid || !body.trim() || !user?.emailVerified) return;
+  if (!user?.uid || !user?.emailVerified) return;
   await addDoc(collection(db, "CafePosts"), {
     uid: user.uid,
-    title: title.trim(),
-    body: body.trim(),
+    title: title?.trim(),
+    body: body?.trim(),
     score: 0,
     commentCount: 0,
     spoiler: spoiler,
     createdAt: serverTimestamp(),
     edited: false,
+    attachmentUrl: attachmentUrl,
+    attachmentId: attachmentId,
   });
 };
 export const Vote = async (postId: string, value: 1 | -1, delta: number) => {
@@ -506,19 +520,30 @@ export const DeletePost = async (PostId: string) => {
   if (!user) return;
   await deleteDoc(doc(db, "CafePosts", PostId));
 };
-export const EditPost = async (
-  PostId: string,
-  body: string,
-  title: string,
-  spoiler: boolean,
-) => {
+export const EditPost = async ({
+  PostId,
+  body,
+  title,
+  spoiler,
+  attachmentId,
+  attachmentUrl,
+}: {
+  PostId: string;
+  body?: string;
+  title?: string;
+  spoiler: boolean;
+  attachmentUrl?: string;
+  attachmentId?: number;
+}) => {
   const user = auth.currentUser;
   if (!user) return;
   await updateDoc(doc(db, "CafePosts", PostId), {
-    title: title.trim(),
-    body: body.trim(),
+    title: title?.trim() ?? "",
+    body: body?.trim() ?? "",
     spoiler: spoiler,
     edited: true,
+    attachmentId: attachmentId ?? 0,
+    attachmentUrl: attachmentUrl ?? "",
   });
 };
 

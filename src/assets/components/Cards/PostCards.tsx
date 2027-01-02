@@ -21,6 +21,7 @@ import {
   RiArrowDropUpFill,
 } from "react-icons/ri";
 import { MdOutlineHowToVote } from "react-icons/md";
+import GifPicker from "../GifPicker";
 
 export const TimeAgo = (createdAt?: Timestamp) => {
   if (!createdAt) return "now";
@@ -44,6 +45,7 @@ function PostCard({
   DocId,
   commentCount,
   CreatorsId,
+  attachmentUrl,
   i,
 }: {
   i: number;
@@ -58,17 +60,23 @@ function PostCard({
   edited: boolean;
   commentCount: number;
   CreatorsId: string;
+  attachmentId: number;
+  attachmentUrl: string;
 }) {
   const [showBody, SetShowBody] = useState(false);
   const [isUpvoted, SetIsUpvoted] = useState(false);
   const [isDownvoted, SetIsDownvoted] = useState(false);
   const [isDeleting, SetDeleting] = useState(false);
+  const [isVoting, SetVoting] = useState(false);
   const [IsNowSpoiler, SetNowSpoiler] = useState(false);
   const [isInEditMode, turnEditMode] = useState(false);
   const [titleValue, setTitleValue] = useState("");
   const [BodyValue, setBodyValue] = useState("");
   const [CapsLock, SetCapsLock] = useState(false);
   const PostThreeDotMenu = useRef<HTMLDivElement>(null);
+  const [SelectedGifUrl, SetSelectedGifUrl] = useState("");
+  const [SelectedGifId, SetSelectedGifId] = useState(0);
+  const [Gif, SetGif] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -84,39 +92,88 @@ function PostCard({
     setTitleValue(title);
     setBodyValue(body);
     SetNowSpoiler(spoiler);
+    SetSelectedGifUrl(attachmentUrl);
   }, []);
 
   const vote = async (type: string) => {
     const value = await fetchUsersVoteValue(DocId);
     if (value === -1) {
       if (type === "up") {
-        SetIsUpvoted(true);
-        SetIsDownvoted(false);
-        await Vote(DocId, 1, 2);
+        try {
+          SetVoting(true);
+          SetIsUpvoted(true);
+          SetIsDownvoted(false);
+          await Vote(DocId, 1, 2);
+        } catch (e) {
+          console.error("there was a error while vote.", e);
+          toast.error("there was a error while vote.");
+        } finally {
+          SetVoting(false);
+        }
       } else if (type === "down") {
-        SetIsUpvoted(false);
-        SetIsDownvoted(false);
-        await unVote(DocId);
+        try {
+          SetVoting(true);
+          SetIsUpvoted(false);
+          SetIsDownvoted(false);
+          await unVote(DocId);
+        } catch (e) {
+          console.error("there was a error while vote.", e);
+          toast.error("there was a error while vote.");
+        } finally {
+          SetVoting(false);
+        }
       }
     } else if (value === 1) {
       if (type === "down") {
-        SetIsUpvoted(false);
-        SetIsDownvoted(true);
-        await Vote(DocId, -1, -2);
+        try {
+          SetVoting(true);
+          SetIsUpvoted(false);
+          SetIsDownvoted(true);
+          await Vote(DocId, -1, -2);
+        } catch (e) {
+          console.error("there was a error while vote.", e);
+          toast.error("there was a error while vote.");
+        } finally {
+          SetVoting(false);
+        }
       } else if (type === "up") {
-        SetIsUpvoted(false);
-        SetIsDownvoted(false);
-        await unVote(DocId);
+        try {
+          SetVoting(true);
+          SetIsUpvoted(false);
+          SetIsDownvoted(false);
+          await unVote(DocId);
+        } catch (e) {
+          console.error("there was a error while vote.", e);
+          toast.error("there was a error while vote.");
+        } finally {
+          SetVoting(false);
+        }
       }
     } else {
       if (type === "up") {
-        SetIsUpvoted(true);
-        SetIsDownvoted(false);
-        await Vote(DocId, 1, 1);
+        try {
+          SetVoting(true);
+          SetIsUpvoted(true);
+          SetIsDownvoted(false);
+          await Vote(DocId, 1, 1);
+        } catch (e) {
+          console.error("there was a error while vote.", e);
+          toast.error("there was a error while vote.");
+        } finally {
+          SetVoting(false);
+        }
       } else if (type === "down") {
-        SetIsUpvoted(false);
-        SetIsDownvoted(true);
-        await Vote(DocId, -1, -1);
+        try {
+          SetVoting(true);
+          SetIsDownvoted(true);
+          SetIsUpvoted(false);
+          await Vote(DocId, -1, -1);
+        } catch (e) {
+          console.error("there was a error while vote.", e);
+          toast.error("there was a error while vote.");
+        } finally {
+          SetVoting(false);
+        }
       }
     }
   };
@@ -173,7 +230,12 @@ function PostCard({
     }
   };
   const SavePost = async () => {
-    await EditPost(DocId, BodyValue, titleValue, IsNowSpoiler);
+    await EditPost({
+      PostId: DocId,
+      body: BodyValue,
+      title: titleValue,
+      spoiler: IsNowSpoiler,
+    });
     turnEditMode(false);
   };
   const CloseMenu = () => {
@@ -183,15 +245,21 @@ function PostCard({
     <>
       <div className="PostCards">
         <span className="PostCardsScoreArrows">
-          <button onClick={() => vote("up")}>
+          <button onClick={() => vote("up")} disabled={isVoting}>
             {isUpvoted ? (
               <RiArrowDropUpFill className={isUpvoted ? "votedBtn" : ""} />
             ) : (
               <RiArrowDropUpLine className={isUpvoted ? "votedBtn" : ""} />
             )}
           </button>
-          {score}
-          <button onClick={() => vote("down")}>
+          {isVoting ? (
+            <div className="LoaderOuter">
+              <div className="Loader" />
+            </div>
+          ) : (
+            <p className="LoaderOuter">{score ?? 0}</p>
+          )}
+          <button onClick={() => vote("down")} disabled={isVoting}>
             {isDownvoted ? (
               <RiArrowDropDownFill className={isDownvoted ? "votedBtn" : ""} />
             ) : (
@@ -241,6 +309,16 @@ function PostCard({
                 )}
               </p>
             )}
+            <div className="attachment">
+              <img
+                src={SelectedGifUrl}
+                style={{
+                  maxHeight: "200px",
+                  borderRadius: "6px",
+                  border: "1px solid var(--border)",
+                }}
+              />
+            </div>
           </div>
           <div className="bottomOptions">
             <span>
@@ -275,6 +353,16 @@ function PostCard({
                     }}
                   >
                     Aa
+                  </button>
+                  <button
+                    className={
+                      Gif ? "postButton postButtonActive" : "postButton"
+                    }
+                    style={{ anchorName: "--GifMenuOnPost" }}
+                    popoverTarget="--GifMenuOnPost"
+                    type="button"
+                  >
+                    Gif
                   </button>
                 </>
               )}
@@ -328,7 +416,7 @@ function PostCard({
             </button>
           )}
           {CreatorsId === auth.currentUser?.uid && (
-            <button onClick={() => (turnEditMode(true), CloseMenu())}>
+            <button onClick={() => (CloseMenu(), turnEditMode(true))}>
               <MdOutlineModeEditOutline />
               Edit
             </button>
@@ -382,6 +470,16 @@ function PostCard({
           )}
         </span>
       </div>
+
+      <GifPicker
+        Gif={Gif}
+        SetSelectedGifId={SetSelectedGifId}
+        SetSelectedGifUrl={SetSelectedGifUrl}
+        SelectedGifId={SelectedGifId}
+        SelectedGifUrl={SelectedGifUrl}
+        SetGif={SetGif}
+        anchor="--GifMenuOnPost"
+      />
     </>
   );
 }
