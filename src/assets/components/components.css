@@ -26,6 +26,7 @@
   --black: #000000;
   --search-pill: #121212;
   --selection-color: color-mix(in oklab, #676767 40%, transparent);
+  --SpongeWater: #26ccfa;
 }
 
 /* NavBar.tsx */
@@ -1920,4 +1921,58 @@
   background-color: var(--LoginPopOver);
   border-top: 1px solid var(--LoginPopOverBorder);
   overflow: hidden;
+}
+
+/* Dock.tsx */
+.OutterDock {
+  width: 100%;
+  position: fixed;
+  bottom: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.Dock {
+  padding: 5px 5px;
+  display: flex;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 30px;
+  transition: all 200ms ease;
+  border: 1px solid var(--LoginPopOverBorder);
+}
+.DocTabs {
+  display: flex;
+  gap: 10px;
+  position: relative;
+}
+.DockTabActive {
+  color: var(--link);
+}
+.DockTab {
+  border: var(--border);
+  border-radius: 6px;
+  font-size: 0.7rem;
+  width: 50px;
+  height: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all 200ms ease;
+}
+.DockPillSilder {
+  width: 50px;
+  height: 40px;
+  position: absolute;
+  z-index: -1;
+  opacity: 50%;
+  border-radius: 30px;
+  background: var(--surface-Dark);
+  transition: all 200ms cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.DockTab svg {
+  width: 25px;
+  height: 25px;
 }

@@ -15,6 +15,7 @@ import { SkeletonTheme } from "react-loading-skeleton";
 import ErrorBoundary from "./ErrorBoundary";
 import { Suspense } from "react";
 import Face from "./assets/components/Face";
+import Dock from "#/assets/components/Dock";
 
 const queryClient = new QueryClient();
 
@@ -57,6 +58,7 @@ function App() {
                     </Routes>
                   </Suspense>
                 </main>
+                <Dock />
               </BrowserRouter>
             </QueryClientProvider>
           </UserProvider>
